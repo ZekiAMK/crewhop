@@ -1,14 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="CityLink.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:CityLink"
-    Title="CityLink">
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:CityLink.Views"
+       x:Class="CityLink.AppShell" FlyoutBehavior="Disabled" Shell.NavBarIsVisible="False">
+    <!-- Each ShellContent is a separate bottom tab; pages are created when first opened. -->
+    <TabBar>
+        <ShellContent Title="Home" Icon="tab_home.png" Route="home" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Discover" Icon="tab_discover.png" Route="discover" ContentTemplate="{DataTemplate views:DiscoverPage}" />
+        <ShellContent Title="Activities" Icon="tab_activities.png" Route="activities" ContentTemplate="{DataTemplate views:ActivitiesPage}" />
+        <ShellContent Title="Profile" Icon="tab_profile.png" Route="profile" ContentTemplate="{DataTemplate views:ProfilePage}" />
+    </TabBar>
 </Shell>
