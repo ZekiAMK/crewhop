@@ -77,6 +77,19 @@ Date: 17 October 2026. User-authorized scope: join/leave, My activities with per
 - Storage failure states were verified through source-linked service/view-model checks, not injected into the physical phone. Tablet layouts, screen-reader behavior, account recovery, cross-device sync, real membership and production reliability are outside this verification.
 - The independent native finish review returned **ship** with no material fixes after inspecting twelve required participation captures and the implementation evidence. It confirmed preservation of the existing visual system at the tested sizes; it did not certify untested accessibility or storage-error rendering. The isolated emulator was restored to light/default text and stopped afterward.
 
+## Personal activity creation update — 0.4.0
+
+Date: 17 October 2026. User-authorized scope: create activities with a name, date, time and location; retain them after closing the app; preserve branding; update the S22 Ultra.
+
+- The source-linked suite passed 75 checks: 31 catalog, 19 participation and 25 creation checks. New cases cover blank/long fields, missing/past date/time, Unicode and whitespace, stable draft IDs, concurrent saves, all-field file round trips, fresh-service reloads, search/detail/My activities integration, preservation of joined samples, malformed/unsupported storage, blocked replacement, retained form entries and retry.
+- Creation stores a separate versioned file, so the previous joined-activity file needs no migration. Personal plans remain distinct from fictional samples and omit demo attendance actions and the Sønderborg map link.
+- On the S22 Ultra, required-name validation appeared, the native date and time pickers changed their values, and the four-field plan saved into My activities alongside an existing joined sample. Force-stop/relaunch retained all four fields, Profile opened the saved list, details showed the entered location/date/time, and search found the created plan. Only the exact temporary test record was removed afterward; existing choices were preserved.
+- The first screenshot pass identified low-contrast native picker actions in dark mode and a confirmation action too low in the viewport. Success now replaces the form with a compact summary and My activities action. The finish review required the existing pale mint for both native night `colorPrimary` and `colorAccent`, and removal of redundant ownership metadata from personal-plan cards. Brand assets, fonts and palette values are unchanged.
+- The native primary override also lightened the status surface on Android 16. `MauiAppBarLayout` now uses the existing theme-aware page color independently of picker actions. Final S22 success/list captures confirm dark status background with light icons, and another UI save confirmed the compact summary and personal card. Version 0.4.0 (code 4) is installed, the temporary record was removed, and Activities was left open. The existing `friendly-kickabout` joined choice remains intact. No fatal/unhandled exception or binding-error matches appeared in the inspected app-process log.
+- The final ARM64 package built with zero warnings/errors. The preceding picker/card correction also built for x64 with zero warnings/errors. Pixel 7 light/default text passed the creation/save/restart/search flow before the last native-color/card corrections; dark/130% text passed form, validation and picker checks before the final app-bar correction. These emulator checks do not establish the final app-bar appearance on other Android versions. The isolated emulator was restored and stopped afterward.
+- Independent finish review scored the picker contrast, card repetition and resulting status-bar regression resolved. Its final ship verdict covers those fixes and the supplied S22 captures, rather than certifying the entire application or emulator matrix.
+- Storage failure logic was tested in the console suite rather than by corrupting phone data. Editing/deleting, publishing, invitations, geocoding, time-zone conversion, tablets and formal accessibility remain outside this version.
+
 ## Manual repeat checklist
 
 1. Launch into Home. Confirm the temporary name and demonstration city.
@@ -87,3 +100,4 @@ Date: 17 October 2026. User-authorized scope: join/leave, My activities with per
 6. Repeat with dark mode and larger system text. Check readability, scrolling and bottom-tab visibility.
 7. Check Android logs for application exceptions and binding failures.
 8. Force-stop and reopen the app; confirm joined choices remain. Leave an activity, return to My activities and restart again; confirm it stays removed without affecting other choices.
+9. Open Create activity from Activities and My activities. Try a blank name and a past date/time; then enter all four fields and save. Open My activities and the created detail page, restart, and find the plan by name/location in search. Confirm existing joined samples remain.

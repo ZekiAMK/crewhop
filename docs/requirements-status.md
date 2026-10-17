@@ -1,6 +1,6 @@
 # Requirements status
 
-Source: **Technical requirements .pdf**, supplied by the project owner, pages 1–3 (page 4 is blank). Labels below are local tracking IDs, not IDs printed in the PDF. Each source requirement has a row. The owner initially requested Phase 0 and subsequently authorized local search, detail pages and a small map first step; the PDF describes the broader product, not blanket authorization to build every feature.
+Source: **Technical requirements .pdf**, supplied by the project owner, pages 1–3 (page 4 is blank). Labels below are local tracking IDs, not IDs printed in the PDF. Each source requirement has a row. The owner initially requested Phase 0 and subsequently authorized local search, details, a small map first step, joining/leaving and creating personal activities; the PDF describes the broader product, not blanket authorization to build every feature.
 
 Statuses: **Not started** = no functional implementation; **Placeholder** = visible representation only; **Partially implemented** = some real behavior exists, with remaining scope stated; **Implemented** = the whole requirement has working behavior and appropriate verification. A screen or sample record alone never earns Implemented.
 
@@ -14,10 +14,10 @@ Statuses: **Not started** = no functional implementation; **Placeholder** = visi
 | CD-3 | Identify/display popular places based on actual visits, saves or interactions | Placeholder | Home has a labeled preview; no activity collection or ranking. |
 | CD-4 | Display current deals and discounts for specific locations | Placeholder | Home shows a future deals empty state; no real or invented offers. |
 | CD-5 | Allow users to add new places | Not started | No creation, persistence or moderation. |
-| CD-6 | Search for places and activities | Partially implemented | Working local search across all seven samples, grouped results, empty/clear states and detail navigation. No real catalog or backend search. |
+| CD-6 | Search for places and activities | Partially implemented | Working search across samples and locally created activities, grouped results, empty/clear states and details. No live catalog or backend search. |
 | CD-7 | Filter by category, distance, popularity and available deals | Partially implemented | Only local category filtering works. Other criteria are not implemented. |
 | EC-1 | See public events happening in the city | Placeholder | Separate public-events empty state; no feed or public-event records. |
-| EC-2 | Create social activities for others to join | Not started | Local sample joining works; users cannot create activities or invite others. |
+| EC-2 | Create social activities for others to join | Partially implemented | Create a named plan with date, time and location; persist locally and find it in My activities/search. Publishing, invitations and other users joining are absent. |
 | EC-3 | Display the number attending an activity | Partially implemented | Fictional base count adds the saved local choice and updates across screens. No real shared attendance. |
 | EC-4 | Show who is attending, subject to privacy settings | Not started | No attendee identities or privacy rules. |
 | EC-5 | Adaptive recommendations based on energy level or social feeling | Not started | No preference input, matching or algorithm. |
@@ -39,7 +39,7 @@ Statuses: **Not started** = no functional implementation; **Placeholder** = visi
 | --- | --- | --- | --- |
 | U-1 | Simple/easy navigation for non-technical and first-time users | Partially implemented | Four labeled native tabs and clear sample notices; representative usability testing still needed. |
 | U-2 | Find a place, activity or event within 3 minutes | Not started | Needs a defined task and timed tests with representative users/data. |
-| U-3 | Create or join an activity in at most 5 steps | Partially implemented | A visible activity can be opened and joined in two taps; activity creation is absent. No formal usability study. |
+| U-3 | Create or join an activity in at most 5 steps | Partially implemented | A visible sample can be opened and joined in two taps. Creation is a single form, but a five-interaction target and usability have not been established. |
 | P-1 | Pages and data load within 3 seconds under average network conditions | Not started | No network data source or benchmark. Local samples do not prove this. |
 | P-2 | Activity/friend notifications arrive within 10 seconds | Not started | No notifications or delivery measurements. |
 | P-3 | User actions provide a visible response within 1 second | Partially implemented | Tab/filter actions visibly respond; no instrumented timing or device coverage yet. |

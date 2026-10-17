@@ -1,6 +1,16 @@
 # Development notes
 
-## Local participation
+## Creating personal activities
+
+`CreateActivityViewModel` validates a name (up to 100 characters), meeting location (up to 200), and a future date/time. Native MAUI date/time pickers bind nullable values; missing values are rejected. Defaults are tomorrow at 18:00. Text is trimmed only when saving. A stable draft ID and busy/saved guards prevent duplicate submissions; a failure preserves entries for retry.
+
+`CreatedActivities` serializes saves and loads through `ICreatedActivityStore`. `FileCreatedActivityStore` stores version 1 JSON in `created-activities.json`, separately from existing `joined-activities.json`, so no membership migration is needed. It flushes a temporary file before replacing the old file and refuses to overwrite unreadable or unsupported data. Each record stores an ID, name, `StartsAt` (an unspecified local wall-clock DateTime) and location. No time-zone conversion is performed. Past saved plans remain visible after their date passes.
+
+`SampleCatalog` exposes the original samples separately from created plans. My activities combines own plans with joined samples; search loads created records before refreshing its results. Own details omit sample notices, attendance actions and the demo-city map link, because entered locations have not been geocoded. Editing, deletion, publishing and invitations remain future scope.
+
+The native Entry/DatePicker/TimePicker styles reuse existing Open Sans and semantic colors. Android's night `colorPrimary` and `colorAccent` use the existing pale mint token for readable native picker actions and selection; XAML primary buttons keep their existing forest-green background. `MauiAppBarLayout` explicitly uses the existing theme-aware `colorPrimaryDark` page color because MAUI pads that surface behind status icons; this keeps it independent of picker colors. See the official [DatePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/datepicker?view=net-maui-10.0) and [TimePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/timepicker?view=net-maui-10.0) references and the [MAUI 10.0.20 inset implementation](https://github.com/dotnet/maui/blob/10.0.20/src/Core/src/Platform/Android/MauiWindowInsetListener.cs).
+
+## Joining samples
 
 `ActivityParticipation` coordinates shared sample membership and serializes storage operations. `FileJoinedActivityStore` writes version 1 JSON (`Version`, `ActivityIds`) to `FileSystem.Current.AppDataDirectory/joined-activities.json`. It flushes a sibling temporary file before replacing the saved file. Models change only after a successful write. Read failures disable changes and offer retry instead of treating unreadable data as an empty list; write failures preserve the previous choice. Unknown saved IDs are retained for future catalog versions but are not displayed.
 
@@ -52,7 +62,7 @@ Search and details use registered relative Shell routes: `search`, `place-detail
 
 `CityMapLink` uses MAUI's `Map.Default.TryOpenAsync` with the real demo city's placemark. Android's manifest declares the `geo` intent query. It requests no location permission, adds no venue coordinates, disables the button during launch and shows an inline retry explanation if launch fails. An embedded Android map would need a provider/API-key setup and real location data. See [opening a map app](https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/appmodel/maps?view=net-maui-10.0) and [MAUI map setup](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0).
 
-Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 31 catalog checks and 19 participation checks against actual application source. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
+Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 75 checks against actual application source: 31 catalog, 19 participation and 25 creation checks. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
 
 ## Add a screen
 

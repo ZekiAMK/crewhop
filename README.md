@@ -12,7 +12,7 @@ Moving to a new city means finding everyday places, discovering things to do and
 
 ## Current scope
 
-This is a local demonstration, not a live service. Sønderborg is a fixed demonstration city, not a detected location. All venues, activities, times and participant counts are fictional. There are no verified offers or popularity rankings.
+This is a local prototype, not a live service. Sønderborg is a fixed demonstration city, not a detected location. Built-in venues, activities, times and participant counts are fictional. Your own activities contain the details you enter and remain on this device. There are no verified offers or popularity rankings.
 
 | Area | Available now | Still planned |
 | --- | --- | --- |
@@ -20,10 +20,19 @@ This is a local demonstration, not a live service. Sønderborg is a fixed demons
 | Home | Welcome, categories, search entry and tappable sample cards | Actual popularity and student deals |
 | Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
 | Discover | Local category filtering of three sample places; place details; external city map | Embedded map, real listings, distance/popularity/deal filters |
-| Activities | Four sample activities with details, local join/leave and saved My activities | Public events, creating activities, shared attendance and attendee profiles |
+| Activities | Create a personal activity; four samples with details and local join/leave; persistent My activities | Publishing/inviting others, public events, shared attendance and attendee profiles |
 | Profile | My activities entry and account/friends/settings preview | Authentication, profile management, privacy controls |
 
-No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. Joined activity IDs are saved in an app-private JSON file on this device; no identity or account sync is connected. **Open city map** asks your installed maps app to show Sønderborg, Denmark. It does not place fictional venues on a map or request the phone's location. Map loading depends on the external app and its connection.
+No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. Joined sample IDs and your created activity details are saved in separate app-private JSON files on this device; no identity or account sync is connected. **Open city map** asks your installed maps app to show Sønderborg, Denmark. It does not place fictional venues or your entered locations on a map or request the phone's location. Map loading depends on the external app and its connection.
+
+## Create your own activity
+
+1. In Activities or My activities, tap **Create activity**.
+2. Enter a name and meeting location, and choose a future date and time using the native pickers.
+3. Tap **Save activity**, then **View My activities**. Your plan also appears in local search.
+4. Close and reopen CityLink: the name, date, time and location remain saved.
+
+Dates and times are stored as entered, with no time-zone conversion. Saving does not publish the activity, invite anyone, book a venue or add a map pin. Editing/deleting created activities is not included in this version. Uninstalling or clearing app data removes local plans; no account recovery is connected. Validation and storage errors preserve the form entries for correction or retry.
 
 ## Try joining and leaving
 
@@ -39,7 +48,7 @@ These are local demo choices, not real bookings. Participant counts add your loc
 1. Tap **Search places & activities** on Home, Discover or Activities.
 2. Try `coffee`, `lunch`, `football`, or a category name. Results update as you type. All words must match the same record; matching ignores case and accents.
 3. Tap a result card or **View details**. Android Back returns to the same results and query.
-4. Clear the search to browse all seven samples. A query with no matches offers **Clear search**.
+4. Clear the search to browse all seven samples and your saved activities. A query with no matches offers **Clear search**.
 5. On a detail page or at the bottom of Discover, **Open city map** opens the demonstration city in a separate maps app. Real venue pins and an embedded map are deferred.
 
 ## Technology
@@ -105,7 +114,7 @@ CityLink/
 
 See [development notes](docs/development-notes.md) for MVVM, navigation, adding content and renaming. See [requirements status](docs/requirements-status.md) for all requirements from the supplied Technical Requirements document, including targets that have not been measured. See [verification](docs/verification.md) for the actual build and runtime checks.
 
-The sample catalog is intentionally small and in memory; joined activity IDs persist separately in the app's data directory. Storage errors are surfaced without overwriting unreadable saved data. There is no network failure handling because no backend is connected. The UI supports light/dark resources and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
+The sample catalog is intentionally small and in memory; joined activity IDs and created activities persist in separate files in the app's data directory. Storage errors are surfaced without overwriting unreadable saved data. There is no network failure handling because no backend is connected. The UI supports light/dark resources and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
 
 The next phase should agree a small end-to-end user journey and its acceptance criteria before choosing data storage, authentication or providers. Moderation, privacy and real listing provenance need design decisions before adding user or business content.
 

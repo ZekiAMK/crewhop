@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-17T15:52:36.4638217Z",
+  "generatedAt": "2026-10-17T17:07:23.915897Z",
   "title": "Design System: CityLink",
   "extensions": {
     "colorMeta": {
@@ -231,8 +231,8 @@
         "purpose": "Shared action typography inherited by implicit and secondary button styles."
       },
       "picker": {
-        "displayName": "Category selector",
-        "purpose": "Native Picker text."
+        "displayName": "Native input text",
+        "purpose": "Shared native Picker, Entry, DatePicker, TimePicker and SearchBar text size and family."
       },
       "notice": {
         "displayName": "Sample disclosure",
@@ -275,51 +275,120 @@
         "ViewModels/ActivityDetailViewModel.cs",
         "ViewModels/MyActivitiesViewModel.cs",
         "Services/ActivityParticipation.cs",
-        "Services/FileJoinedActivityStore.cs"
+        "Services/FileJoinedActivityStore.cs",
+        "docs/create-activity-direction.md",
+        "docs/development-notes.md",
+        "Views/CreateActivityPage.xaml",
+        "Views/CreateActivityPage.xaml.cs",
+        "ViewModels/CreateActivityViewModel.cs",
+        "Models/CreatedActivity.cs",
+        "Models/Activity.cs",
+        "Services/CreatedActivities.cs",
+        "Services/ICreatedActivityStore.cs",
+        "Services/FileCreatedActivityStore.cs",
+        "Services/SampleCatalog.cs",
+        "ViewModels/SearchViewModel.cs",
+        "Platforms/Android/Resources/values/styles.xml"
       ],
       "limitations": [
         "No image comps; context launcher unavailable. Native design detector not applicable.",
         "Tablet layouts, TalkBack, formal accessibility, performance, measured touch-target sizes and the no-maps-app path remain untested.",
-        "Current 0.3.0 evidence covers the S22 Ultra in dark/110% text and Pixel 7 emulator in light/default and dark/130% text. The independent finish reviewer inspected twelve native participation captures and returned ship with no material fixes. This documenter records that evidence without another screenshot inspection.",
+        "Current 0.4.0 evidence covers S22 dark/110% full creation before the final app-bar correction, followed by final-build save/compact-confirmation/list and corrected status-surface checks. Earlier Pixel light/default full creation predates card/night-primary corrections; Pixel dark/130% form/validation/native-picker checks predate the final app-bar correction and do not establish its appearance on other Android versions. The ship verdict is scoped to the scored fixes, not whole-interface certification. Historical 0.3.0 and 0.2.0 evidence is retained separately.",
         "Tonal ramps are synthesized OKLCH panel metadata, not declared application colors.",
         "Browser snippets approximate native components; preview hover/focus/active rules do not claim implemented native states.",
         "Open Sans is not embedded into preview snippets; fallback sans-serif may render.",
-        "Preview place/activity text is illustrative; consult SampleCatalog for actual fixtures.",
-        "Storage failure handling has source-linked service/view-model checks; its appearance has no device capture. Account recovery, cross-device sync, real membership and production reliability are outside verification."
+        "Preview place/activity text is illustrative; consult SampleCatalog and created records for actual content.",
+        "Storage failure handling has source-linked service/view-model checks; its appearance has no device capture. Phone data was not corrupted to test failures. Editing/deletion, publishing, invitations, geocoding, time-zone conversion, account recovery, cross-device sync, real membership and production reliability are outside verification."
       ],
       "runtime": {
-        "target": "Version 0.3.0: Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
+        "target": "Version 0.4.0 (code 4): Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
         "configurations": [
           "S22 Ultra: dark theme / 110% text",
-          "Pixel 7 emulator: light theme / default text",
-          "Pixel 7 emulator: dark theme / 130% text"
+          "Pixel 7 emulator: light theme / default text, before card/night-primary corrections",
+          "Pixel 7 emulator: dark theme / 130% text, after card/night-primary corrections and before app-bar correction"
         ],
         "verified": [
-          "ARM64 and x64 standalone debug builds: zero warnings/errors; 31 catalog checks and 19 participation checks against actual source",
-          "Activities opens My activities; the empty state returns to Activities",
-          "Join activity changes to Leave activity after saving; search reflects joined status and the increased demo count",
-          "My activities displays joined samples; local file-backed activity IDs persist after force-stop/relaunch and remain reachable from Profile",
-          "Leaving updates the detail action and empties My activities after Back; another restart retains the empty list",
-          "Pixel light/default participation flow and dark/130% persisted-list, leave and restart states remain readable, including wrapped attendance and the empty-state action",
-          "Independent native finish review inspected twelve required participation captures and returned ship with no material fixes"
+          "75 source-linked checks passed: 31 catalog, 19 participation and 25 creation checks",
+          "Final standalone ARM64 debug build: zero warnings/errors; preceding picker/card correction x64 build: zero warnings/errors",
+          "Revised S22 build: required-name validation, native date/time changes, all four fields saved alongside an existing joined sample, retained after force-stop/relaunch, reachable from Profile, shown in details and found by search",
+          "S22 test plan used 19 October 2026 at 19:00; only the exact temporary record was removed afterward, preserving joined choices",
+          "Earlier Pixel light/default text build: full creation/save/restart/search flow passed before card/night-primary corrections",
+          "Pixel dark/130% text: form, validation and native date/time pickers passed after card/night-primary corrections, before app-bar correction",
+          "Review resolved native picker contrast and redundant personal-card rows, then resolved the resulting status-bar regression; MauiAppBarLayout maps its background to the existing colorPrimaryDark page surface independently of picker accents",
+          "Final ARM64 0.4.0/code 4 installed on S22; UI save, compact summary and personal card passed after the app-bar correction",
+          "S22 success/list captures recaptured at 19:06 show the corrected dark status surface with light icons",
+          "Final temporary plan removed precisely; existing friendly-kickabout joined choice retained; Activities left open; emulator restored and stopped"
         ],
-        "crashObservation": "No fatal/unhandled exception or binding-error matches observed in the final app-process log inspection",
+        "reviewStatus": "Ship for the scored native-picker contrast, redundant personal-card metadata and resulting status-bar regression fixes. This scoped verdict does not certify the whole interface. Documenter records reviewer evidence without independently inspecting screenshots.",
         "screenshots": [
-          ".impeccable/review/s22-participation-empty.png",
-          ".impeccable/review/s22-participation-joinable.png",
-          ".impeccable/review/s22-participation-joined.png",
-          ".impeccable/review/s22-participation-saved.png",
-          ".impeccable/review/s22-participation-restarted.png",
-          ".impeccable/review/s22-participation-left-restarted.png",
-          ".impeccable/review/pixel-light-participation-empty.png",
-          ".impeccable/review/pixel-light-participation-joinable.png",
-          ".impeccable/review/pixel-light-participation-joined.png",
-          ".impeccable/review/pixel-light-participation-saved.png",
-          ".impeccable/review/pixel-large-participation-restarted.png",
-          ".impeccable/review/pixel-large-participation-left-restarted.png"
-        ]
+          ".impeccable/review/s22-creation-form.png",
+          ".impeccable/review/s22-creation-validation.png",
+          ".impeccable/review/s22-creation-date-picker.png",
+          ".impeccable/review/s22-creation-time-picker.png",
+          ".impeccable/review/s22-creation-filled.png",
+          ".impeccable/review/s22-creation-success.png",
+          ".impeccable/review/s22-creation-list.png",
+          ".impeccable/review/s22-creation-restarted.png",
+          ".impeccable/review/s22-creation-details.png",
+          ".impeccable/review/s22-creation-search.png",
+          ".impeccable/review/pixel-light-creation-form.png",
+          ".impeccable/review/pixel-light-creation-validation.png",
+          ".impeccable/review/pixel-light-creation-date-picker.png",
+          ".impeccable/review/pixel-light-creation-time-picker.png",
+          ".impeccable/review/pixel-light-creation-filled.png",
+          ".impeccable/review/pixel-light-creation-success.png",
+          ".impeccable/review/pixel-light-creation-list.png",
+          ".impeccable/review/pixel-light-creation-restarted.png",
+          ".impeccable/review/pixel-light-creation-details.png",
+          ".impeccable/review/pixel-light-creation-search.png",
+          ".impeccable/review/pixel-dark-large-creation-form.png",
+          ".impeccable/review/pixel-dark-large-creation-validation.png",
+          ".impeccable/review/pixel-dark-large-creation-date-picker.png",
+          ".impeccable/review/pixel-dark-large-creation-time-picker.png"
+        ],
+        "logs": [
+          ".local/creation-phone-reviewed.log",
+          ".local/creation-pixel-light.log",
+          ".local/creation-reviewed-large.log",
+          ".local/creation-status-build.log",
+          ".local/creation-status-phone.log",
+          ".local/creation-final-runtime.log"
+        ],
+        "crashObservation": "No fatal/unhandled exception or binding-error matches observed in the final app-process log inspection"
       },
       "historicalRuntime": [
+        {
+          "target": "Version 0.3.0: Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
+          "configurations": [
+            "S22 Ultra: dark theme / 110% text",
+            "Pixel 7 emulator: light theme / default text",
+            "Pixel 7 emulator: dark theme / 130% text"
+          ],
+          "verified": [
+            "ARM64 and x64 standalone debug builds: zero warnings/errors; 31 catalog checks and 19 participation checks against actual source",
+            "Activities opens My activities; the empty state returns to Activities",
+            "Join activity changes to Leave activity after saving; search reflects joined status and the increased demo count",
+            "My activities displays joined samples; local file-backed activity IDs persist after force-stop/relaunch and remain reachable from Profile",
+            "Leaving updates the detail action and empties My activities after Back; another restart retains the empty list",
+            "Pixel light/default participation flow and dark/130% persisted-list, leave and restart states remain readable, including wrapped attendance and the empty-state action",
+            "Independent native finish review inspected twelve required participation captures and returned ship with no material fixes"
+          ],
+          "crashObservation": "No fatal/unhandled exception or binding-error matches observed in the final app-process log inspection",
+          "screenshots": [
+            ".impeccable/review/s22-participation-empty.png",
+            ".impeccable/review/s22-participation-joinable.png",
+            ".impeccable/review/s22-participation-joined.png",
+            ".impeccable/review/s22-participation-saved.png",
+            ".impeccable/review/s22-participation-restarted.png",
+            ".impeccable/review/s22-participation-left-restarted.png",
+            ".impeccable/review/pixel-light-participation-empty.png",
+            ".impeccable/review/pixel-light-participation-joinable.png",
+            ".impeccable/review/pixel-light-participation-joined.png",
+            ".impeccable/review/pixel-light-participation-saved.png",
+            ".impeccable/review/pixel-large-participation-restarted.png",
+            ".impeccable/review/pixel-large-participation-left-restarted.png"
+          ]
+        },
         {
           "target": "Version 0.2.0: Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
           "configurations": [
@@ -361,7 +430,7 @@
       "name": "Primary button style",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Default XAML button style, illustrated in a browser; no custom native states are implemented.",
+      "description": "Default XAML button style for browsing, participation, creation/save and saved confirmation; browser illustration only. Busy saves disable the form and show Saving…; no custom native visual-state tokens are implemented.",
       "html": "<button class=\"ds-button ds-primary\">Browse</button>",
       "css": ".ds-button{font-family:'Open Sans',sans-serif;font-size:14px;font-weight:600;min-height:48px;min-width:48px;padding:12px 16px;border:0;border-radius:12px;cursor:pointer}.ds-button:hover{filter:brightness(.97)}.ds-button:focus-visible{outline:2px solid #17624F;outline-offset:3px}.ds-button:active{filter:brightness(.92)}.ds-primary{background:#17624F;color:#fff}"
     },
@@ -401,7 +470,7 @@
       "name": "Activity card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Fictional activity hierarchy with local participation status and no real booking. Native cards open details by tap or a secondary View details button; join/leave is available in details. My activities reuses these cards. This browser illustration shows the content hierarchy only.",
+      "description": "Fictional activity hierarchy with local participation and no real booking. Personal-plan cards reuse this surface but show only name, schedule, location, device-only ownership and View details; sample category, kind, attendance and participation rows are hidden. My activities combines personal plans and joined samples. Browser illustration only.",
       "html": "<article class=\"ds-card\"><h3 class=\"ds-title\">Sample activity</h3><p class=\"ds-secondary\">Social activity</p><p class=\"ds-schedule\">Example day and time</p><p class=\"ds-body\">Example meeting place</p><p class=\"ds-secondary\">Fictional activity · no real booking</p></article>",
       "css": ".ds-card{font-family:'Open Sans',sans-serif;color:#182D25;background:#fff;border-radius:16px;padding:20px;max-width:420px}.ds-title{font-size:18px;font-weight:600;margin:0 0 8px}.ds-body{font-size:15px;margin:8px 0}.ds-secondary{font-size:14px;color:#52645A;margin:8px 0}.ds-schedule{font-size:15px;font-weight:600;margin:8px 0}"
     },
@@ -409,7 +478,7 @@
       "name": "Sample notice",
       "kind": "custom",
       "refersTo": "sample-notice",
-      "description": "Persistent content disclosure on browsing and detail screens; search result cards retain their own fictional-content labels.",
+      "description": "Content disclosure on browsing and sample detail screens; sample search cards retain fictional labels. Personal-plan details instead explain device-only storage and no publishing or sharing.",
       "html": "<aside class=\"ds-notice\">Demo only. Places, activities and attendance are fictional. Nothing here is a verified listing or offer.</aside>",
       "css": ".ds-notice{font-family:'Open Sans',sans-serif;font-size:13px;background:#E4EDE3;color:#182D25;padding:14px;border-radius:12px;max-width:450px}"
     },
@@ -417,14 +486,29 @@
       "name": "Four-tab navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Browser illustration of top-level Shell destinations. Search, detail and My activities routes use a native title and Back bar with tabs hidden. Current physical-device and emulator evidence is listed under extensions.evidence; these browser metrics remain illustrative.",
+      "description": "Browser illustration of top-level Shell destinations. Search, detail, My activities and Create activity routes use a native title and Back bar with tabs hidden. Activities and My activities open creation. Runtime evidence is under extensions.evidence; browser metrics remain illustrative.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><button class=\"ds-tab\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 12 3l9 8v10h-6v-7H9v7H3Z\"/></g></svg><span>Home</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m16 8-3 5-5 3 3-5Z\"/></g></svg><span>Discover</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2\"/></g></svg><span>Activities</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/></g></svg><span>Profile</span></button></nav>",
       "css": ".ds-nav{display:flex;background:#fff;max-width:500px}.ds-tab{flex:1;display:flex;align-items:center;gap:4px;flex-direction:column;padding:12px 4px;font-family:'Open Sans',sans-serif;font-size:12px;color:#52645A;background:transparent;border:0;cursor:pointer}.ds-tab[aria-current]{color:#17624F}.ds-tab:hover{background:#F7F8F3}.ds-tab:focus-visible{outline:2px solid #17624F;outline-offset:-2px}.ds-tab:active{background:#E4EDE3}"
+    },
+    {
+      "name": "Creation text field",
+      "kind": "input",
+      "description": "Illustration of the native Entry using existing input typography and semantic colors, with a persistent semibold body label. Native form also uses platform DatePicker and TimePicker; browser input geometry and focus feedback are illustrative.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Activity name</span><input class=\"ds-entry\" placeholder=\"For example, an evening walk\" maxlength=\"100\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:4px;max-width:420px;color:#182D25;font-family:\"Open Sans\",sans-serif}.ds-field-label{font-size:15px;font-weight:600}.ds-entry{min-height:48px;font-family:\"Open Sans\",sans-serif;font-size:16px;color:#182D25;background:transparent;border:0;border-bottom:1px solid currentColor}.ds-entry::placeholder{color:#52645A}.ds-entry:hover{background:#F7F8F3}.ds-entry:focus-visible{outline:2px solid #17624F;outline-offset:2px}"
+    },
+    {
+      "name": "Personal activity card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Personal-plan card content after the finish-review simplification. Reuses the incumbent card and secondary button; no sample attendance or participation rows. Browser illustration only.",
+      "html": "<article class=\"ds-personal-card\"><h3 class=\"ds-personal-title\">Evening walk</h3><p class=\"ds-personal-schedule\">Example saved date · 18:00</p><p class=\"ds-personal-body\">Your meeting location</p><p class=\"ds-personal-note\">Your activity · saved only on this device</p><button class=\"ds-personal-action\">View details</button></article>",
+      "css": ".ds-personal-card{font-family:\"Open Sans\",sans-serif;color:#182D25;background:#fff;border-radius:16px;padding:20px;max-width:420px}.ds-personal-title{font-size:18px;font-weight:600;margin:0 0 8px}.ds-personal-schedule{font-size:15px;font-weight:600;margin:8px 0}.ds-personal-body{font-size:15px;margin:8px 0}.ds-personal-note{font-size:14px;color:#52645A;margin:8px 0}.ds-personal-action{font-family:\"Open Sans\",sans-serif;font-size:14px;font-weight:600;min-height:48px;min-width:48px;padding:12px 16px;border:0;border-radius:12px;background:#E4EDE3;color:#17624F;cursor:pointer}.ds-personal-action:hover{filter:brightness(.97)}.ds-personal-action:focus-visible{outline:2px solid #17624F;outline-offset:3px}.ds-personal-action:active{filter:brightness(.92)}"
     }
   ],
   "narrative": {
     "northStar": "A familiar city welcome",
-    "overview": "CityLink uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.\n\nThe interface makes fictional content explicit. Local catalog search, place and activity details, category selection, external demo-city maps, local join/leave and My activities have working controls. Activities and Profile open My activities; deals, accounts, personal profiles, friends and activity history remain explanatory planned content. Search, details and local participation extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`; `docs/search-details-direction.md` and `docs/participation-direction.md` record the extension directions.",
+    "overview": "CityLink uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.\n\nThe interface makes fictional content explicit and distinguishes personal plans saved on this device. Local catalog search, place and activity details, category selection, external demo-city maps, local join/leave, My activities and personal activity creation have working controls. Activities and Profile open My activities; Activities and My activities open Create activity. Deals, accounts, personal profiles, friends and activity history remain explanatory planned content. Search, details, local participation and creation extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`; `docs/search-details-direction.md`, `docs/participation-direction.md` and `docs/create-activity-direction.md` record the extension directions.",
     "keyCharacteristics": [
       "Deep green actions and calm neutral surfaces.",
       "Open Sans headings with a compact, readable hierarchy.",
