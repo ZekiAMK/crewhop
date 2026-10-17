@@ -15,4 +15,13 @@ public partial class ActivityDetailPage : ContentPage, IQueryAttributable
 
     public void ApplyQueryAttributes(IDictionary<string, object> query) =>
         viewModel.Load(query.TryGetValue("id", out var id) ? id as string : null);
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await viewModel.RefreshParticipationAsync();
+    }
+
+    private async void OnParticipationClicked(object? sender, EventArgs e) => await viewModel.ToggleParticipationAsync();
+    private async void OnRetryClicked(object? sender, EventArgs e) => await viewModel.RefreshParticipationAsync();
 }

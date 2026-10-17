@@ -12,6 +12,10 @@
                 <Label Text="{Binding Activity.Name}" Style="{StaticResource Title}" />
                 <Label Text="{Binding Activity.Category}" Style="{StaticResource Secondary}" />
                 <controls:SampleNotice />
+                <Button Text="{Binding ActionText}" IsEnabled="{Binding CanChangeParticipation}" Clicked="OnParticipationClicked" AutomationId="ParticipationButton" />
+                <Label Text="{Binding ParticipationMessage}" Style="{StaticResource Secondary}" />
+                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
+                <Button Text="Try loading again" IsVisible="{Binding NeedsLoadRetry}" Clicked="OnRetryClicked" Style="{StaticResource SecondaryButton}" />
                 <Label Text="About this activity" Style="{StaticResource SectionTitle}" />
                 <Label Text="{Binding Activity.Description}" />
                 <Label Text="The sample plan" Style="{StaticResource SectionTitle}" />
@@ -23,7 +27,7 @@
                         <Label Text="{Binding Activity.AttendanceLabel}" Style="{StaticResource Secondary}" />
                     </VerticalStackLayout>
                 </Border>
-                <Label Text="This is an idea, not a scheduled event. Joining, booking and attendee profiles are not available yet." />
+                <Label Text="Joining saves a demo choice on this device. It does not book a place or contact anyone. Real events and attendee profiles are not connected." />
                 <Label Text="Location" Style="{StaticResource SectionTitle}" />
                 <Label Text="Sønderborg is the demo setting. This fictional meeting place has no real address or map pin." Style="{StaticResource Secondary}" />
                 <controls:CityMapLink />

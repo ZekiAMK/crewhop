@@ -6,10 +6,11 @@
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <Label Text="Better together" Style="{StaticResource Title}" />
             <Label Text="Small plans can be the start of a new friendship." Style="{StaticResource Secondary}" />
+            <Button Text="My activities" Clicked="OnMyActivitiesClicked" Style="{StaticResource SecondaryButton}" />
             <controls:SampleNotice />
             <Button Text="Search places &amp; activities" Clicked="OnSearchClicked" />
             <Label Text="Sample social activities" Style="{StaticResource SectionTitle}" />
-            <Label Text="Example days and times, not scheduled events. Creating, joining and leaving activities will come in a later phase." Style="{StaticResource Secondary}" />
+            <Label Text="Example days and times, not scheduled events. Open a card to join or leave locally. Creating activities will come later." Style="{StaticResource Secondary}" />
             <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>

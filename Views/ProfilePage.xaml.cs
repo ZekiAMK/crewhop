@@ -9,4 +9,6 @@ public partial class ProfilePage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    private async void OnMyActivitiesClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities");
 }

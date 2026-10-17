@@ -1,0 +1,24 @@
+using CityLink.ViewModels;
+
+namespace CityLink.Views;
+
+public partial class MyActivitiesPage : ContentPage
+{
+    private readonly MyActivitiesViewModel viewModel;
+
+    public MyActivitiesPage(MyActivitiesViewModel viewModel)
+    {
+        InitializeComponent();
+        this.viewModel = viewModel;
+        BindingContext = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await viewModel.RefreshAsync();
+    }
+
+    private async void OnRetryClicked(object? sender, EventArgs e) => await viewModel.RefreshAsync();
+    private async void OnExploreClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("//activities");
+}

@@ -4,21 +4,23 @@
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="20" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <Label Text="Your space" Style="{StaticResource Title}" />
-            <Label Text="A future home for your people and plans." Style="{StaticResource Secondary}" />
+            <Label Text="Your saved plans, and a future home for your people." Style="{StaticResource Secondary}" />
+            <Button Text="My activities" Clicked="OnMyActivitiesClicked" />
+            <Label Text="See the demo activities you've joined on this device." Style="{StaticResource Secondary}" />
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="12">
                     <Label Text="You're exploring a prototype" Style="{StaticResource CardTitle}" />
-                    <Label Text="No account is connected. This screen is a preview; it does not store a profile or personal information." />
+                    <Label Text="No account is connected. Your activity choices are saved locally; a personal profile and account sync are not available yet." />
                 </VerticalStackLayout>
             </Border>
             <Label Text="Planned for your profile" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout Spacing="24">
                 <VerticalStackLayout Spacing="4"><Label Text="Account information" Style="{StaticResource CardTitle}" /><Label Text="Sign-in and a basic profile · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
-                <VerticalStackLayout Spacing="4"><Label Text="My activities" Style="{StaticResource CardTitle}" /><Label Text="Plans, past activities and visited places · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
+                <VerticalStackLayout Spacing="4"><Label Text="Activity history" Style="{StaticResource CardTitle}" /><Label Text="Past activities, visited places and photos · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
                 <VerticalStackLayout Spacing="4"><Label Text="Friends" Style="{StaticResource CardTitle}" /><Label Text="People you meet along the way · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
                 <VerticalStackLayout Spacing="4"><Label Text="Settings &amp; privacy" Style="{StaticResource CardTitle}" /><Label Text="Account preferences and visibility · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
             </VerticalStackLayout>
-            <Label Text="{Binding AppName, StringFormat='{0} is our working name. Phase 0 · university project.'}" Style="{StaticResource Secondary}" Margin="0,16,0,0" />
+            <Label Text="{Binding AppName, StringFormat='{0} is our working name. University prototype.'}" Style="{StaticResource Secondary}" Margin="0,16,0,0" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

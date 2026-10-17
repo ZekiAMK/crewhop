@@ -14,4 +14,6 @@ public partial class ActivitiesPage : ContentPage
     {
         await Shell.Current.GoToAsync("search");
     }
+
+    private async void OnMyActivitiesClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities");
 }

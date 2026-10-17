@@ -2,11 +2,20 @@
 
 public partial class AppShell : Shell
 {
-	public AppShell()
+	private readonly Services.ActivityParticipation participation;
+	public AppShell(Services.ActivityParticipation participation)
 	{
 		InitializeComponent();
+		this.participation = participation;
         Routing.RegisterRoute("search", typeof(Views.SearchPage));
         Routing.RegisterRoute("place-details", typeof(Views.PlaceDetailPage));
         Routing.RegisterRoute("activity-details", typeof(Views.ActivityDetailPage));
+        Routing.RegisterRoute("my-activities", typeof(Views.MyActivitiesPage));
 	}
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await participation.LoadAsync();
+    }
 }

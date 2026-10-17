@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CityLink.ViewModels" xmlns:models="clr-namespace:CityLink.Models" xmlns:controls="clr-namespace:CityLink.Controls"
+             x:Class="CityLink.Views.MyActivitiesPage" x:DataType="vm:MyActivitiesViewModel" Title="My activities" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
+            <Label Text="Your plans" Style="{StaticResource Title}" />
+            <Label Text="Joined demo activities, saved on this device even after closing the app. No account or real booking is connected." Style="{StaticResource Secondary}" />
+            <Label Text="Loading your activities…" IsVisible="{Binding IsBusy}" />
+            <VerticalStackLayout IsVisible="{Binding HasError}" Spacing="12">
+                <Label Text="{Binding ErrorMessage}" />
+                <Button Text="Try again" Clicked="OnRetryClicked" />
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding ShowResults}" Spacing="16">
+                <Label Text="{Binding Summary}" Style="{StaticResource SectionTitle}" />
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12">
+                    <Label Text="No activities joined yet" Style="{StaticResource CardTitle}" />
+                    <Label Text="Find a sample activity you like, open its details and tap Join activity." />
+                    <Button Text="Explore activities" Clicked="OnExploreClicked" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
+                    <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

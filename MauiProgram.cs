@@ -16,8 +16,12 @@ public static class MauiProgram
             fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
         });
 
-        // Shell resolves pages through DI. Everyone reads the same immutable sample catalog.
+        // Shell resolves pages through DI. Shared models keep participation consistent across screens.
         builder.Services.AddSingleton<SampleCatalog>();
+        builder.Services.AddSingleton<IJoinedActivityStore>(_ => new FileJoinedActivityStore(FileSystem.Current.AppDataDirectory));
+        builder.Services.AddSingleton<ActivityParticipation>();
+        builder.Services.AddTransient<MyActivitiesViewModel>();
+        builder.Services.AddTransient<MyActivitiesPage>();
         builder.Services.AddSingleton<CatalogSearch>();
         builder.Services.AddTransient<SearchViewModel>();
         builder.Services.AddTransient<PlaceDetailViewModel>();
