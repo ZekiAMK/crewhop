@@ -29,7 +29,7 @@ public class SearchViewModel : INotifyPropertyChanged
     public bool HasActivities => Activities.Count > 0;
     public bool IsEmpty => !HasPlaces && !HasActivities;
     public string ResultsSummary => $"{Places.Count} {(Places.Count == 1 ? "place" : "places")} · " +
-        $"{Activities.Count} {(Activities.Count == 1 ? "activity" : "activities")} · fictional samples";
+        $"{Activities.Count} {(Activities.Count == 1 ? "activity" : "activities")} · local results";
 
     public SearchViewModel(CatalogSearch search)
     {
@@ -37,7 +37,7 @@ public class SearchViewModel : INotifyPropertyChanged
         Refresh();
     }
 
-    private void Refresh()
+    public void Refresh()
     {
         (Places, Activities) = search.Search(query);
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));

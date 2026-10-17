@@ -20,7 +20,7 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
 
     public async Task<string?> SetJoinedAsync(string id, bool joined)
     {
-        if (catalog.FindActivity(id) is null)
+        if (catalog.FindActivity(id) is not { IsSample: true })
             return "This activity is no longer available. Go back and choose another one.";
 
         await gate.WaitAsync();

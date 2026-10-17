@@ -27,12 +27,12 @@ static class ParticipationChecks
             var afterLeave = new ActivityParticipation(new SampleCatalog(), store);
             await afterLeave.LoadAsync();
             check(afterLeave.JoinedActivities.Count == 2 && afterLeave.JoinedActivities.All(a => a.Id != "coffee-conversation"), "Leaving persists without removing other choices");
-            var mine = new MyActivitiesViewModel(afterLeave);
+            var mine = new MyActivitiesViewModel(afterLeave, new CreatedActivities(catalog, new CreationTestStore()), catalog);
             await mine.RefreshAsync();
             check(mine.ShowResults && !mine.IsEmpty && mine.Activities.Count == 2, "My activities loads persisted membership");
             foreach (var activity in mine.Activities) await afterLeave.SetJoinedAsync(activity.Id, false);
             await mine.RefreshAsync();
-            check(mine.IsEmpty && mine.Summary == "0 joined demo activities", "Leaving all activities restores the empty state");
+            check(mine.IsEmpty && mine.Summary == "0 saved activities", "Leaving all activities restores the empty state");
             check(await afterLeave.SetJoinedAsync("missing", true) is not null, "Unknown activity cannot be joined");
             await store.WriteAsync(["future-activity"]);
             var future = new ActivityParticipation(new SampleCatalog(), store);
@@ -63,7 +63,7 @@ static class ParticipationChecks
             failureDetail.Load("coffee-conversation");
             await failureDetail.RefreshParticipationAsync();
             check(failureDetail.NeedsLoadRetry && !failureDetail.CanChangeParticipation, "Load failure disables changes and offers retry");
-            var failedMine = new MyActivitiesViewModel(failureService);
+            var failedMine = new MyActivitiesViewModel(failureService, new CreatedActivities(failureCatalog, new CreationTestStore()), failureCatalog);
             await failedMine.RefreshAsync();
             check(failedMine.HasError && !failedMine.IsEmpty && !failedMine.ShowResults, "Load failure is not shown as an empty saved list");
             testStore.FailRead = false;

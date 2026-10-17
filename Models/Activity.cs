@@ -12,13 +12,16 @@ public class Activity : INotifyPropertyChanged
     public int ParticipantCount { get; init; }
     public string Kind { get; init; } = "Social activity";
     public string Description { get; init; } = "";
+    public bool IsCreatedByYou { get; init; }
+    public bool IsSample => !IsCreatedByYou;
+    public string ContentNotice => IsCreatedByYou ? "Your activity · saved only on this device" : "Fictional activity · no real booking";
     public bool IsJoined { get; private set; }
     public bool ParticipationLoaded { get; private set; }
     public int DisplayParticipantCount => ParticipantCount + (IsJoined ? 1 : 0);
-    public string AttendanceLabel => IsJoined
+    public string AttendanceLabel => IsCreatedByYou ? "Your plan · no other attendees connected" : IsJoined
         ? $"{DisplayParticipantCount} demo participants · includes you locally"
         : $"{ParticipantCount} sample participants · not real attendance";
-    public string ParticipationLabel => !ParticipationLoaded ? "Saved status not loaded"
+    public string ParticipationLabel => IsCreatedByYou ? "Created by you" : !ParticipationLoaded ? "Saved status not loaded"
         : IsJoined ? "Joined on this device" : "Not joined · demo activity";
 
     internal void SetParticipation(bool joined)

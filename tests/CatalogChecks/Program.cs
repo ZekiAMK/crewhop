@@ -79,3 +79,5 @@ discover.SelectedCategory = "All";
 Check(discover.Places.Count == 3, "Resetting the category still restores every place");
 Console.WriteLine($"{checks} catalog checks passed.");
 await ParticipationChecks.Run(Check);
+await CreationChecks.Run(Check);
+Console.WriteLine($"{checks} total checks passed.");

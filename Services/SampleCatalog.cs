@@ -16,7 +16,13 @@ public class SampleCatalog
         new Place { Id = "sample-clothing", Name = "Sample clothing shop", Category = "Clothing stores", Area = "Demo shopping street", Icon = "place_shop.png", Description = "An example of a clothing store in the discovery list.", Details = "An imagined shop for browsing everyday clothes while exploring the city. This is a sample listing, with no real products, stock information, prices or student offers." }
     };
 
-    public IReadOnlyList<Activity> Activities { get; } = new List<Activity>
+    public IReadOnlyList<Activity> Created { get; private set; } = [];
+    public IReadOnlyList<Activity> Activities => SampleActivities.Concat(Created).ToList();
+
+    internal void SetCreatedActivities(IReadOnlyList<CreatedActivity> activities) =>
+        Created = activities.OrderBy(a => a.StartsAt).Select(a => a.ToActivity()).ToList();
+
+    public IReadOnlyList<Activity> SampleActivities { get; } = new List<Activity>
     {
         new Activity { Id = "coffee-conversation", Name = "Coffee & conversation", Category = "Coffee meetup", Location = "Sample café", Schedule = "Example Friday · 16:00", ParticipantCount = 4, Description = "An imagined coffee meetup for newcomers to swap stories about life in the city. Come with a topic or simply listen. This is an activity idea, with no real host or scheduled gathering." },
         new Activity { Id = "friendly-kickabout", Name = "A friendly kickabout", Category = "Football", Location = "Sample playing field", Schedule = "Example Saturday · 14:00", ParticipantCount = 8, Description = "A fictional, informal football session focused on meeting people and having a friendly game. The sample plan welcomes different experience levels. No pitch or equipment has been booked." },

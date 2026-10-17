@@ -9,6 +9,6 @@ public class ActivitiesViewModel
 
     public ActivitiesViewModel(SampleCatalog catalog)
     {
-        Activities = catalog.Activities;
+        Activities = catalog.SampleActivities;
     }
 }

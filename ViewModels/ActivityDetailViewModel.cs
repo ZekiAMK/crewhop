@@ -13,7 +13,8 @@ public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipatio
     public string ErrorMessage { get; private set; } = "";
     public bool HasError => ErrorMessage.Length > 0;
     public bool NeedsLoadRetry => HasError && !participation.IsLoaded;
-    public bool CanChangeParticipation => IsAvailable && participation.IsLoaded && !IsBusy;
+    public bool CanChangeParticipation => IsAvailable && Activity.IsSample && participation.IsLoaded && !IsBusy;
+    public string PlanHeading => Activity.IsCreatedByYou ? "Your plan" : "The sample plan";
     public string ActionText => IsBusy ? "Please wait…" : Activity.IsJoined ? "Leave activity" : "Join activity";
     public string ParticipationMessage => Activity.IsJoined
         ? "You're in. Your choice is saved on this device."
@@ -30,6 +31,7 @@ public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipatio
 
     public async Task RefreshParticipationAsync()
     {
+        if (Activity.IsCreatedByYou) return;
         if (IsBusy) return;
         IsBusy = true;
         Notify();

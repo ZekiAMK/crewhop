@@ -4,7 +4,7 @@ using Activity = CityLink.Models.Activity;
 
 namespace CityLink.ViewModels;
 
-public class MyActivitiesViewModel(ActivityParticipation participation) : INotifyPropertyChanged
+public class MyActivitiesViewModel(ActivityParticipation participation, CreatedActivities created, SampleCatalog catalog) : INotifyPropertyChanged
 {
     public IReadOnlyList<Activity> Activities { get; private set; } = [];
     public bool IsBusy { get; private set; }
@@ -12,7 +12,7 @@ public class MyActivitiesViewModel(ActivityParticipation participation) : INotif
     public bool HasError => ErrorMessage.Length > 0;
     public bool ShowResults => !IsBusy && !HasError;
     public bool IsEmpty => ShowResults && Activities.Count == 0;
-    public string Summary => $"{Activities.Count} joined demo {(Activities.Count == 1 ? "activity" : "activities")}";
+    public string Summary => $"{Activities.Count} saved {(Activities.Count == 1 ? "activity" : "activities")}";
 
     public async Task RefreshAsync()
     {
@@ -21,8 +21,10 @@ public class MyActivitiesViewModel(ActivityParticipation participation) : INotif
         Notify();
         try
         {
-            ErrorMessage = await participation.LoadAsync() ?? "";
-            Activities = participation.JoinedActivities;
+            var createdError = await created.LoadAsync();
+            var joinedError = await participation.LoadAsync();
+            ErrorMessage = string.Join("\n", new[] { createdError, joinedError }.Where(e => e is not null));
+            Activities = catalog.Created.Concat(participation.JoinedActivities).ToList();
         }
         finally { IsBusy = false; Notify(); }
     }
