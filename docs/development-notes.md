@@ -1,5 +1,13 @@
 # Development notes
 
+## Local participation
+
+`ActivityParticipation` coordinates shared sample membership and serializes storage operations. `FileJoinedActivityStore` writes version 1 JSON (`Version`, `ActivityIds`) to `FileSystem.Current.AppDataDirectory/joined-activities.json`. It flushes a sibling temporary file before replacing the saved file. Models change only after a successful write. Read failures disable changes and offer retry instead of treating unreadable data as an empty list; write failures preserve the previous choice. Unknown saved IDs are retained for future catalog versions but are not displayed.
+
+`Activity` raises change notifications so attendance and membership labels stay consistent on Home, Search and Activities. Detail pages load participation before enabling their action. My activities refreshes when it appears, including when returning after leaving an activity. There is no account sync or real booking; sample attendance is a fictional base plus the device's local choice.
+
+The dependency-free console checks source-link the actual service and view models. They cover file round trips, fresh-service restarts, serialized concurrent joins, duplicates, leave behavior, invalid data, blocked replacement, recovery and rapid taps. Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj`.
+
 ## How the pieces fit
 
 `App` creates a window containing `AppShell`. Shell defines the four bottom tabs. `MauiProgram` registers the pages, view models and one shared `SampleCatalog` using MAUI's built-in dependency injection. Shell resolves a page's constructor dependencies when it first needs that page.
@@ -19,7 +27,7 @@ Most values never change during a session, so most view models need only read-on
 | Folder | Responsibility |
 | --- | --- |
 | `Models` | Data shapes without screen or network logic |
-| `Services` | The local sample catalog; future data access belongs here |
+| `Services` | Sample catalog, search, participation coordination and local file storage |
 | `ViewModels` | Screen data and application logic |
 | `Views` | Page layouts and UI-only navigation handlers |
 | `Controls` | Reused card layouts and the sample warning |
@@ -34,7 +42,7 @@ Most values never change during a session, so most view models need only read-on
 
 Home's event handlers are deliberately small and contain only navigation. `GoToAsync("//discover?category=Restaurants")` selects the Discover tab and supplies a filter. `DiscoverPage.ApplyQueryAttributes` decodes that value and hands it to the view model, which accepts only known categories. The “browse all” action explicitly selects `All`, even when a previous visit had a filter.
 
-`async void` is used only for UI event handlers because the event signature requires it. The handlers await Shell navigation; future service methods should return `Task` and support cancellation/error handling as needed. Sample data is already in memory, so fake asynchronous loading is unnecessary.
+`async void` is limited to UI event handlers and native lifecycle overrides. The handlers await Shell navigation or Task-returning view-model methods. Participation performs real asynchronous file I/O; catalog search remains synchronous in memory.
 
 ## Search, details and maps
 
@@ -44,7 +52,7 @@ Search and details use registered relative Shell routes: `search`, `place-detail
 
 `CityMapLink` uses MAUI's `Map.Default.TryOpenAsync` with the real demo city's placemark. Android's manifest declares the `geo` intent query. It requests no location permission, adds no venue coordinates, disables the button during launch and shows an inline retry explanation if launch fails. An embedded Android map would need a provider/API-key setup and real location data. See [opening a map app](https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/appmodel/maps?view=net-maui-10.0) and [MAUI map setup](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0).
 
-Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 31 checks against the actual catalog/search/detail view models. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
+Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 31 catalog checks and 19 participation checks against actual application source. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
 
 ## Add a screen
 
@@ -60,7 +68,7 @@ Keep four tabs for now; a future map does not automatically require a fifth tab.
 
 All records are in `Services/SampleCatalog.cs`. Add a place there, using a category from `Categories`. If adding a category, update `Categories` and optionally Home's shortcut buttons. Update the relevant wording and verification counts when the sample set changes.
 
-Add an activity to `Activities`. Its schedule is a display string on purpose: “Example Friday” cannot accidentally turn into a claimed real event date. Participant counts are fixed examples. Do not add real contact details, offers, people or venues without agreeing how those records will be verified.
+Add an activity to `Activities` with a stable unique ID, because saved choices refer to that ID. Its schedule is a display string on purpose: “Example Friday” cannot accidentally turn into a claimed real event date. Participant counts use fixed fictional bases plus the device's local joined choice. Do not add real contact details, offers, people or venues without agreeing how those records will be verified.
 
 The Home view model selects a small preview from the same catalog, so it cannot drift into a separate dataset. `BindableLayout` is sufficient for three places and four activities; switch to a virtualized `CollectionView` before displaying a large or paginated feed.
 

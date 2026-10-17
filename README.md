@@ -20,10 +20,19 @@ This is a local demonstration, not a live service. Sønderborg is a fixed demons
 | Home | Welcome, categories, search entry and tappable sample cards | Actual popularity and student deals |
 | Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
 | Discover | Local category filtering of three sample places; place details; external city map | Embedded map, real listings, distance/popularity/deal filters |
-| Activities | Four sample social activities with detail pages | Public events, creating/joining/leaving, attendee profiles |
-| Profile | Clearly labeled account/friends/settings preview | Authentication, profile management, privacy controls |
+| Activities | Four sample activities with details, local join/leave and saved My activities | Public events, creating activities, shared attendance and attendee profiles |
+| Profile | My activities entry and account/friends/settings preview | Authentication, profile management, privacy controls |
 
-No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. No personal data is collected by application code. **Open city map** asks your installed maps app to show Sønderborg, Denmark. It does not place fictional venues on a map or request the phone's location. Map loading depends on the external app and its connection.
+No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. Joined activity IDs are saved in an app-private JSON file on this device; no identity or account sync is connected. **Open city map** asks your installed maps app to show Sønderborg, Denmark. It does not place fictional venues on a map or request the phone's location. Map loading depends on the external app and its connection.
+
+## Try joining and leaving
+
+1. Open an activity from Activities, Home or Search and tap **Join activity**.
+2. Open **My activities** from Activities or Profile to see your saved choices.
+3. Close and reopen CityLink. Your choices remain saved on this device.
+4. Open a joined activity and tap **Leave activity**. It disappears from My activities, and the choice remains removed after a restart.
+
+These are local demo choices, not real bookings. Participant counts add your local choice to fictional sample attendance. Uninstalling or clearing app data removes local choices; there is no account recovery or cross-device sync. A save error keeps the previous choice and offers another attempt.
 
 ## Try search and details
 
@@ -85,7 +94,7 @@ CityLink/
   Models/                    Place and activity records
   Services/SampleCatalog.cs   All fictional sample content
   ViewModels/                Screen data and local filtering
-  Views/                     Four XAML screens with small code-behind files
+  Views/                     Tab, search, detail and My activities screens
   Controls/                  Reused place/activity cards and sample notice
   Resources/                 Colors, styles, fonts and original vector icons
   Platforms/Android/         Android entry points and manifest
@@ -96,7 +105,7 @@ CityLink/
 
 See [development notes](docs/development-notes.md) for MVVM, navigation, adding content and renaming. See [requirements status](docs/requirements-status.md) for all requirements from the supplied Technical Requirements document, including targets that have not been measured. See [verification](docs/verification.md) for the actual build and runtime checks.
 
-The sample lists are intentionally small and in memory. They reset with the process; there is no persistence or network failure handling. The UI supports light/dark resources and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
+The sample catalog is intentionally small and in memory; joined activity IDs persist separately in the app's data directory. Storage errors are surfaced without overwriting unreadable saved data. There is no network failure handling because no backend is connected. The UI supports light/dark resources and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
 
 The next phase should agree a small end-to-end user journey and its acceptance criteria before choosing data storage, authentication or providers. Moderation, privacy and real listing provenance need design decisions before adding user or business content.
 

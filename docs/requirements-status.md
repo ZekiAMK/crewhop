@@ -17,11 +17,11 @@ Statuses: **Not started** = no functional implementation; **Placeholder** = visi
 | CD-6 | Search for places and activities | Partially implemented | Working local search across all seven samples, grouped results, empty/clear states and detail navigation. No real catalog or backend search. |
 | CD-7 | Filter by category, distance, popularity and available deals | Partially implemented | Only local category filtering works. Other criteria are not implemented. |
 | EC-1 | See public events happening in the city | Placeholder | Separate public-events empty state; no feed or public-event records. |
-| EC-2 | Create social activities for others to join | Not started | Sample cards cannot be created or joined. |
-| EC-3 | Display the number attending an activity | Placeholder | Fixed values explicitly labeled sample participants; no attendance state. |
+| EC-2 | Create social activities for others to join | Not started | Local sample joining works; users cannot create activities or invite others. |
+| EC-3 | Display the number attending an activity | Partially implemented | Fictional base count adds the saved local choice and updates across screens. No real shared attendance. |
 | EC-4 | Show who is attending, subject to privacy settings | Not started | No attendee identities or privacy rules. |
 | EC-5 | Adaptive recommendations based on energy level or social feeling | Not started | No preference input, matching or algorithm. |
-| EC-6 | Join and leave activities | Not started | No membership actions or storage. |
+| EC-6 | Join and leave activities | Partially implemented | Join/leave works for samples; My activities persists choices locally across process restarts. No account, server membership or real booking. |
 | EC-7 | Distinguish public events from private/social activities | Placeholder | Social examples are labeled and public events have a separate empty state; no public/private access behavior. |
 | SN-1 | Add each other as friends after meeting through an activity | Placeholder | Friends is listed in Profile; no friend relationships. |
 | SN-2 | Mark plans to visit a restaurant or place | Not started | No visit planning. |
@@ -39,13 +39,13 @@ Statuses: **Not started** = no functional implementation; **Placeholder** = visi
 | --- | --- | --- | --- |
 | U-1 | Simple/easy navigation for non-technical and first-time users | Partially implemented | Four labeled native tabs and clear sample notices; representative usability testing still needed. |
 | U-2 | Find a place, activity or event within 3 minutes | Not started | Needs a defined task and timed tests with representative users/data. |
-| U-3 | Create or join an activity in at most 5 steps | Not started | Those flows do not exist. |
+| U-3 | Create or join an activity in at most 5 steps | Partially implemented | A visible activity can be opened and joined in two taps; activity creation is absent. No formal usability study. |
 | P-1 | Pages and data load within 3 seconds under average network conditions | Not started | No network data source or benchmark. Local samples do not prove this. |
 | P-2 | Activity/friend notifications arrive within 10 seconds | Not started | No notifications or delivery measurements. |
 | P-3 | User actions provide a visible response within 1 second | Partially implemented | Tab/filter actions visibly respond; no instrumented timing or device coverage yet. |
 | PS-1 | Users control personal information visibility in settings | Placeholder | Settings preview only; no stored personal information or visibility controls. |
 | PS-2 | Encrypt app/server communication | Not started | No application server communication to validate. |
-| R-1 | Avoid losing user data during normal operation | Not started | No user data persistence; sample records are not evidence. |
+| R-1 | Avoid losing user data during normal operation | Partially implemented | Local choices use replace-after-write JSON storage; restart and simulated failure checks cover preservation/retry. Broader reliability, backup and account recovery are unverified. |
 | R-2 | Show errors during network problems and allow retry | Not started | No network actions, error or retry flow. |
 | S-1 | Handle at least 10,000 users without major changes | Not started | No backend, load test or capacity evidence. |
 | S-2 | Support multiple cities/countries | Not started | One fixed demonstration city; no city selection/data model. |

@@ -65,12 +65,25 @@ Date: 17 October 2026. User-authorized scope: working local search, place/activi
 
 The earlier store-enabled debug package crashed on this phone during resource fallback. The documented standalone configuration uses separate embedded assemblies instead. This is a development packaging workaround, not a production-release test.
 
+## Local participation update — 0.3.0
+
+Date: 17 October 2026. User-authorized scope: join/leave, My activities with persistence after closing the app, unchanged branding and an S22 Ultra update.
+
+- The source-linked console suite passed 31 catalog checks and 19 participation checks. Participation coverage includes first launch, repeat joins, shared counts, concurrent saves, fresh-service file reads, leaving only the selected activity, empty/list states, unknown IDs, malformed/unsupported files, blocked replacement, read/write retries and duplicate taps while saving. An initial invalid-data exception handling gap was found and corrected before the successful run.
+- ARM64 and x64 standalone debug packages built with zero warnings/errors, using the existing separate embedded assembly configuration. No dependency, branding token, icon or font changed.
+- Version 0.3.0 (code 3) was installed over the existing app on the S22 Ultra without clearing data. In its normal dark/110% text configuration, Activities opened My activities, the empty state returned to Activities, search found coffee, and Join activity changed to Leave activity. Search reflected the joined status and increased demo count. My activities displayed the joined sample.
+- Force-stopping and reopening CityLink retained the joined sample, reachable from Profile. Leaving it updated the detail action and emptied My activities after Back. Another force-stop/relaunch retained the empty list. The test choice was removed, and the app was left on My activities. The phone's display settings were unchanged. The final app-process log inspection found no fatal/unhandled exception or binding-error matches.
+- Pixel 7 / Android 14 emulator checks repeated the join flow in light/default text and the persisted-list/leave/restart flow in dark/130% text. Wrapped attendance and the empty-state action remained readable. Native screenshots and UI assertions are retained under ignored `.impeccable/review/*participation*.png` and `.local/participation-*.log`.
+- Storage failure states were verified through source-linked service/view-model checks, not injected into the physical phone. Tablet layouts, screen-reader behavior, account recovery, cross-device sync, real membership and production reliability are outside this verification.
+- The independent native finish review returned **ship** with no material fixes after inspecting twelve required participation captures and the implementation evidence. It confirmed preservation of the existing visual system at the tested sizes; it did not certify untested accessibility or storage-error rendering. The isolated emulator was restored to light/default text and stopped afterward.
+
 ## Manual repeat checklist
 
 1. Launch into Home. Confirm the temporary name and demonstration city.
 2. Open each tab. Return to Home and try its category shortcuts.
 3. In Discover choose each category, then All. Confirm one matching place per category and three for All.
-4. Scroll through Home and Activities. Confirm sample notices and no real offers/join controls.
+4. Scroll through Home and Activities. Confirm sample notices and no real offers. Open an activity, join it, and find it under My activities from Activities or Profile.
 5. Open Profile. Confirm it states that no account is connected.
 6. Repeat with dark mode and larger system text. Check readability, scrolling and bottom-tab visibility.
 7. Check Android logs for application exceptions and binding failures.
+8. Force-stop and reopen the app; confirm joined choices remain. Leave an activity, return to My activities and restart again; confirm it stays removed without affecting other choices.

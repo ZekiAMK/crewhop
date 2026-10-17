@@ -268,50 +268,92 @@
         "Views/SearchPage.xaml",
         "Views/PlaceDetailPage.xaml",
         "Views/ActivityDetailPage.xaml",
-        "Controls/CityMapLink.xaml"
+        "Controls/CityMapLink.xaml",
+        "docs/participation-direction.md",
+        "docs/verification.md",
+        "Views/MyActivitiesPage.xaml",
+        "ViewModels/ActivityDetailViewModel.cs",
+        "ViewModels/MyActivitiesViewModel.cs",
+        "Services/ActivityParticipation.cs",
+        "Services/FileJoinedActivityStore.cs"
       ],
       "limitations": [
         "No image comps; context launcher unavailable. Native design detector not applicable.",
         "Tablet layouts, TalkBack, formal accessibility, performance, measured touch-target sizes and the no-maps-app path remain untested.",
-        "Current evidence covers the S22 Ultra in dark/110% text and Pixel 7 emulator in light/default and dark/130% text. This documentation records the implementation session evidence, not a separate screenshot inspection.",
+        "Current 0.3.0 evidence covers the S22 Ultra in dark/110% text and Pixel 7 emulator in light/default and dark/130% text. The independent finish reviewer inspected twelve native participation captures and returned ship with no material fixes. This documenter records that evidence without another screenshot inspection.",
         "Tonal ramps are synthesized OKLCH panel metadata, not declared application colors.",
         "Browser snippets approximate native components; preview hover/focus/active rules do not claim implemented native states.",
         "Open Sans is not embedded into preview snippets; fallback sans-serif may render.",
-        "Preview place/activity text is illustrative; consult SampleCatalog for actual fixtures."
+        "Preview place/activity text is illustrative; consult SampleCatalog for actual fixtures.",
+        "Storage failure handling has source-linked service/view-model checks; its appearance has no device capture. Account recovery, cross-device sync, real membership and production reliability are outside verification."
       ],
       "runtime": {
-        "target": "Version 0.2.0: Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
+        "target": "Version 0.3.0: Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
         "configurations": [
           "S22 Ultra: dark theme / 110% text",
           "Pixel 7 emulator: light theme / default text",
           "Pixel 7 emulator: dark theme / 130% text"
         ],
         "verified": [
-          "ARM64 and x64 builds: zero warnings/errors; 31 actual-source checks",
-          "Enter preserves search results",
-          "Lunch search opens correct place; Back preserves results",
-          "Coffee search opens activity; Back preserves results",
-          "No-match state and Clear restore all seven records",
-          "Home Restaurants shortcut and detail Back preserve category",
-          "Search opens from Activities",
-          "External geo intent displays Sønderborg in Google Maps",
-          "Emulator search/detail readability and lower map-action reachability"
+          "ARM64 and x64 standalone debug builds: zero warnings/errors; 31 catalog checks and 19 participation checks against actual source",
+          "Activities opens My activities; the empty state returns to Activities",
+          "Join activity changes to Leave activity after saving; search reflects joined status and the increased demo count",
+          "My activities displays joined samples; local file-backed activity IDs persist after force-stop/relaunch and remain reachable from Profile",
+          "Leaving updates the detail action and empties My activities after Back; another restart retains the empty list",
+          "Pixel light/default participation flow and dark/130% persisted-list, leave and restart states remain readable, including wrapped attendance and the empty-state action",
+          "Independent native finish review inspected twelve required participation captures and returned ship with no material fixes"
         ],
-        "crashObservation": "No app-process crash or binding-error matches observed during the recorded checks",
+        "crashObservation": "No fatal/unhandled exception or binding-error matches observed in the final app-process log inspection",
         "screenshots": [
-          ".impeccable/review/s22-final-search-place.png",
-          ".impeccable/review/s22-final-place-details.png",
-          ".impeccable/review/s22-final-search-empty.png",
-          ".impeccable/review/s22-final-activity-details.png",
-          ".impeccable/review/s22-final-activity-map.png",
-          ".impeccable/review/s22-final-discover.png",
-          ".impeccable/review/emulator-light-final-search-place.png",
-          ".impeccable/review/emulator-light-final-place-details.png",
-          ".impeccable/review/emulator-large-final-search-activity.png",
-          ".impeccable/review/emulator-large-final-activity-details.png",
-          ".impeccable/review/emulator-large-final-activity-map.png"
+          ".impeccable/review/s22-participation-empty.png",
+          ".impeccable/review/s22-participation-joinable.png",
+          ".impeccable/review/s22-participation-joined.png",
+          ".impeccable/review/s22-participation-saved.png",
+          ".impeccable/review/s22-participation-restarted.png",
+          ".impeccable/review/s22-participation-left-restarted.png",
+          ".impeccable/review/pixel-light-participation-empty.png",
+          ".impeccable/review/pixel-light-participation-joinable.png",
+          ".impeccable/review/pixel-light-participation-joined.png",
+          ".impeccable/review/pixel-light-participation-saved.png",
+          ".impeccable/review/pixel-large-participation-restarted.png",
+          ".impeccable/review/pixel-large-participation-left-restarted.png"
         ]
-      }
+      },
+      "historicalRuntime": [
+        {
+          "target": "Version 0.2.0: Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
+          "configurations": [
+            "S22 Ultra: dark theme / 110% text",
+            "Pixel 7 emulator: light theme / default text",
+            "Pixel 7 emulator: dark theme / 130% text"
+          ],
+          "verified": [
+            "ARM64 and x64 builds: zero warnings/errors; 31 actual-source checks",
+            "Enter preserves search results",
+            "Lunch search opens correct place; Back preserves results",
+            "Coffee search opens activity; Back preserves results",
+            "No-match state and Clear restore all seven records",
+            "Home Restaurants shortcut and detail Back preserve category",
+            "Search opens from Activities",
+            "External geo intent displays Sønderborg in Google Maps",
+            "Emulator search/detail readability and lower map-action reachability"
+          ],
+          "crashObservation": "No app-process crash or binding-error matches observed during the recorded checks",
+          "screenshots": [
+            ".impeccable/review/s22-final-search-place.png",
+            ".impeccable/review/s22-final-place-details.png",
+            ".impeccable/review/s22-final-search-empty.png",
+            ".impeccable/review/s22-final-activity-details.png",
+            ".impeccable/review/s22-final-activity-map.png",
+            ".impeccable/review/s22-final-discover.png",
+            ".impeccable/review/emulator-light-final-search-place.png",
+            ".impeccable/review/emulator-light-final-place-details.png",
+            ".impeccable/review/emulator-large-final-search-activity.png",
+            ".impeccable/review/emulator-large-final-activity-details.png",
+            ".impeccable/review/emulator-large-final-activity-map.png"
+          ]
+        }
+      ]
     }
   },
   "components": [
@@ -359,8 +401,8 @@
       "name": "Activity card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Fictional activity hierarchy with no join action. Native cards open details by tap or a secondary View details button; this browser illustration shows the content hierarchy only.",
-      "html": "<article class=\"ds-card\"><h3 class=\"ds-title\">Sample activity</h3><p class=\"ds-secondary\">Social activity</p><p class=\"ds-schedule\">Example day and time</p><p class=\"ds-body\">Example meeting place</p><p class=\"ds-secondary\">Fictional activity · no booking or joining</p></article>",
+      "description": "Fictional activity hierarchy with local participation status and no real booking. Native cards open details by tap or a secondary View details button; join/leave is available in details. My activities reuses these cards. This browser illustration shows the content hierarchy only.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-title\">Sample activity</h3><p class=\"ds-secondary\">Social activity</p><p class=\"ds-schedule\">Example day and time</p><p class=\"ds-body\">Example meeting place</p><p class=\"ds-secondary\">Fictional activity · no real booking</p></article>",
       "css": ".ds-card{font-family:'Open Sans',sans-serif;color:#182D25;background:#fff;border-radius:16px;padding:20px;max-width:420px}.ds-title{font-size:18px;font-weight:600;margin:0 0 8px}.ds-body{font-size:15px;margin:8px 0}.ds-secondary{font-size:14px;color:#52645A;margin:8px 0}.ds-schedule{font-size:15px;font-weight:600;margin:8px 0}"
     },
     {
@@ -375,14 +417,14 @@
       "name": "Four-tab navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Browser illustration of top-level Shell destinations. Search and detail routes use a native title and Back bar with tabs hidden. Current physical-device and emulator evidence is listed under extensions.evidence; these browser metrics remain illustrative.",
+      "description": "Browser illustration of top-level Shell destinations. Search, detail and My activities routes use a native title and Back bar with tabs hidden. Current physical-device and emulator evidence is listed under extensions.evidence; these browser metrics remain illustrative.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><button class=\"ds-tab\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 12 3l9 8v10h-6v-7H9v7H3Z\"/></g></svg><span>Home</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m16 8-3 5-5 3 3-5Z\"/></g></svg><span>Discover</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2\"/></g></svg><span>Activities</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/></g></svg><span>Profile</span></button></nav>",
       "css": ".ds-nav{display:flex;background:#fff;max-width:500px}.ds-tab{flex:1;display:flex;align-items:center;gap:4px;flex-direction:column;padding:12px 4px;font-family:'Open Sans',sans-serif;font-size:12px;color:#52645A;background:transparent;border:0;cursor:pointer}.ds-tab[aria-current]{color:#17624F}.ds-tab:hover{background:#F7F8F3}.ds-tab:focus-visible{outline:2px solid #17624F;outline-offset:-2px}.ds-tab:active{background:#E4EDE3}"
     }
   ],
   "narrative": {
     "northStar": "A familiar city welcome",
-    "overview": "CityLink uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.\n\nThe interface makes fictional content explicit. Local catalog search, place and activity details, category selection and external demo-city maps have working controls; deals and account/profile features remain explanatory content. Search and details extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`.",
+    "overview": "CityLink uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.\n\nThe interface makes fictional content explicit. Local catalog search, place and activity details, category selection, external demo-city maps, local join/leave and My activities have working controls. Activities and Profile open My activities; deals, accounts, personal profiles, friends and activity history remain explanatory planned content. Search, details and local participation extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`; `docs/search-details-direction.md` and `docs/participation-direction.md` record the extension directions.",
     "keyCharacteristics": [
       "Deep green actions and calm neutral surfaces.",
       "Open Sans headings with a compact, readable hierarchy.",
