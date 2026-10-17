@@ -5,13 +5,33 @@ namespace CityLink.Views;
 public partial class SearchPage : ContentPage
 {
     private readonly SearchViewModel viewModel;
+    private readonly Services.CreatedActivities created;
 
-    public SearchPage(SearchViewModel viewModel)
+    public SearchPage(SearchViewModel viewModel, Services.CreatedActivities created)
     {
         InitializeComponent();
         this.viewModel = viewModel;
+        this.created = created;
         BindingContext = viewModel;
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await LoadCreatedAsync();
+    }
+
+    private async Task LoadCreatedAsync()
+    {
+        RetryLoad.IsEnabled = false;
+        var error = await created.LoadAsync();
+        LoadError.Text = error;
+        LoadError.IsVisible = RetryLoad.IsVisible = error is not null;
+        RetryLoad.IsEnabled = true;
+        viewModel.Refresh();
+    }
+
+    private async void OnRetryLoad(object? sender, EventArgs e) => await LoadCreatedAsync();
 
     private async void OnSearchSubmitted(object? sender, EventArgs e)
     {

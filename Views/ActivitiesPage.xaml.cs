@@ -16,4 +16,5 @@ public partial class ActivitiesPage : ContentPage
     }
 
     private async void OnMyActivitiesClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities");
+    private async void OnCreateClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("create-activity");
 }

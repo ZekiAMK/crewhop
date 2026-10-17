@@ -14,6 +14,10 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
     public bool IsBusy { get; private set; }
     public bool IsSaved { get; private set; }
     public bool CanEdit => !IsBusy && !IsSaved;
+    public bool ShowForm => !IsSaved;
+    public string TitleText => IsSaved ? "Activity saved" : "Make a plan";
+    public string SavedSchedule => Date is not null && Time is not null
+        ? (Date.Value.Date + Time.Value).ToString("ddd, d MMM yyyy · HH:mm") : "";
     public string SaveText => IsBusy ? "Saving…" : "Save activity";
     public string ErrorMessage { get; private set; } = "";
     public bool HasError => ErrorMessage.Length > 0;

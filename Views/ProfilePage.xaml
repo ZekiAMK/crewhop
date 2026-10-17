@@ -6,7 +6,7 @@
             <Label Text="Your space" Style="{StaticResource Title}" />
             <Label Text="Your saved plans, and a future home for your people." Style="{StaticResource Secondary}" />
             <Button Text="My activities" Clicked="OnMyActivitiesClicked" />
-            <Label Text="See the demo activities you've joined on this device." Style="{StaticResource Secondary}" />
+            <Label Text="See your own plans and the sample activities you've joined on this device." Style="{StaticResource Secondary}" />
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="12">
                     <Label Text="You're exploring a prototype" Style="{StaticResource CardTitle}" />

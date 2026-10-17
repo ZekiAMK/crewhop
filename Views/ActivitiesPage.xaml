@@ -7,10 +7,11 @@
             <Label Text="Better together" Style="{StaticResource Title}" />
             <Label Text="Small plans can be the start of a new friendship." Style="{StaticResource Secondary}" />
             <Button Text="My activities" Clicked="OnMyActivitiesClicked" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Create activity" Clicked="OnCreateClicked" />
             <controls:SampleNotice />
             <Button Text="Search places &amp; activities" Clicked="OnSearchClicked" />
             <Label Text="Sample social activities" Style="{StaticResource SectionTitle}" />
-            <Label Text="Example days and times, not scheduled events. Open a card to join or leave locally. Creating activities will come later." Style="{StaticResource Secondary}" />
+            <Label Text="These are fictional examples. Open a card to join or leave locally, or create your own plan above." Style="{StaticResource Secondary}" />
             <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>

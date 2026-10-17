@@ -8,12 +8,14 @@
             <SearchBar x:Name="CatalogSearchBar" Placeholder="Try coffee, lunch or football" Text="{Binding Query, Mode=TwoWay}"
                        SearchButtonPressed="OnSearchSubmitted" AutomationId="CatalogSearchInput" SemanticProperties.Description="Search sample places and activities" />
             <Label Text="{Binding ResultsSummary}" Style="{StaticResource Secondary}" />
+            <Label x:Name="LoadError" IsVisible="False" />
+            <Button x:Name="RetryLoad" Text="Try loading again" IsVisible="False" Clicked="OnRetryLoad" />
         </VerticalStackLayout>
         <ScrollView Grid.Row="1" x:Name="ResultsScroll">
             <VerticalStackLayout Spacing="12">
                 <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12" Padding="0,24">
                     <Label Text="No matches yet" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Try a name, category or description, such as coffee or lunch. All results come from our small fictional sample catalog." />
+                    <Label Text="Try a name, category or location, such as coffee or lunch. Search includes fictional samples and your saved activities." />
                     <Button Text="Clear search" Clicked="OnClearSearch" HorizontalOptions="Start" />
                 </VerticalStackLayout>
                 <VerticalStackLayout IsVisible="{Binding HasPlaces}" Spacing="12">

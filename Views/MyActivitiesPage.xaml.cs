@@ -21,4 +21,5 @@ public partial class MyActivitiesPage : ContentPage
 
     private async void OnRetryClicked(object? sender, EventArgs e) => await viewModel.RefreshAsync();
     private async void OnExploreClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("//activities");
+    private async void OnCreateClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("create-activity");
 }

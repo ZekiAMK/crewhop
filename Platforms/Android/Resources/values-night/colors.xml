@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimaryDark">#111C18</color>
+    <!-- Use the existing dark-theme accent for native picker text and selection. -->
+    <color name="colorAccent">#A4DBC7</color>
 </resources>

@@ -20,6 +20,10 @@ public static class MauiProgram
         builder.Services.AddSingleton<SampleCatalog>();
         builder.Services.AddSingleton<IJoinedActivityStore>(_ => new FileJoinedActivityStore(FileSystem.Current.AppDataDirectory));
         builder.Services.AddSingleton<ActivityParticipation>();
+        builder.Services.AddSingleton<ICreatedActivityStore>(_ => new FileCreatedActivityStore(FileSystem.Current.AppDataDirectory));
+        builder.Services.AddSingleton<CreatedActivities>();
+        builder.Services.AddTransient<CreateActivityViewModel>();
+        builder.Services.AddTransient<CreateActivityPage>();
         builder.Services.AddTransient<MyActivitiesViewModel>();
         builder.Services.AddTransient<MyActivitiesPage>();
         builder.Services.AddSingleton<CatalogSearch>();

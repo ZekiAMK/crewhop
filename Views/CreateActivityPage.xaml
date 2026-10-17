@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CityLink.ViewModels" x:Class="CityLink.Views.CreateActivityPage" x:DataType="vm:CreateActivityViewModel"
+             Title="Create activity" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <ScrollView x:Name="FormScroll">
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
+            <Label Text="{Binding TitleText}" Style="{StaticResource Title}" />
+            <Label Text="Save an activity on this phone. It stays after closing the app and is not published or shared." IsVisible="{Binding ShowForm}" Style="{StaticResource Secondary}" />
+            <VerticalStackLayout Spacing="16" IsEnabled="{Binding CanEdit}" IsVisible="{Binding ShowForm}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Activity name" FontFamily="OpenSansSemibold" />
+                    <Entry x:Name="NameEntry" Text="{Binding Name}" Placeholder="For example, an evening walk" MaxLength="100" AutomationId="ActivityNameInput" SemanticProperties.Description="Activity name" ReturnType="Next" Completed="OnNameCompleted" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Date" FontFamily="OpenSansSemibold" />
+                    <DatePicker Date="{Binding Date}" Format="ddd, d MMM yyyy" AutomationId="ActivityDateInput" SemanticProperties.Description="Activity date" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Time" FontFamily="OpenSansSemibold" />
+                    <TimePicker Time="{Binding Time}" Format="HH:mm" AutomationId="ActivityTimeInput" SemanticProperties.Description="Activity time" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Meeting location" FontFamily="OpenSansSemibold" />
+                    <Entry x:Name="LocationEntry" Text="{Binding Location}" Placeholder="A place or address to meet" MaxLength="200" AutomationId="ActivityLocationInput" SemanticProperties.Description="Meeting location" ReturnType="Done" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+            <Label Text="Date and time are saved as entered. There is no time-zone conversion or venue booking." IsVisible="{Binding ShowForm}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
+            <Button Text="{Binding SaveText}" IsVisible="{Binding ShowForm}" IsEnabled="{Binding CanEdit}" Clicked="OnSaveClicked" AutomationId="SaveActivityButton" />
+            <VerticalStackLayout x:Name="SavedNotice" IsVisible="{Binding IsSaved}" Spacing="12">
+                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                <Label Text="{Binding SavedSchedule}" />
+                <Label Text="{Binding Location}" />
+                <Label Text="Your plan is ready in My activities. Saved on this device, not published or shared." />
+                <Button Text="View My activities" Clicked="OnViewActivitiesClicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
