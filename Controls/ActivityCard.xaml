@@ -5,12 +5,12 @@
         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
         <VerticalStackLayout Spacing="8">
             <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-            <Label Text="{Binding Category}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding Category}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
             <Label Text="{Binding Schedule}" FontFamily="OpenSansSemibold" />
             <Label Text="{Binding Location}" />
-            <Label Text="{Binding Kind}" Style="{StaticResource Secondary}" />
-            <Label Text="{Binding AttendanceLabel}" Style="{StaticResource Secondary}" />
-            <Label Text="{Binding ParticipationLabel}" FontFamily="OpenSansSemibold" />
+            <Label Text="{Binding Kind}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding AttendanceLabel}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding ParticipationLabel}" IsVisible="{Binding IsSample}" FontFamily="OpenSansSemibold" />
             <Label Text="{Binding ContentNotice}" Style="{StaticResource Secondary}" />
             <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
         </VerticalStackLayout>
