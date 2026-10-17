@@ -1,0 +1,69 @@
+# Requirements status
+
+Source: **Technical requirements .pdf**, supplied by the project owner, pages 1–3 (page 4 is blank). Labels below are local tracking IDs, not IDs printed in the PDF. Each source requirement has a row. The owner's Phase 0 instructions limit what is implemented now; the PDF describes the broader product.
+
+Statuses: **Not started** = no functional implementation; **Placeholder** = visible representation only; **Partially implemented** = some real behavior exists, with remaining scope stated; **Implemented** = the whole requirement has working behavior and appropriate verification. A screen or sample record alone never earns Implemented.
+
+## Core functional requirements
+
+| ID | Source requirement | Status | Evidence / remaining work |
+| --- | --- | --- | --- |
+| UA-1 | Create an account, log in and manage a basic profile | Placeholder | Profile explains the future account area; no auth or editable profile. |
+| CD-1 | Organize places into categories such as restaurants, barbershops and clothing stores | Partially implemented | Sample models and local category filtering work; no real place catalog. |
+| CD-2 | Display places on a map so users can see what is around them | Placeholder | Discover explains the future map; no map/location integration. |
+| CD-3 | Identify/display popular places based on actual visits, saves or interactions | Placeholder | Home has a labeled preview; no activity collection or ranking. |
+| CD-4 | Display current deals and discounts for specific locations | Placeholder | Home shows a future deals empty state; no real or invented offers. |
+| CD-5 | Allow users to add new places | Not started | No creation, persistence or moderation. |
+| CD-6 | Search for places and activities | Placeholder | Static search entry explanation on Home; no search input or results. |
+| CD-7 | Filter by category, distance, popularity and available deals | Partially implemented | Only local category filtering works. Other criteria are not implemented. |
+| EC-1 | See public events happening in the city | Placeholder | Separate public-events empty state; no feed or public-event records. |
+| EC-2 | Create social activities for others to join | Not started | Sample cards cannot be created or joined. |
+| EC-3 | Display the number attending an activity | Placeholder | Fixed values explicitly labeled sample participants; no attendance state. |
+| EC-4 | Show who is attending, subject to privacy settings | Not started | No attendee identities or privacy rules. |
+| EC-5 | Adaptive recommendations based on energy level or social feeling | Not started | No preference input, matching or algorithm. |
+| EC-6 | Join and leave activities | Not started | No membership actions or storage. |
+| EC-7 | Distinguish public events from private/social activities | Placeholder | Social examples are labeled and public events have a separate empty state; no public/private access behavior. |
+| SN-1 | Add each other as friends after meeting through an activity | Placeholder | Friends is listed in Profile; no friend relationships. |
+| SN-2 | Mark plans to visit a restaurant or place | Not started | No visit planning. |
+| SN-3 | Notify friends when a user plans to visit a place | Not started | No notification system. |
+| SN-4 | Message friends, show interest or ask to join a friend's plan | Not started | No messaging or social actions. |
+| SN-5 | Profiles show previous activities, places visited and uploaded photos | Placeholder | Profile describes future history; no user records, history or upload. |
+| SN-6 | Block and report other users | Not started | No user safety workflow. |
+| BI-1 | Allow businesses to promote their venues | Not started | No business tools. |
+| BI-2 | Allow businesses to create offers and student discounts | Not started | No offer creation or verification. |
+| BI-3 | Support promoted listings and special offers from businesses | Not started | No promotion system or real offers. |
+
+## Non-functional requirements
+
+| ID | Source requirement | Status | Evidence / acceptance still needed |
+| --- | --- | --- | --- |
+| U-1 | Simple/easy navigation for non-technical and first-time users | Partially implemented | Four labeled native tabs and clear sample notices; representative usability testing still needed. |
+| U-2 | Find a place, activity or event within 3 minutes | Not started | Needs a defined task and timed tests with representative users/data. |
+| U-3 | Create or join an activity in at most 5 steps | Not started | Those flows do not exist. |
+| P-1 | Pages and data load within 3 seconds under average network conditions | Not started | No network data source or benchmark. Local samples do not prove this. |
+| P-2 | Activity/friend notifications arrive within 10 seconds | Not started | No notifications or delivery measurements. |
+| P-3 | User actions provide a visible response within 1 second | Partially implemented | Tab/filter actions visibly respond; no instrumented timing or device coverage yet. |
+| PS-1 | Users control personal information visibility in settings | Placeholder | Settings preview only; no stored personal information or visibility controls. |
+| PS-2 | Encrypt app/server communication | Not started | No application server communication to validate. |
+| R-1 | Avoid losing user data during normal operation | Not started | No user data persistence; sample records are not evidence. |
+| R-2 | Show errors during network problems and allow retry | Not started | No network actions, error or retry flow. |
+| S-1 | Handle at least 10,000 users without major changes | Not started | No backend, load test or capacity evidence. |
+| S-2 | Support multiple cities/countries | Not started | One fixed demonstration city; no city selection/data model. |
+
+## Source assumptions to validate
+
+These are hypotheses in the requirements document, not verified facts or implemented requirements:
+
+1. Primary users want to discover places and meet others.
+2. Users have smartphones with internet and location services.
+3. Information comes from businesses and users and may need verification/moderation.
+4. Users want places, events, deals and social features in one app.
+5. Users want to see attendees before joining.
+6. Users are comfortable meeting new people through an app.
+7. Users would add people they meet and follow future activities.
+8. Discounts increase the likelihood of trying a place/activity.
+9. Businesses may pay for promotion once there are enough active users.
+10. Businesses are willing to create student-focused deals.
+11. Energy/social-comfort recommendations are useful.
+
+Keep validation notes separately from implementation statuses. The concept document motivates the project but does not make these assumptions proven.
