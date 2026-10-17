@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="CityLink.Views.ProfilePage" Title="Profile">
-    <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16">
-        <Label Text="Profile" Style="{StaticResource Title}" />
-        <Label Text="This section is being prepared for the Phase 0 prototype." />
-    </VerticalStackLayout>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CityLink.ViewModels" x:Class="CityLink.Views.ProfilePage" x:DataType="vm:ProfileViewModel" Title="Profile">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="20" MaximumWidthRequest="640" HorizontalOptions="Fill">
+            <Label Text="Your space" Style="{StaticResource Title}" />
+            <Label Text="A future home for your people and plans." Style="{StaticResource Secondary}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="You're exploring a prototype" Style="{StaticResource CardTitle}" />
+                    <Label Text="No account is connected. This screen is a preview; it does not store a profile or personal information." />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Planned for your profile" Style="{StaticResource SectionTitle}" />
+            <VerticalStackLayout Spacing="24">
+                <VerticalStackLayout Spacing="4"><Label Text="Account information" Style="{StaticResource CardTitle}" /><Label Text="Sign-in and a basic profile · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
+                <VerticalStackLayout Spacing="4"><Label Text="My activities" Style="{StaticResource CardTitle}" /><Label Text="Plans, past activities and visited places · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
+                <VerticalStackLayout Spacing="4"><Label Text="Friends" Style="{StaticResource CardTitle}" /><Label Text="People you meet along the way · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
+                <VerticalStackLayout Spacing="4"><Label Text="Settings &amp; privacy" Style="{StaticResource CardTitle}" /><Label Text="Account preferences and visibility · not available yet" Style="{StaticResource Secondary}" /></VerticalStackLayout>
+            </VerticalStackLayout>
+            <Label Text="{Binding AppName, StringFormat='{0} is our working name. Phase 0 · university project.'}" Style="{StaticResource Secondary}" Margin="0,16,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

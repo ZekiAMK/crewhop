@@ -1,9 +1,12 @@
+using CityLink.ViewModels;
+
 namespace CityLink.Views;
 
 public partial class ActivitiesPage : ContentPage
 {
-    public ActivitiesPage()
+    public ActivitiesPage(ActivitiesViewModel viewModel)
     {
         InitializeComponent();
+        BindingContext = viewModel;
     }
 }

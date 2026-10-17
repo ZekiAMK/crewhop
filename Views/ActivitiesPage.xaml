@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="CityLink.Views.ActivitiesPage" Title="Activities">
-    <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16">
-        <Label Text="Activities" Style="{StaticResource Title}" />
-        <Label Text="This section is being prepared for the Phase 0 prototype." />
-    </VerticalStackLayout>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CityLink.ViewModels" xmlns:models="clr-namespace:CityLink.Models" xmlns:controls="clr-namespace:CityLink.Controls"
+             x:Class="CityLink.Views.ActivitiesPage" x:DataType="vm:ActivitiesViewModel" Title="Activities">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640" HorizontalOptions="Fill">
+            <Label Text="Better together" Style="{StaticResource Title}" />
+            <Label Text="Small plans can be the start of a new friendship." Style="{StaticResource Secondary}" />
+            <controls:SampleNotice />
+            <Label Text="Sample social activities" Style="{StaticResource SectionTitle}" />
+            <Label Text="Example days and times, not scheduled events. Creating, joining and leaving activities will come in a later phase." Style="{StaticResource Secondary}" />
+            <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
+                <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="Public events" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="No public events connected" Style="{StaticResource CardTitle}" />
+                    <Label Text="A future event feed will be separate from user-created social activities. Recommendations and attendee profiles are not available yet." />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
