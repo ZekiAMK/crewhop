@@ -11,16 +11,19 @@ public class SampleCatalog
 
     public IReadOnlyList<Place> Places { get; } = new List<Place>
     {
-        new Place { Name = "Sample kitchen", Category = "Restaurants", Area = "Demo city centre", Icon = "place_food.png", Description = "An imagined spot for a relaxed lunch after class." },
-        new Place { Name = "Sample barber", Category = "Barbershops", Area = "Demo neighbourhood", Icon = "place_cut.png", Description = "A fictional local barbershop to illustrate city essentials." },
-        new Place { Name = "Sample clothing shop", Category = "Clothing stores", Area = "Demo shopping street", Icon = "place_shop.png", Description = "An example of a clothing store in the discovery list." }
+        new Place { Id = "sample-kitchen", Name = "Sample kitchen", Category = "Restaurants", Area = "Demo city centre", Icon = "place_food.png", Description = "An imagined spot for a relaxed lunch after class.", Details = "Picture a casual neighbourhood kitchen where you could meet classmates over lunch. This example shows how a place's atmosphere and useful information could appear in CityLink. No menu, prices, opening hours or address have been verified." },
+        new Place { Id = "sample-barber", Name = "Sample barber", Category = "Barbershops", Area = "Demo neighbourhood", Icon = "place_cut.png", Description = "A fictional local barbershop to illustrate city essentials.", Details = "Finding everyday services can help a new city feel familiar. This example represents a barbershop you might discover near home. No services, prices, appointments or opening hours are available for this fictional place." },
+        new Place { Id = "sample-clothing", Name = "Sample clothing shop", Category = "Clothing stores", Area = "Demo shopping street", Icon = "place_shop.png", Description = "An example of a clothing store in the discovery list.", Details = "An imagined shop for browsing everyday clothes while exploring the city. This is a sample listing, with no real products, stock information, prices or student offers." }
     };
 
     public IReadOnlyList<Activity> Activities { get; } = new List<Activity>
     {
-        new Activity { Name = "Coffee & conversation", Category = "Coffee meetup", Location = "Sample café", Schedule = "Example Friday · 16:00", ParticipantCount = 4 },
-        new Activity { Name = "A friendly kickabout", Category = "Football", Location = "Sample playing field", Schedule = "Example Saturday · 14:00", ParticipantCount = 8 },
-        new Activity { Name = "Bowling together", Category = "Bowling", Location = "Sample bowling venue", Schedule = "Example Saturday · 18:00", ParticipantCount = 6 },
-        new Activity { Name = "Study in good company", Category = "Study group", Location = "Sample study room", Schedule = "Example Monday · 10:00", ParticipantCount = 3 }
+        new Activity { Id = "coffee-conversation", Name = "Coffee & conversation", Category = "Coffee meetup", Location = "Sample café", Schedule = "Example Friday · 16:00", ParticipantCount = 4, Description = "An imagined coffee meetup for newcomers to swap stories about life in the city. Come with a topic or simply listen. This is an activity idea, with no real host or scheduled gathering." },
+        new Activity { Id = "friendly-kickabout", Name = "A friendly kickabout", Category = "Football", Location = "Sample playing field", Schedule = "Example Saturday · 14:00", ParticipantCount = 8, Description = "A fictional, informal football session focused on meeting people and having a friendly game. The sample plan welcomes different experience levels. No pitch or equipment has been booked." },
+        new Activity { Id = "bowling-together", Name = "Bowling together", Category = "Bowling", Location = "Sample bowling venue", Schedule = "Example Saturday · 18:00", ParticipantCount = 6, Description = "An example of a small group getting to know each other over bowling. This activity has no real reservation, ticket price or organiser. It illustrates a possible shared plan." },
+        new Activity { Id = "study-company", Name = "Study in good company", Category = "Study group", Location = "Sample study room", Schedule = "Example Monday · 10:00", ParticipantCount = 3, Description = "An imagined study session with quiet work and a break to chat with other students. Bring your own coursework in this sample scenario. No room or actual meeting has been arranged." }
     };
+
+    public Place? FindPlace(string? id) => Places.FirstOrDefault(place => place.Id == id);
+    public Activity? FindActivity(string? id) => Activities.FirstOrDefault(activity => activity.Id == id);
 }

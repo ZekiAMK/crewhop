@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Models/*.cs" />
+    <Compile Include="../../Services/SampleCatalog.cs" />
+    <Compile Include="../../Services/CatalogSearch.cs" />
+    <Compile Include="../../ViewModels/SearchViewModel.cs" />
+    <Compile Include="../../ViewModels/DiscoverViewModel.cs" />
+    <Compile Include="../../ViewModels/*DetailViewModel.cs" />
+  </ItemGroup>
+</Project>
