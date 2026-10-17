@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="CityLink.Controls.SampleNotice">
+    <Border Padding="14" StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{AppThemeBinding Light={StaticResource SoftLight}, Dark={StaticResource SoftDark}}">
+        <Label Text="Demo only. Places, activities and attendance are fictional. Nothing here is a verified listing or offer." FontSize="13" />
+    </Border>
+</ContentView>

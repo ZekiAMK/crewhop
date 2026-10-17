@@ -1,9 +1,30 @@
+using CityLink.ViewModels;
+
 namespace CityLink.Views;
 
 public partial class HomePage : ContentPage
 {
-    public HomePage()
+    public HomePage(HomeViewModel viewModel)
     {
         InitializeComponent();
+        BindingContext = viewModel;
+    }
+
+    // These handlers only navigate. Sample data and filtering live in view models.
+    private async void OnDiscoverClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//discover?category=All");
+    }
+
+    private async void OnCategoryClicked(object? sender, EventArgs e)
+    {
+        if (sender is Button button && button.CommandParameter is string category)
+            await Shell.Current.GoToAsync($"//discover?category={Uri.EscapeDataString(category)}");
+    }
+
+    private async void OnActivitiesClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//activities");
     }
 }
+

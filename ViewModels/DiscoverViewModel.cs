@@ -1,0 +1,50 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using CityLink.Models;
+using CityLink.Services;
+
+namespace CityLink.ViewModels;
+
+public class DiscoverViewModel : INotifyPropertyChanged
+{
+    private readonly SampleCatalog catalog;
+    private string selectedCategory = "All";
+
+    public IReadOnlyList<string> Categories => catalog.Categories;
+    public IReadOnlyList<Place> Places { get; private set; }
+    public string ResultsSummary => $"{Places.Count} fictional sample places · {SelectedCategory}";
+    public bool IsEmpty => Places.Count == 0;
+
+    public string SelectedCategory
+    {
+        get => selectedCategory;
+        set
+        {
+            // Ignore unsupported route values and the Picker's temporary null selection.
+            if (!Categories.Contains(value) || selectedCategory == value)
+                return;
+
+            selectedCategory = value;
+            Places = value == "All"
+                ? catalog.Places
+                : catalog.Places.Where(place => place.Category == value).ToList();
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Places));
+            OnPropertyChanged(nameof(ResultsSummary));
+            OnPropertyChanged(nameof(IsEmpty));
+        }
+    }
+
+    public DiscoverViewModel(SampleCatalog catalog)
+    {
+        this.catalog = catalog;
+        Places = catalog.Places;
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    }
+}
