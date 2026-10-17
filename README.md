@@ -1,6 +1,6 @@
 # CityLink
 
-A Phase 0 Android prototype for **Experts in Teams – Exploring Entrepreneurship** at SDU. Our team consists of three Software Engineering students and two Engineering Innovation & Business students.
+An Android prototype for **Experts in Teams – Exploring Entrepreneurship** at SDU. Our team consists of three Software Engineering students and two Engineering Innovation & Business students.
 
 Moving to a new city means finding everyday places, discovering things to do and meeting people. The concept connects those tasks for students, international students and other newcomers:
 
@@ -16,13 +16,22 @@ This is a local demonstration, not a live service. Sønderborg is a fixed demons
 
 | Area | Available now | Still planned |
 | --- | --- | --- |
-| Navigation | Four native bottom tabs; Home shortcuts | Detail pages and deeper flows |
-| Home | Welcome, categories, sample place/activity cards | Search, actual popularity and student deals |
-| Discover | Local category filtering of three sample places | Maps, real listings, distance/popularity/deal filters |
-| Activities | Four sample social activity cards | Public events, creating/joining/leaving, attendee profiles |
+| Navigation | Four native bottom tabs; Home shortcuts; search and detail pages with Back navigation | Account and social flows |
+| Home | Welcome, categories, search entry and tappable sample cards | Actual popularity and student deals |
+| Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
+| Discover | Local category filtering of three sample places; place details; external city map | Embedded map, real listings, distance/popularity/deal filters |
+| Activities | Four sample social activities with detail pages | Public events, creating/joining/leaving, attendee profiles |
 | Profile | Clearly labeled account/friends/settings preview | Authentication, profile management, privacy controls |
 
-No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. No personal data is collected by application code.
+No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. No personal data is collected by application code. **Open city map** asks your installed maps app to show Sønderborg, Denmark. It does not place fictional venues on a map or request the phone's location. Map loading depends on the external app and its connection.
+
+## Try search and details
+
+1. Tap **Search places & activities** on Home, Discover or Activities.
+2. Try `coffee`, `lunch`, `football`, or a category name. Results update as you type. All words must match the same record; matching ignores case and accents.
+3. Tap a result card or **View details**. Android Back returns to the same results and query.
+4. Clear the search to browse all seven samples. A query with no matches offers **Clear search**.
+5. On a detail page or at the bottom of Discover, **Open city map** opens the demonstration city in a separate maps app. Real venue pins and an embedded map are deferred.
 
 ## Technology
 
@@ -54,7 +63,16 @@ dotnet build CityLink.csproj -f net10.0-android -t:Run
 
 If SDK discovery fails, pass your own paths as `-p:JavaSdkDirectory="C:\path\to\jdk-21"` and `-p:AndroidSdkDirectory="C:\path\to\Android\Sdk"`. Do not commit machine-specific paths.
 
-For a standalone debug APK that can be installed with `adb install -r`, build with `-p:EmbedAssembliesIntoApk=true`. The signed debug APK is under `bin/Debug/net10.0-android/`; it is not a production release. The app identifier is `dk.citylink.studentprototype`.
+For a standalone debug APK on an ARM64 phone such as the S22 Ultra:
+
+```powershell
+dotnet build CityLink.csproj -t:Rebuild -f net10.0-android `
+  -p:RuntimeIdentifier=android-arm64 `
+  -p:EmbedAssembliesIntoApk=true -p:AndroidUseAssemblyStore=false
+adb -s <device-serial> install --user 0 -r bin/Debug/net10.0-android/android-arm64/dk.citylink.studentprototype-Signed.apk
+```
+
+Use your own device serial from `adb devices`. Keep `AndroidUseAssemblyStore=false` for this verified standalone debug configuration; the store-enabled build crashed on the S22 Ultra. Rebuild when changing packaging options. The APK is a development build, not a production release. The app identifier is `dk.citylink.studentprototype`.
 
 Android is the only enabled target. The template's iOS, Mac Catalyst and Windows platform files remain as starting points, but those targets are disabled and untested. iOS work would require a compatible Mac setup.
 

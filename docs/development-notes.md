@@ -36,6 +36,16 @@ Home's event handlers are deliberately small and contain only navigation. `GoToA
 
 `async void` is used only for UI event handlers because the event signature requires it. The handlers await Shell navigation; future service methods should return `Task` and support cancellation/error handling as needed. Sample data is already in memory, so fake asynchronous loading is unnecessary.
 
+## Search, details and maps
+
+Search and details use registered relative Shell routes: `search`, `place-details?id=sample-kitchen` and `activity-details?id=coffee-conversation`. The card keeps its typed model as its binding context and navigates using the stable `Id`. Detail pages implement `IQueryAttributable`, look up that ID in `SampleCatalog` and display a missing state for unknown IDs. They do not depend on a selected global record. Native Back pops the detail page, preserving the search page and query below it.
+
+`CatalogSearch` is pure .NET logic: whitespace-separated terms must all match some field on the same record. Matching uses invariant comparison, ignoring case and accents, so the English sample catalog behaves consistently on non-English phones. `SearchViewModel` refreshes grouped results and their visibility/counts together. The tiny local catalog needs neither debounce nor asynchronous requests; revisit that when adding network or large data sources.
+
+`CityMapLink` uses MAUI's `Map.Default.TryOpenAsync` with the real demo city's placemark. Android's manifest declares the `geo` intent query. It requests no location permission, adds no venue coordinates, disables the button during launch and shows an inline retry explanation if launch fails. An embedded Android map would need a provider/API-key setup and real location data. See [opening a map app](https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/appmodel/maps?view=net-maui-10.0) and [MAUI map setup](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0).
+
+Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 31 checks against the actual catalog/search/detail view models. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
+
 ## Add a screen
 
 1. Add a XAML `ContentPage` and code-behind under `Views`.
@@ -60,7 +70,7 @@ Start from one agreed use case. Add a data-access service for it, pass that serv
 
 ## Rename the temporary application
 
-For the **user-facing name**, change `ApplicationTitle` in `CityLink.csproj`. Screens read `AppInfo.Current.Name`, which uses installed app metadata. Rebuild/reinstall to refresh the launcher label. The linked-ring icon contains no name or initials.
+For the **user-facing name**, change `ApplicationTitle` in `CityLink.csproj`. Home and Profile read `AppInfo.Current.Name`, which uses installed app metadata. Also review the working name in authored sample descriptions and the map helper text when renaming. Rebuild/reinstall to refresh the launcher label. The linked-ring icon contains no name or initials.
 
 Renaming the displayed app does not require changing C# namespaces, the project filename or the application identifier. If the team also wants an internal rename, use an IDE rename/refactor to update `CityLink.csproj`, `CityLink.sln`, `RootNamespace`, all C# namespaces and XAML `x:Class`/`clr-namespace` declarations. Update documentation and check builds. The disabled platform templates may have their own packaging metadata to review when enabling them.
 
@@ -69,3 +79,5 @@ The Android identifier `dk.citylink.studentprototype` is a temporary package ide
 ## Design and documentation references
 
 See `DESIGN.md` for implemented visual tokens and `docs/interface-direction.md` for the Phase 0 screen direction. Useful framework explanations: [MAUI Shell tabs](https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/shell/tabs?view=net-maui-10.0) and [compiled bindings](https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/data-binding/compiled-bindings?view=net-maui-10.0).
+
+The search/details extension is recorded in `docs/search-details-direction.md`. It preserves the existing visual tokens. Use README and `docs/requirements-status.md` for current feature coverage and `docs/verification.md` for the tests actually performed.

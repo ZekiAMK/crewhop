@@ -1,6 +1,6 @@
 # Requirements status
 
-Source: **Technical requirements .pdf**, supplied by the project owner, pages 1–3 (page 4 is blank). Labels below are local tracking IDs, not IDs printed in the PDF. Each source requirement has a row. The owner's Phase 0 instructions limit what is implemented now; the PDF describes the broader product.
+Source: **Technical requirements .pdf**, supplied by the project owner, pages 1–3 (page 4 is blank). Labels below are local tracking IDs, not IDs printed in the PDF. Each source requirement has a row. The owner initially requested Phase 0 and subsequently authorized local search, detail pages and a small map first step; the PDF describes the broader product, not blanket authorization to build every feature.
 
 Statuses: **Not started** = no functional implementation; **Placeholder** = visible representation only; **Partially implemented** = some real behavior exists, with remaining scope stated; **Implemented** = the whole requirement has working behavior and appropriate verification. A screen or sample record alone never earns Implemented.
 
@@ -10,11 +10,11 @@ Statuses: **Not started** = no functional implementation; **Placeholder** = visi
 | --- | --- | --- | --- |
 | UA-1 | Create an account, log in and manage a basic profile | Placeholder | Profile explains the future account area; no auth or editable profile. |
 | CD-1 | Organize places into categories such as restaurants, barbershops and clothing stores | Partially implemented | Sample models and local category filtering work; no real place catalog. |
-| CD-2 | Display places on a map so users can see what is around them | Placeholder | Discover explains the future map; no map/location integration. |
+| CD-2 | Display places on a map so users can see what is around them | Placeholder | A working external city-map shortcut opens Sønderborg, but no venue pins, embedded map or user location are implemented. This shortcut does not satisfy the requirement. |
 | CD-3 | Identify/display popular places based on actual visits, saves or interactions | Placeholder | Home has a labeled preview; no activity collection or ranking. |
 | CD-4 | Display current deals and discounts for specific locations | Placeholder | Home shows a future deals empty state; no real or invented offers. |
 | CD-5 | Allow users to add new places | Not started | No creation, persistence or moderation. |
-| CD-6 | Search for places and activities | Placeholder | Static search entry explanation on Home; no search input or results. |
+| CD-6 | Search for places and activities | Partially implemented | Working local search across all seven samples, grouped results, empty/clear states and detail navigation. No real catalog or backend search. |
 | CD-7 | Filter by category, distance, popularity and available deals | Partially implemented | Only local category filtering works. Other criteria are not implemented. |
 | EC-1 | See public events happening in the city | Placeholder | Separate public-events empty state; no feed or public-event records. |
 | EC-2 | Create social activities for others to join | Not started | Sample cards cannot be created or joined. |

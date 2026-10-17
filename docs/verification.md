@@ -46,7 +46,24 @@ The existing Pixel 7 emulator rejected installation with `Requested internal onl
 
 ## Not verified
 
-Physical devices, other Android versions, tablets, iOS, Mac Catalyst, Windows, production signing, store distribution, screen-reader usability and formal accessibility compliance have not been tested. The source PDF's timing, network reliability, privacy, security and scale requirements have not been established by this prototype.
+At the end of Phase 0's emulator pass, physical devices, other Android versions, tablets, iOS, Mac Catalyst, Windows, production signing, store distribution, screen-reader usability and formal accessibility compliance had not been tested. Subsequent S22 Ultra checks are recorded below. The source PDF's timing, network reliability, privacy, security and scale requirements have not been established by this prototype.
+
+## Search and details update — 0.2.0
+
+Date: 17 October 2026. User-authorized scope: working local search, place/activity details, unchanged branding, a small map first step and installation on the connected S22 Ultra.
+
+- `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj`: 31 checks passed against the actual source. Covers empty/whitespace search, case and accent handling, descriptions/categories/locations/schedules, multiple terms, Turkish culture, empty/clear state, notifications, stable record lookup, invalid IDs and existing category filtering.
+- Standalone ARM64 debug build succeeded with 0 warnings and 0 errors. Packaged with `EmbedAssembliesIntoApk=true` and `AndroidUseAssemblyStore=false`; no new package dependency or API key.
+- Installed on a Samsung S22 Ultra (SM-S908E), Android 16, main Android user 0. The app remained alive and foreground after cold launch. The device's normal display configuration was dark mode and font scale 1.1.
+- A hardware Enter test initially opened the first result because the search handler moved keyboard focus. Replaced `Unfocus()` with MAUI's keyboard-hide API, which keeps focus in the field. Repeating the same Enter test on both the S22 Ultra and Pixel 7 emulator kept the search page open with the matching results.
+- On the final S22 Ultra build, `lunch` found Sample kitchen through its description; tapping its card opened the matching details. `coffee` found the activity; its View details button opened the matching schedule, description and sample attendance. Android Back returned to each original query and result. The activity's lower location/map section was reachable by scrolling.
+- A no-match query showed the empty state; Clear search restored all three places and four activities. Home's Restaurants shortcut still selected the correct category. Opening a place from Discover and returning preserved the category. Search also opened from Activities and Back returned to that tab.
+- Pixel 7 emulator checks covered light mode/default text and dark mode/130% text. Search, detail content, wrapped attendance text and lower map actions remained readable and scrollable. Device UI-tree assertions and native screenshots are retained locally in `.impeccable/review/`, not committed.
+- The city map launch sent a `geo` intent containing Sønderborg, Denmark. Google Maps subsequently displayed Sønderborg. No location permission or fictional venue coordinates were added. The unavailable-map-app failure path has not been simulated on the user's phone.
+- The final app-process log contained no matches for fatal/unhandled exceptions or binding failures. Version 0.2.0 (version code 2) was verified installed, and CityLink was left open on Home. The phone's display settings were unchanged; the isolated emulator was restored and stopped afterward.
+- An independent visual/source review inspected ten required search/detail captures and found no material UI defect. Its sole required fix was stale capability/evidence documentation; the subsequent verdict scored that documentation fix resolved. Branding tokens were preserved. This review is not a production or accessibility certification.
+
+The earlier store-enabled debug package crashed on this phone during resource fallback. The documented standalone configuration uses separate embedded assemblies instead. This is a development packaging workaround, not a production-release test.
 
 ## Manual repeat checklist
 
