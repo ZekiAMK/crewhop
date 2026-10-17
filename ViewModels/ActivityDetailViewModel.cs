@@ -4,19 +4,50 @@ using Activity = CityLink.Models.Activity;
 
 namespace CityLink.ViewModels;
 
-public class ActivityDetailViewModel(SampleCatalog catalog) : INotifyPropertyChanged
+public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipation participation) : INotifyPropertyChanged
 {
     public Activity Activity { get; private set; } = new();
     public bool IsAvailable { get; private set; }
     public bool IsMissing => !IsAvailable;
+    public bool IsBusy { get; private set; }
+    public string ErrorMessage { get; private set; } = "";
+    public bool HasError => ErrorMessage.Length > 0;
+    public bool NeedsLoadRetry => HasError && !participation.IsLoaded;
+    public bool CanChangeParticipation => IsAvailable && participation.IsLoaded && !IsBusy;
+    public string ActionText => IsBusy ? "Please wait…" : Activity.IsJoined ? "Leave activity" : "Join activity";
+    public string ParticipationMessage => Activity.IsJoined
+        ? "You're in. Your choice is saved on this device."
+        : "Join this demo activity to save it in My activities.";
 
     public void Load(string? id)
     {
         var activity = catalog.FindActivity(id);
         IsAvailable = activity is not null;
         Activity = activity ?? new Activity();
+        ErrorMessage = "";
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }
+
+    public async Task RefreshParticipationAsync()
+    {
+        if (IsBusy) return;
+        IsBusy = true;
+        Notify();
+        try { ErrorMessage = await participation.LoadAsync() ?? ""; }
+        finally { IsBusy = false; Notify(); }
+    }
+
+    public async Task ToggleParticipationAsync()
+    {
+        if (!CanChangeParticipation) return;
+        IsBusy = true;
+        ErrorMessage = "";
+        Notify();
+        try { ErrorMessage = await participation.SetJoinedAsync(Activity.Id, !Activity.IsJoined) ?? ""; }
+        finally { IsBusy = false; Notify(); }
+    }
+
+    private void Notify() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
 
     public event PropertyChangedEventHandler? PropertyChanged;
 }

@@ -50,7 +50,7 @@ vm.Query = "";
 Check(notifications == previousNotifications, "An unchanged query does not refresh results");
 
 var placeDetail = new PlaceDetailViewModel(catalog);
-var activityDetail = new ActivityDetailViewModel(catalog);
+var activityDetail = new ActivityDetailViewModel(catalog, new ActivityParticipation(catalog, new TestStore()));
 foreach (var place in catalog.Places)
 {
     placeDetail.Load(place.Id);
@@ -78,3 +78,4 @@ Check(discover.Places.Single().Id == "sample-barber", "Existing category filteri
 discover.SelectedCategory = "All";
 Check(discover.Places.Count == 3, "Resetting the category still restores every place");
 Console.WriteLine($"{checks} catalog checks passed.");
+await ParticipationChecks.Run(Check);

@@ -9,6 +9,9 @@
     <Compile Include="../../Models/*.cs" />
     <Compile Include="../../Services/SampleCatalog.cs" />
     <Compile Include="../../Services/CatalogSearch.cs" />
+    <Compile Include="../../Services/*JoinedActivityStore.cs" />
+    <Compile Include="../../Services/ActivityParticipation.cs" />
+    <Compile Include="../../ViewModels/MyActivitiesViewModel.cs" />
     <Compile Include="../../ViewModels/SearchViewModel.cs" />
     <Compile Include="../../ViewModels/DiscoverViewModel.cs" />
     <Compile Include="../../ViewModels/*DetailViewModel.cs" />
