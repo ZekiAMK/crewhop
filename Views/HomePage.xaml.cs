@@ -11,6 +11,11 @@ public partial class HomePage : ContentPage
     }
 
     // These handlers only navigate. Sample data and filtering live in view models.
+    private async void OnSearchClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("search");
+    }
+
     private async void OnDiscoverClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//discover?category=All");

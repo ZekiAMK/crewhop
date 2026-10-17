@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:CityLink.Models" x:Class="CityLink.Controls.ActivityCard" x:DataType="models:Activity">
     <Border Style="{StaticResource Card}">
+        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
         <VerticalStackLayout Spacing="8">
             <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
             <Label Text="{Binding Category}" Style="{StaticResource Secondary}" />
@@ -10,6 +11,7 @@
             <Label Text="{Binding Kind}" Style="{StaticResource Secondary}" />
             <Label Text="{Binding AttendanceLabel}" Style="{StaticResource Secondary}" />
             <Label Text="Fictional activity · no booking or joining" Style="{StaticResource Secondary}" />
+            <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
         </VerticalStackLayout>
     </Border>
 </ContentView>

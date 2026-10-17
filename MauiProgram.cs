@@ -18,6 +18,13 @@ public static class MauiProgram
 
         // Shell resolves pages through DI. Everyone reads the same immutable sample catalog.
         builder.Services.AddSingleton<SampleCatalog>();
+        builder.Services.AddSingleton<CatalogSearch>();
+        builder.Services.AddTransient<SearchViewModel>();
+        builder.Services.AddTransient<PlaceDetailViewModel>();
+        builder.Services.AddTransient<ActivityDetailViewModel>();
+        builder.Services.AddTransient<SearchPage>();
+        builder.Services.AddTransient<PlaceDetailPage>();
+        builder.Services.AddTransient<ActivityDetailPage>();
         builder.Services.AddTransient<HomeViewModel>();
         builder.Services.AddTransient<DiscoverViewModel>();
         builder.Services.AddTransient<ActivitiesViewModel>();

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CityLink.ViewModels" xmlns:controls="clr-namespace:CityLink.Controls"
+             x:Class="CityLink.Views.PlaceDetailPage" x:DataType="vm:PlaceDetailViewModel" Title="Place details" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
+            <VerticalStackLayout IsVisible="{Binding IsMissing}" Spacing="12">
+                <Label Text="Place not found" Style="{StaticResource Title}" />
+                <Label Text="This sample is no longer available. Go back and choose another place." />
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding IsAvailable}" Spacing="16">
+                <Label Text="{Binding Place.Name}" Style="{StaticResource Title}" />
+                <Label Text="{Binding Place.Category}" Style="{StaticResource Secondary}" />
+                <controls:SampleNotice />
+                <Label Text="{Binding Place.Description}" FontFamily="OpenSansSemibold" />
+                <Label Text="About this sample" Style="{StaticResource SectionTitle}" />
+                <Label Text="{Binding Place.Details}" />
+                <Label Text="Location" Style="{StaticResource SectionTitle}" />
+                <Label Text="{Binding Place.Area}" />
+                <Label Text="Sønderborg is the demo setting. This fictional place has no real address or map pin." Style="{StaticResource Secondary}" />
+                <controls:CityMapLink />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

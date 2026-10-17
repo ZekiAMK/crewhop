@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CityLink.ViewModels" xmlns:controls="clr-namespace:CityLink.Controls"
+             x:Class="CityLink.Views.ActivityDetailPage" x:DataType="vm:ActivityDetailViewModel" Title="Activity details" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
+            <VerticalStackLayout IsVisible="{Binding IsMissing}" Spacing="12">
+                <Label Text="Activity not found" Style="{StaticResource Title}" />
+                <Label Text="This sample is no longer available. Go back and choose another activity." />
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding IsAvailable}" Spacing="16">
+                <Label Text="{Binding Activity.Name}" Style="{StaticResource Title}" />
+                <Label Text="{Binding Activity.Category}" Style="{StaticResource Secondary}" />
+                <controls:SampleNotice />
+                <Label Text="About this activity" Style="{StaticResource SectionTitle}" />
+                <Label Text="{Binding Activity.Description}" />
+                <Label Text="The sample plan" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{Binding Activity.Schedule}" FontFamily="OpenSansSemibold" />
+                        <Label Text="{Binding Activity.Location}" />
+                        <Label Text="{Binding Activity.Kind}" Style="{StaticResource Secondary}" />
+                        <Label Text="{Binding Activity.AttendanceLabel}" Style="{StaticResource Secondary}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="This is an idea, not a scheduled event. Joining, booking and attendee profiles are not available yet." />
+                <Label Text="Location" Style="{StaticResource SectionTitle}" />
+                <Label Text="Sønderborg is the demo setting. This fictional meeting place has no real address or map pin." Style="{StaticResource Secondary}" />
+                <controls:CityMapLink />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

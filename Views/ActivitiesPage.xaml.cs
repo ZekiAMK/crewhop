@@ -9,4 +9,9 @@ public partial class ActivitiesPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    private async void OnSearchClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("search");
+    }
 }

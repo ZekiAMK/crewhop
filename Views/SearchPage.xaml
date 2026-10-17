@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CityLink.ViewModels" xmlns:models="clr-namespace:CityLink.Models" xmlns:controls="clr-namespace:CityLink.Controls"
+             x:Class="CityLink.Views.SearchPage" x:DataType="vm:SearchViewModel" Title="Search" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <Grid RowDefinitions="Auto,*" Padding="{StaticResource PagePadding}" RowSpacing="12" MaximumWidthRequest="640">
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Places &amp; activities" Style="{StaticResource Title}" />
+            <SearchBar x:Name="CatalogSearchBar" Placeholder="Try coffee, lunch or football" Text="{Binding Query, Mode=TwoWay}"
+                       SearchButtonPressed="OnSearchSubmitted" AutomationId="CatalogSearchInput" SemanticProperties.Description="Search sample places and activities" />
+            <Label Text="{Binding ResultsSummary}" Style="{StaticResource Secondary}" />
+        </VerticalStackLayout>
+        <ScrollView Grid.Row="1" x:Name="ResultsScroll">
+            <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12" Padding="0,24">
+                    <Label Text="No matches yet" Style="{StaticResource SectionTitle}" />
+                    <Label Text="Try a name, category or description, such as coffee or lunch. All results come from our small fictional sample catalog." />
+                    <Button Text="Clear search" Clicked="OnClearSearch" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding HasPlaces}" Spacing="12">
+                    <Label Text="Places" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Places}">
+                        <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate></BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding HasActivities}" Spacing="12">
+                    <Label Text="Activities" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
+                        <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

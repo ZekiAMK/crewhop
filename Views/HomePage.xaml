@@ -14,12 +14,7 @@
                 </VerticalStackLayout>
             </Border>
             <controls:SampleNotice />
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="4">
-                    <Label Text="Search places &amp; activities" FontFamily="OpenSansSemibold" />
-                    <Label Text="Planned feature · use categories to browse samples below." Style="{StaticResource Secondary}" />
-                </VerticalStackLayout>
-            </Border>
+            <Button Text="Search places &amp; activities" Clicked="OnSearchClicked" />
             <Label Text="Start with the essentials" Style="{StaticResource SectionTitle}" />
             <FlexLayout Wrap="Wrap" Direction="Row">
                 <Button Text="Restaurants" Style="{StaticResource SecondaryButton}" CommandParameter="Restaurants" Clicked="OnCategoryClicked" Margin="0,0,8,8" />
