@@ -12,7 +12,14 @@ public class DiscoverViewModel : INotifyPropertyChanged
 
     public IReadOnlyList<string> Categories => catalog.Categories;
     public IReadOnlyList<Place> Places { get; private set; }
-    public string ResultsSummary => $"{Places.Count} fictional sample places · {SelectedCategory}";
+    public string ResultsSummary
+    {
+        get
+        {
+            var noun = Places.Count == 1 ? "place" : "places";
+            return $"{Places.Count} fictional sample {noun} · {SelectedCategory}";
+        }
+    }
     public bool IsEmpty => Places.Count == 0;
 
     public string SelectedCategory
