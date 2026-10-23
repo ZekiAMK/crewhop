@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:CityLink.ViewModels" x:Class="CityLink.Views.ProfilePage" x:DataType="vm:ProfileViewModel" Title="Profile">
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" x:Class="CrewHop.Views.ProfilePage" x:DataType="vm:ProfileViewModel" Title="Profile">
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="20" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <Label Text="Your space" Style="{StaticResource Title}" />

@@ -1,12 +1,12 @@
-using CityLink.Models;
-using CityLink.Services;
-using CityLink.ViewModels;
+using CrewHop.Models;
+using CrewHop.Services;
+using CrewHop.ViewModels;
 
 static class CreationChecks
 {
     public static async Task Run(Action<bool, string> check)
     {
-        var directory = Path.Combine(Path.GetTempPath(), "citylink-create-checks-" + Guid.NewGuid());
+        var directory = Path.Combine(Path.GetTempPath(), "crewhop-create-checks-" + Guid.NewGuid());
         var now = new DateTime(2030, 5, 1, 12, 0, 0);
         try
         {

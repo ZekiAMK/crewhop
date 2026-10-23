@@ -1,8 +1,8 @@
 using System.Globalization;
-using CityLink.Models;
-using Activity = CityLink.Models.Activity;
+using CrewHop.Models;
+using Activity = CrewHop.Models.Activity;
 
-namespace CityLink.Services;
+namespace CrewHop.Services;
 
 public class CatalogSearch(SampleCatalog catalog)
 {

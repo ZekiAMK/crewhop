@@ -1,7 +1,7 @@
-using CityLink.Models;
-using CityLink.Services;
+using CrewHop.Models;
+using CrewHop.Services;
 
-namespace CityLink.ViewModels;
+namespace CrewHop.ViewModels;
 
 public class HomeViewModel
 {

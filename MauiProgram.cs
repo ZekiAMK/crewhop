@@ -1,9 +1,9 @@
-using CityLink.Services;
-using CityLink.ViewModels;
-using CityLink.Views;
+using CrewHop.Services;
+using CrewHop.ViewModels;
+using CrewHop.Views;
 using Microsoft.Extensions.Logging;
 
-namespace CityLink;
+namespace CrewHop;
 
 public static class MauiProgram
 {

@@ -1,8 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using CityLink.Models;
+using CrewHop.Models;
 
-namespace CityLink.Services;
+namespace CrewHop.Services;
 
 public sealed class FileCreatedActivityStore(string directory) : ICreatedActivityStore
 {

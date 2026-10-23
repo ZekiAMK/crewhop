@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using CityLink.Models;
-using CityLink.Services;
+using CrewHop.Models;
+using CrewHop.Services;
 
-namespace CityLink.ViewModels;
+namespace CrewHop.ViewModels;
 
 public class DiscoverViewModel : INotifyPropertyChanged
 {

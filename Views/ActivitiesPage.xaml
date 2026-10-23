@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:CityLink.ViewModels" xmlns:models="clr-namespace:CityLink.Models" xmlns:controls="clr-namespace:CityLink.Controls"
-             x:Class="CityLink.Views.ActivitiesPage" x:DataType="vm:ActivitiesViewModel" Title="Activities">
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
+             x:Class="CrewHop.Views.ActivitiesPage" x:DataType="vm:ActivitiesViewModel" Title="Activities">
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <Label Text="Better together" Style="{StaticResource Title}" />

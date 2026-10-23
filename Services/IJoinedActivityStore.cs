@@ -1,4 +1,4 @@
-namespace CityLink.Services;
+namespace CrewHop.Services;
 
 public interface IJoinedActivityStore
 {

@@ -1,4 +1,4 @@
-namespace CityLink.Controls;
+namespace CrewHop.Controls;
 
 public partial class ActivityCard : ContentView
 {

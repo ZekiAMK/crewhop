@@ -10,7 +10,7 @@ Date: 17 October 2026. This records observed checks, not a guarantee of producti
 
 ## Build and logic checks
 
-- `dotnet restore CityLink.csproj` succeeded.
+- `dotnet restore CrewHop.csproj` succeeded.
 - Android debug compilation succeeded with typed XAML bindings.
 - Standalone x64 debug APK packaging succeeded with 0 MSBuild warnings and 0 errors. Generated Java code emits a deprecation note for `finalize()` during a full compilation; there is no corresponding application-source warning.
 - A temporary console harness compiled the actual `SampleCatalog`, models and `DiscoverViewModel` without MAUI. Nine checks passed: initial list, each of three categories, dependent property notifications, invalid selection, null Picker selection, restoring All and avoiding redundant notifications.
@@ -19,7 +19,7 @@ Date: 17 October 2026. This records observed checks, not a guarantee of producti
 The final APK was built with:
 
 ```powershell
-dotnet build CityLink.csproj --no-restore `
+dotnet build CrewHop.csproj --no-restore `
   -p:RuntimeIdentifier=android-x64 `
   -p:EmbedAssembliesIntoApk=true `
   -p:JavaSdkDirectory="C:\Program Files\Java\jdk-21.0.10"
@@ -60,7 +60,7 @@ Date: 17 October 2026. User-authorized scope: working local search, place/activi
 - A no-match query showed the empty state; Clear search restored all three places and four activities. Home's Restaurants shortcut still selected the correct category. Opening a place from Discover and returning preserved the category. Search also opened from Activities and Back returned to that tab.
 - Pixel 7 emulator checks covered light mode/default text and dark mode/130% text. Search, detail content, wrapped attendance text and lower map actions remained readable and scrollable. Device UI-tree assertions and native screenshots are retained locally in `.impeccable/review/`, not committed.
 - The city map launch sent a `geo` intent containing Sønderborg, Denmark. Google Maps subsequently displayed Sønderborg. No location permission or fictional venue coordinates were added. The unavailable-map-app failure path has not been simulated on the user's phone.
-- The final app-process log contained no matches for fatal/unhandled exceptions or binding failures. Version 0.2.0 (version code 2) was verified installed, and CityLink was left open on Home. The phone's display settings were unchanged; the isolated emulator was restored and stopped afterward.
+- The final app-process log contained no matches for fatal/unhandled exceptions or binding failures. Version 0.2.0 (version code 2) was verified installed, and CrewHop was left open on Home. The phone's display settings were unchanged; the isolated emulator was restored and stopped afterward.
 - An independent visual/source review inspected ten required search/detail captures and found no material UI defect. Its sole required fix was stale capability/evidence documentation; the subsequent verdict scored that documentation fix resolved. Branding tokens were preserved. This review is not a production or accessibility certification.
 
 The earlier store-enabled debug package crashed on this phone during resource fallback. The documented standalone configuration uses separate embedded assemblies instead. This is a development packaging workaround, not a production-release test.
@@ -72,7 +72,7 @@ Date: 17 October 2026. User-authorized scope: join/leave, My activities with per
 - The source-linked console suite passed 31 catalog checks and 19 participation checks. Participation coverage includes first launch, repeat joins, shared counts, concurrent saves, fresh-service file reads, leaving only the selected activity, empty/list states, unknown IDs, malformed/unsupported files, blocked replacement, read/write retries and duplicate taps while saving. An initial invalid-data exception handling gap was found and corrected before the successful run.
 - ARM64 and x64 standalone debug packages built with zero warnings/errors, using the existing separate embedded assembly configuration. No dependency, branding token, icon or font changed.
 - Version 0.3.0 (code 3) was installed over the existing app on the S22 Ultra without clearing data. In its normal dark/110% text configuration, Activities opened My activities, the empty state returned to Activities, search found coffee, and Join activity changed to Leave activity. Search reflected the joined status and increased demo count. My activities displayed the joined sample.
-- Force-stopping and reopening CityLink retained the joined sample, reachable from Profile. Leaving it updated the detail action and emptied My activities after Back. Another force-stop/relaunch retained the empty list. The test choice was removed, and the app was left on My activities. The phone's display settings were unchanged. The final app-process log inspection found no fatal/unhandled exception or binding-error matches.
+- Force-stopping and reopening CrewHop retained the joined sample, reachable from Profile. Leaving it updated the detail action and emptied My activities after Back. Another force-stop/relaunch retained the empty list. The test choice was removed, and the app was left on My activities. The phone's display settings were unchanged. The final app-process log inspection found no fatal/unhandled exception or binding-error matches.
 - Pixel 7 / Android 14 emulator checks repeated the join flow in light/default text and the persisted-list/leave/restart flow in dark/130% text. Wrapped attendance and the empty-state action remained readable. Native screenshots and UI assertions are retained under ignored `.impeccable/review/*participation*.png` and `.local/participation-*.log`.
 - Storage failure states were verified through source-linked service/view-model checks, not injected into the physical phone. Tablet layouts, screen-reader behavior, account recovery, cross-device sync, real membership and production reliability are outside this verification.
 - The independent native finish review returned **ship** with no material fixes after inspecting twelve required participation captures and the implementation evidence. It confirmed preservation of the existing visual system at the tested sizes; it did not certify untested accessibility or storage-error rendering. The isolated emulator was restored to light/default text and stopped afterward.

@@ -1,6 +1,6 @@
-﻿using Foundation;
+using Foundation;
 
-namespace CityLink;
+namespace CrewHop;
 
 [Register("AppDelegate")]
 public class AppDelegate : MauiUIApplicationDelegate

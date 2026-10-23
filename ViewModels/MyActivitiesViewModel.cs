@@ -1,8 +1,8 @@
 using System.ComponentModel;
-using CityLink.Services;
-using Activity = CityLink.Models.Activity;
+using CrewHop.Services;
+using Activity = CrewHop.Models.Activity;
 
-namespace CityLink.ViewModels;
+namespace CrewHop.ViewModels;
 
 public class MyActivitiesViewModel(ActivityParticipation participation, CreatedActivities created, SampleCatalog catalog) : INotifyPropertyChanged
 {

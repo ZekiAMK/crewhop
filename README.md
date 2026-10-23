@@ -1,4 +1,4 @@
-# CityLink
+# CrewHop
 
 An Android prototype for **Experts in Teams – Exploring Entrepreneurship** at SDU. Our team consists of three Software Engineering students and two Engineering Innovation & Business students.
 
@@ -8,7 +8,9 @@ Moving to a new city means finding everyday places, discovering things to do and
 - What can I do?
 - Who can I do it with?
 
-**CityLink is a temporary working name.** C# and .NET MAUI are the initial technical direction, pending agreement with the full group.
+**CrewHop** is the current app name, chosen by the project owner on 23 October 2026. C# and .NET MAUI are the initial technical direction, pending agreement with the full group.
+
+Repository: [ZekiAMK/crewhop](https://github.com/ZekiAMK/crewhop) (private). Local project: `C:\Users\zekik\Documents\MyUniProjects\CrewHop`.
 
 ## Current scope
 
@@ -30,7 +32,7 @@ No backend, database, account, messaging, notifications, geolocation, paid API o
 1. In Activities or My activities, tap **Create activity**.
 2. Enter a name and meeting location, and choose a future date and time using the native pickers.
 3. Tap **Save activity**, then **View My activities**. Your plan also appears in local search.
-4. Close and reopen CityLink: the name, date, time and location remain saved.
+4. Close and reopen CrewHop: the name, date, time and location remain saved.
 
 Dates and times are stored as entered, with no time-zone conversion. Saving does not publish the activity, invite anyone, book a venue or add a map pin. Editing/deleting created activities is not included in this version. Uninstalling or clearing app data removes local plans; no account recovery is connected. Validation and storage errors preserve the form entries for correction or retry.
 
@@ -38,7 +40,7 @@ Dates and times are stored as entered, with no time-zone conversion. Saving does
 
 1. Open an activity from Activities, Home or Search and tap **Join activity**.
 2. Open **My activities** from Activities or Profile to see your saved choices.
-3. Close and reopen CityLink. Your choices remain saved on this device.
+3. Close and reopen CrewHop. Your choices remain saved on this device.
 4. Open a joined activity and tap **Leave activity**. It disappears from My activities, and the choice remains removed after a restart.
 
 These are local demo choices, not real bookings. Participant counts add your local choice to fictional sample attendance. Uninstalling or clearing app data removes local choices; there is no account recovery or cross-device sync. A save error keeps the previous choice and offers another attempt.
@@ -69,14 +71,14 @@ There is one application project. The only package references are MAUI Controls 
 4. Restore and build:
 
 ```powershell
-dotnet restore CityLink.csproj
-dotnet build CityLink.csproj -f net10.0-android
+dotnet restore CrewHop.csproj
+dotnet build CrewHop.csproj -f net10.0-android
 ```
 
-5. Open `CityLink.sln` in your IDE, select the Android device and run. From a terminal with one device connected:
+5. Open `CrewHop.sln` in your IDE, select the Android device and run. From a terminal with one device connected:
 
 ```powershell
-dotnet build CityLink.csproj -f net10.0-android -t:Run
+dotnet build CrewHop.csproj -f net10.0-android -t:Run
 ```
 
 If SDK discovery fails, pass your own paths as `-p:JavaSdkDirectory="C:\path\to\jdk-21"` and `-p:AndroidSdkDirectory="C:\path\to\Android\Sdk"`. Do not commit machine-specific paths.
@@ -84,20 +86,20 @@ If SDK discovery fails, pass your own paths as `-p:JavaSdkDirectory="C:\path\to\
 For a standalone debug APK on an ARM64 phone such as the S22 Ultra:
 
 ```powershell
-dotnet build CityLink.csproj -t:Rebuild -f net10.0-android `
+dotnet build CrewHop.csproj -t:Rebuild -f net10.0-android `
   -p:RuntimeIdentifier=android-arm64 `
   -p:EmbedAssembliesIntoApk=true -p:AndroidUseAssemblyStore=false
 adb -s <device-serial> install --user 0 -r bin/Debug/net10.0-android/android-arm64/dk.citylink.studentprototype-Signed.apk
 ```
 
-Use your own device serial from `adb devices`. Keep `AndroidUseAssemblyStore=false` for this verified standalone debug configuration; the store-enabled build crashed on the S22 Ultra. Rebuild when changing packaging options. The APK is a development build, not a production release. The app identifier is `dk.citylink.studentprototype`.
+Use your own device serial from `adb devices`. Keep `AndroidUseAssemblyStore=false` for this verified standalone debug configuration; the store-enabled build crashed on the S22 Ultra. Rebuild when changing packaging options. The APK is a development build, not a production release. The app identifier remains `dk.citylink.studentprototype` so CrewHop updates the existing phone app and preserves saved activities; the visible app name is CrewHop.
 
 Android is the only enabled target. The template's iOS, Mac Catalyst and Windows platform files remain as starting points, but those targets are disabled and untested. iOS work would require a compatible Mac setup.
 
 ## Project structure
 
 ```text
-CityLink/
+CrewHop/
   App.xaml, AppShell.xaml      Application resources and tab routes
   MauiProgram.cs              Fonts and dependency registrations
   Models/                    Place and activity records

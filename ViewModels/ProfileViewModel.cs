@@ -1,4 +1,4 @@
-namespace CityLink.ViewModels;
+namespace CrewHop.ViewModels;
 
 public class ProfileViewModel
 {

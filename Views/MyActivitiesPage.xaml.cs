@@ -1,6 +1,6 @@
-using CityLink.ViewModels;
+using CrewHop.ViewModels;
 
-namespace CityLink.Views;
+namespace CrewHop.Views;
 
 public partial class MyActivitiesPage : ContentPage
 {

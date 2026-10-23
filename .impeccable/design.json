@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-10-17T17:07:23.915897Z",
-  "title": "Design System: CityLink",
+  "title": "Design System: CrewHop",
   "extensions": {
     "colorMeta": {
       "primary": {
@@ -508,7 +508,7 @@
   ],
   "narrative": {
     "northStar": "A familiar city welcome",
-    "overview": "CityLink uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.\n\nThe interface makes fictional content explicit and distinguishes personal plans saved on this device. Local catalog search, place and activity details, category selection, external demo-city maps, local join/leave, My activities and personal activity creation have working controls. Activities and Profile open My activities; Activities and My activities open Create activity. Deals, accounts, personal profiles, friends and activity history remain explanatory planned content. Search, details, local participation and creation extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`; `docs/search-details-direction.md`, `docs/participation-direction.md` and `docs/create-activity-direction.md` record the extension directions.",
+    "overview": "CrewHop uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.\n\nThe interface makes fictional content explicit and distinguishes personal plans saved on this device. Local catalog search, place and activity details, category selection, external demo-city maps, local join/leave, My activities and personal activity creation have working controls. Activities and Profile open My activities; Activities and My activities open Create activity. Deals, accounts, personal profiles, friends and activity history remain explanatory planned content. Search, details, local participation and creation extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`; `docs/search-details-direction.md`, `docs/participation-direction.md` and `docs/create-activity-direction.md` record the extension directions.",
     "keyCharacteristics": [
       "Deep green actions and calm neutral surfaces.",
       "Open Sans headings with a compact, readable hierarchy.",

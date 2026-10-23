@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace CityLink.Services;
+namespace CrewHop.Services;
 
 public sealed class FileJoinedActivityStore(string directory) : IJoinedActivityStore
 {

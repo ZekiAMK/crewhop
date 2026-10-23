@@ -1,4 +1,4 @@
-﻿namespace CityLink;
+namespace CrewHop;
 
 public partial class AppShell : Shell
 {

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-       xmlns:views="clr-namespace:CityLink.Views"
-       x:Class="CityLink.AppShell" FlyoutBehavior="Disabled" Shell.NavBarIsVisible="False">
+       xmlns:views="clr-namespace:CrewHop.Views"
+       x:Class="CrewHop.AppShell" FlyoutBehavior="Disabled" Shell.NavBarIsVisible="False">
     <!-- Each ShellContent is a separate bottom tab; pages are created when first opened. -->
     <TabBar>
         <ShellContent Title="Home" Icon="tab_home.png" Route="home" ContentTemplate="{DataTemplate views:HomePage}" />

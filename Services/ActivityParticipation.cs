@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Activity = CityLink.Models.Activity;
+using Activity = CrewHop.Models.Activity;
 
-namespace CityLink.Services;
+namespace CrewHop.Services;
 
 public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivityStore store)
 {

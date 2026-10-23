@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace CityLink.Models;
+namespace CrewHop.Models;
 
 public class Activity : INotifyPropertyChanged
 {

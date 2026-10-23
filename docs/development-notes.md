@@ -86,13 +86,13 @@ The Home view model selects a small preview from the same catalog, so it cannot 
 
 Start from one agreed use case. Add a data-access service for it, pass that service into the relevant view model and replace the sample access there. Only introduce an interface when a second implementation or testing seam needs it. Keep HTTP requests out of XAML and page constructors. Plan loading, empty, failure and retry states before claiming the feature works. Authentication, privacy, moderation and data retention need separate decisions.
 
-## Rename the temporary application
+## Application name and installed identity
 
-For the **user-facing name**, change `ApplicationTitle` in `CityLink.csproj`. Home and Profile read `AppInfo.Current.Name`, which uses installed app metadata. Also review the working name in authored sample descriptions and the map helper text when renaming. Rebuild/reinstall to refresh the launcher label. The linked-ring icon contains no name or initials.
+For the **user-facing name**, change `ApplicationTitle` in `CrewHop.csproj`. Home and Profile read `AppInfo.Current.Name`, which uses installed app metadata. Also review the working name in authored sample descriptions and the map helper text when renaming. Rebuild/reinstall to refresh the launcher label. The linked-ring icon contains no name or initials.
 
-Renaming the displayed app does not require changing C# namespaces, the project filename or the application identifier. If the team also wants an internal rename, use an IDE rename/refactor to update `CityLink.csproj`, `CityLink.sln`, `RootNamespace`, all C# namespaces and XAML `x:Class`/`clr-namespace` declarations. Update documentation and check builds. The disabled platform templates may have their own packaging metadata to review when enabling them.
+The internal rename also updated `CrewHop.csproj`, `CrewHop.sln`, `RootNamespace`, all C# namespaces and XAML `x:Class`/`clr-namespace` declarations, including the disabled platform templates. Any future rename should update those references consistently and rerun the build and source-linked checks.
 
-The Android identifier `dk.citylink.studentprototype` is a temporary package identity. Changing it creates a different installed application and can affect future store identity/data; agree it before distribution. Repository renaming is separate: rename it in GitHub, then update `origin` with `git remote set-url origin <new-url>`.
+On 23 October 2026 the owner renamed the app, solution, namespaces, project folder and repository to CrewHop (`crewhop` on GitHub). The Android identifier `dk.citylink.studentprototype` deliberately remains the installed package identity: retaining it lets CrewHop update the existing app and preserve its private activity files. Changing it would install a separate app. The repository remote is `https://github.com/ZekiAMK/crewhop.git`.
 
 ## Design and documentation references
 

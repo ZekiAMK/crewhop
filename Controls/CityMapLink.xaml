@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="CityLink.Controls.CityMapLink">
+             x:Class="CrewHop.Controls.CityMapLink">
     <VerticalStackLayout Spacing="8">
         <Button x:Name="OpenMapButton" Text="Open city map" Clicked="OnOpenMapClicked" Style="{StaticResource SecondaryButton}" />
-        <Label Text="Opens Sønderborg in your maps app. Sample venues are not pinned. CityLink does not access your location." Style="{StaticResource Secondary}" />
+        <Label Text="Opens Sønderborg in your maps app. Sample venues are not pinned. CrewHop does not access your location." Style="{StaticResource Secondary}" />
         <Label x:Name="MapError" IsVisible="False" Text="The map could not be opened. Check that a maps app is installed, then try again." />
     </VerticalStackLayout>
 </ContentView>

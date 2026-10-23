@@ -1,6 +1,6 @@
 using System.Globalization;
-using CityLink.Services;
-using CityLink.ViewModels;
+using CrewHop.Services;
+using CrewHop.ViewModels;
 
 var catalog = new SampleCatalog();
 var search = new CatalogSearch(catalog);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:models="clr-namespace:CityLink.Models" x:Class="CityLink.Controls.ActivityCard" x:DataType="models:Activity">
+             xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Controls.ActivityCard" x:DataType="models:Activity">
     <Border Style="{StaticResource Card}">
         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
         <VerticalStackLayout Spacing="8">

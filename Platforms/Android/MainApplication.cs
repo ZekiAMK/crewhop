@@ -1,7 +1,7 @@
-﻿using Android.App;
+using Android.App;
 using Android.Runtime;
 
-namespace CityLink;
+namespace CrewHop;
 
 [Application]
 public class MainApplication : MauiApplication

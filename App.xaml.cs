@@ -1,6 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace CityLink;
+namespace CrewHop;
 
 public partial class App : Application
 {

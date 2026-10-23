@@ -1,9 +1,9 @@
 using System.ComponentModel;
-using CityLink.Models;
-using CityLink.Services;
-using Activity = CityLink.Models.Activity;
+using CrewHop.Models;
+using CrewHop.Services;
+using Activity = CrewHop.Models.Activity;
 
-namespace CityLink.ViewModels;
+namespace CrewHop.ViewModels;
 
 public class SearchViewModel : INotifyPropertyChanged
 {

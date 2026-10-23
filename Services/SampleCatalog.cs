@@ -1,6 +1,6 @@
-using CityLink.Models;
+using CrewHop.Models;
 
-namespace CityLink.Services;
+namespace CrewHop.Services;
 
 // Keep fictional records in one place until the team chooses a real data source.
 // The city is a demonstration setting, not the user's detected location.
@@ -11,7 +11,7 @@ public class SampleCatalog
 
     public IReadOnlyList<Place> Places { get; } = new List<Place>
     {
-        new Place { Id = "sample-kitchen", Name = "Sample kitchen", Category = "Restaurants", Area = "Demo city centre", Icon = "place_food.png", Description = "An imagined spot for a relaxed lunch after class.", Details = "Picture a casual neighbourhood kitchen where you could meet classmates over lunch. This example shows how a place's atmosphere and useful information could appear in CityLink. No menu, prices, opening hours or address have been verified." },
+        new Place { Id = "sample-kitchen", Name = "Sample kitchen", Category = "Restaurants", Area = "Demo city centre", Icon = "place_food.png", Description = "An imagined spot for a relaxed lunch after class.", Details = "Picture a casual neighbourhood kitchen where you could meet classmates over lunch. This example shows how a place's atmosphere and useful information could appear in CrewHop. No menu, prices, opening hours or address have been verified." },
         new Place { Id = "sample-barber", Name = "Sample barber", Category = "Barbershops", Area = "Demo neighbourhood", Icon = "place_cut.png", Description = "A fictional local barbershop to illustrate city essentials.", Details = "Finding everyday services can help a new city feel familiar. This example represents a barbershop you might discover near home. No services, prices, appointments or opening hours are available for this fictional place." },
         new Place { Id = "sample-clothing", Name = "Sample clothing shop", Category = "Clothing stores", Area = "Demo shopping street", Icon = "place_shop.png", Description = "An example of a clothing store in the discovery list.", Details = "An imagined shop for browsing everyday clothes while exploring the city. This is a sample listing, with no real products, stock information, prices or student offers." }
     };

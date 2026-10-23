@@ -1,11 +1,11 @@
-using CityLink.Services;
-using CityLink.ViewModels;
+using CrewHop.Services;
+using CrewHop.ViewModels;
 
 static class ParticipationChecks
 {
     public static async Task Run(Action<bool, string> check)
     {
-        var directory = Path.Combine(Path.GetTempPath(), "citylink-checks-" + Guid.NewGuid());
+        var directory = Path.Combine(Path.GetTempPath(), "crewhop-checks-" + Guid.NewGuid());
         try
         {
             var store = new FileJoinedActivityStore(directory);

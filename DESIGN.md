@@ -1,5 +1,5 @@
 ---
-name: CityLink
+name: CrewHop
 description: Clear, friendly browsing for a fictional city discovery prototype.
 colors:
   primary: "#17624F"
@@ -112,13 +112,13 @@ components:
     textColor: "{colors.primary}"
 ---
 
-# Design System: CityLink
+# Design System: CrewHop
 
 ## Overview
 
 **Creative North Star: "A familiar city welcome"**
 
-CityLink uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.
+CrewHop uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.
 
 The interface makes fictional content explicit and distinguishes personal plans saved on this device. Local catalog search, place and activity details, category selection, external demo-city maps, local join/leave, My activities and personal activity creation have working controls. Activities and Profile open My activities; Activities and My activities open Create activity. Deals, accounts, personal profiles, friends and activity history remain explanatory planned content. Search, details, local participation and creation extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`; `docs/search-details-direction.md`, `docs/participation-direction.md` and `docs/create-activity-direction.md` record the extension directions.
 

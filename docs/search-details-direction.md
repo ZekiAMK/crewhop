@@ -6,7 +6,7 @@ Mode: Operate. Android phones. This extends the existing visual system; branding
 
 THESIS: Let a newcomer search the sample catalog, inspect a matching place or activity, and return to the same results.
 
-OWN-WORLD: Inherit CityLink's green actions, semantic light/dark colours, Open Sans, 16dp cards and existing spacing. Use native search and Back navigation.
+OWN-WORLD: Inherit CrewHop's green actions, semantic light/dark colours, Open Sans, 16dp cards and existing spacing. Use native search and Back navigation.
 
 STORY: Open search from Home, Discover or Activities; type a name, category or description; open a result. Empty results explain how to recover. Details distinguish sample information from real listings.
 

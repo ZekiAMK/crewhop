@@ -1,4 +1,4 @@
-namespace CityLink.Models;
+namespace CrewHop.Models;
 
 public class Place
 {

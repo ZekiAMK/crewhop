@@ -1,4 +1,4 @@
-namespace CityLink.Models;
+namespace CrewHop.Models;
 
 public sealed record CreatedActivity(string Id, string Name, DateTime StartsAt, string Location)
 {
