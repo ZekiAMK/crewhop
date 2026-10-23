@@ -90,6 +90,17 @@ Date: 17 October 2026. User-authorized scope: create activities with a name, dat
 - Independent finish review scored the picker contrast, card repetition and resulting status-bar regression resolved. Its final ship verdict covers those fixes and the supplied S22 captures, rather than certifying the entire application or emulator matrix.
 - Storage failure logic was tested in the console suite rather than by corrupting phone data. Editing/deleting, publishing, invitations, geocoding, time-zone conversion, tablets and formal accessibility remain outside this version.
 
+## CrewHop rename — 0.4.1
+
+Date: 23 October 2026. User-authorized scope: rename the app, project folder, GitHub repository and descriptions before further feature work.
+
+- Project folder is now `C:\Users\zekik\Documents\MyUniProjects\CrewHop`; solution, project file, C# namespaces, XAML references and visible product copy use CrewHop. GitHub is `ZekiAMK/crewhop`, remains private and uses `main`; its description and local `origin` were updated.
+- The existing 75 source-linked checks passed. A standalone ARM64 rebuild of `CrewHop.csproj` succeeded with zero warnings/errors. No colors, fonts, icon, layouts or feature behavior changed.
+- Version 0.4.1 (code 5) installed over the existing app on the S22 Ultra. Its application label and Home/Profile metadata show CrewHop. My activities opened successfully, and the app was left on Home after relaunch.
+- SHA-256 hashes of both private activity files matched before installation, after installation and after relaunch. The installed identity remains `dk.citylink.studentprototype` specifically to retain these files and update the existing app. No uninstall or data clearing was used.
+- No fatal/unhandled exception or binding-error matches appeared in the inspected app-process log. Local evidence: `.local/crewhop-rename-{build,tests,phone,runtime}.log` and `.impeccable/review/crewhop-{home,profile,my-activities}.png`.
+- Earlier verification entries refer to the same application under its previous name. The historical local emulator name remains `CityLinkPhase0`; its stored path was updated for the renamed project folder. Editing and deleting personal activities remain deferred.
+
 ## Manual repeat checklist
 
 1. Launch into Home. Confirm the temporary name and demonstration city.

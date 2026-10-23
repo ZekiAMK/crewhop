@@ -114,6 +114,8 @@ components:
 
 # Design System: CrewHop
 
+The owner renamed the product to CrewHop on 23 October 2026 (app version 0.4.1). This name-only update preserves the existing palette, fonts, icon and layout. Home/Profile naming and saved-data preservation were checked on the S22 Ultra; the earlier feature-review evidence below remains scoped to its recorded versions.
+
 ## Overview
 
 **Creative North Star: "A familiar city welcome"**
