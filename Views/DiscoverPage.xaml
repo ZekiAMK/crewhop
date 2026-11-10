@@ -3,23 +3,33 @@
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.DiscoverPage" x:DataType="vm:DiscoverViewModel" Title="Discover">
     <ScrollView>
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640" HorizontalOptions="Fill">
-            <Label Text="Find your places" Style="{StaticResource Title}" />
-            <Label Text="A few city essentials, all in one place." Style="{StaticResource Secondary}" />
-            <controls:SampleNotice />
-            <Button Text="Search places &amp; activities" Clicked="OnSearchClicked" />
-            <Label Text="Browse by category" Style="{StaticResource SectionTitle}" />
-            <Border Style="{StaticResource Card}" Padding="16,4">
-                <Picker Title="Category" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" SemanticProperties.Description="Filter sample places by category" />
-            </Border>
-            <Label Text="{Binding ResultsSummary}" Style="{StaticResource Secondary}" />
-            <Label Text="No sample places in this category. Choose another category." IsVisible="{Binding IsEmpty}" />
-            <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Places}">
-                <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate></BindableLayout.ItemTemplate>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
+            <controls:BrandHeader />
+            <VerticalStackLayout Spacing="4">
+                <Label Text="City discovery" Style="{StaticResource Title}" />
+                <Label Text="{Binding City, StringFormat='{0} · demo city'}" Style="{StaticResource InfoLabel}" />
             </VerticalStackLayout>
-            <Label Text="A map of your city" Style="{StaticResource SectionTitle}" />
+
             <controls:CityMapLink />
-            <Label Text="An in-app map with real venue pins, distance, popularity and deal filters is planned. Search and categories work with local samples." Style="{StaticResource Secondary}" />
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Browse by category" Style="{StaticResource SectionTitle}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Border Style="{StaticResource Card}" Padding="12,0">
+                        <Picker Title="Category" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                                SemanticProperties.Description="Filter sample places by category" />
+                    </Border>
+                    <Button Grid.Column="1" Text="Search" Clicked="OnSearchClicked" Style="{StaticResource SecondaryButton}" />
+                </Grid>
+                <Label Text="{Binding ResultsSummary}" Style="{StaticResource Secondary}" />
+                <Label Text="No sample places in this category. Choose another category." IsVisible="{Binding IsEmpty}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Places}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="Verified listings, distances and student deals are not available in this demo." Style="{StaticResource Secondary}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -15,14 +15,14 @@
                 <Label Text="Saved on this device. Not published or shared." IsVisible="{Binding Activity.IsCreatedByYou}" Style="{StaticResource Secondary}" />
                 <Button Text="{Binding ActionText}" IsVisible="{Binding Activity.IsSample}" IsEnabled="{Binding CanChangeParticipation}" Clicked="OnParticipationClicked" AutomationId="ParticipationButton" />
                 <Label Text="{Binding ParticipationMessage}" IsVisible="{Binding Activity.IsSample}" Style="{StaticResource Secondary}" />
-                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" />
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
                 <Button Text="Try loading again" IsVisible="{Binding NeedsLoadRetry}" Clicked="OnRetryClicked" Style="{StaticResource SecondaryButton}" />
                 <Label Text="About this activity" Style="{StaticResource SectionTitle}" />
                 <Label Text="{Binding Activity.Description}" />
                 <Label Text="{Binding PlanHeading}" Style="{StaticResource SectionTitle}" />
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="12">
-                        <Label Text="{Binding Activity.Schedule}" FontFamily="OpenSansSemibold" />
+                        <Label Text="{Binding Activity.Schedule}" FontFamily="JakartaSemibold" />
                         <Label Text="{Binding Activity.Location}" />
                         <Label Text="{Binding Activity.Kind}" Style="{StaticResource Secondary}" />
                         <Label Text="{Binding Activity.AttendanceLabel}" Style="{StaticResource Secondary}" />

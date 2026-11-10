@@ -5,7 +5,7 @@
         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
         <VerticalStackLayout Spacing="8">
             <Grid ColumnDefinitions="40,*" ColumnSpacing="12">
-                <Border BackgroundColor="{StaticResource SoftLight}" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="8" VerticalOptions="Start">
+                <Border BackgroundColor="{StaticResource Sand}" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="8" VerticalOptions="Start">
                     <Image Source="{Binding Icon}" WidthRequest="24" HeightRequest="24" />
                 </Border>
                 <VerticalStackLayout Grid.Column="1" Spacing="2">
@@ -14,9 +14,9 @@
                 </VerticalStackLayout>
             </Grid>
             <Label Text="{Binding Description}" />
-            <Label Text="{Binding Area}" Style="{StaticResource Secondary}" />
-            <Label Text="Fictional place · demonstration only" Style="{StaticResource Secondary}" />
-            <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
+            <Label Text="{Binding Area, StringFormat='{0} · fictional place'}" Style="{StaticResource InfoLabel}" />
+            <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
+                    SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
         </VerticalStackLayout>
     </Border>
 </ContentView>

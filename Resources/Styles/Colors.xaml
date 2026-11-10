@@ -1,17 +1,29 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    <Color x:Key="Primary">#17624F</Color>
-    <Color x:Key="PrimaryDark">#A4DBC7</Color>
-    <Color x:Key="PageLight">#F7F8F3</Color>
+    <Color x:Key="Primary">#526B58</Color>
+    <Color x:Key="PrimaryDark">#B1CEB4</Color>
+    <Color x:Key="SecondaryAccent">#61747A</Color>
+    <Color x:Key="SecondaryAccentDark">#B9CCD2</Color>
+    <Color x:Key="PageLight">#F6F4ED</Color>
     <Color x:Key="PageDark">#111C18</Color>
     <Color x:Key="SurfaceLight">#FFFFFF</Color>
     <Color x:Key="SurfaceDark">#1E2C25</Color>
-    <Color x:Key="InkLight">#182D25</Color>
+    <Color x:Key="InkLight">#29352D</Color>
     <Color x:Key="InkDark">#EDF4EE</Color>
-    <Color x:Key="MutedLight">#52645A</Color>
+    <Color x:Key="MutedLight">#505850</Color>
     <Color x:Key="MutedDark">#BECBC1</Color>
-    <Color x:Key="SoftLight">#E4EDE3</Color>
+    <Color x:Key="SoftLight">#E6EBE3</Color>
     <Color x:Key="SoftDark">#304538</Color>
-    <Color x:Key="OutlineLight">#CED9D0</Color>
-    <Color x:Key="OutlineDark">#52665A</Color>
+    <Color x:Key="OutlineLight">#D9DED4</Color>
+    <Color x:Key="OutlineDark">#465A4D</Color>
+    <Color x:Key="Sand">#E7D0AA</Color>
+    <Color x:Key="SandDark">#4D3C28</Color>
+    <Color x:Key="SuccessLight">#496C53</Color>
+    <Color x:Key="SuccessDark">#B1CEB4</Color>
+    <Color x:Key="ErrorLight">#A33D3D</Color>
+    <Color x:Key="ErrorDark">#FFB4AA</Color>
+    <Color x:Key="InfoLight">#436C79</Color>
+    <Color x:Key="InfoDark">#ACD1DD</Color>
+    <Color x:Key="DisabledLight">#E1E2DA</Color>
+    <Color x:Key="DisabledDark">#34443A</Color>
 </ResourceDictionary>

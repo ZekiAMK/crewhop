@@ -12,7 +12,7 @@
                 <Label Text="{Binding Place.Name}" Style="{StaticResource Title}" />
                 <Label Text="{Binding Place.Category}" Style="{StaticResource Secondary}" />
                 <controls:SampleNotice />
-                <Label Text="{Binding Place.Description}" FontFamily="OpenSansSemibold" />
+                <Label Text="{Binding Place.Description}" FontFamily="JakartaSemibold" />
                 <Label Text="About this sample" Style="{StaticResource SectionTitle}" />
                 <Label Text="{Binding Place.Details}" />
                 <Label Text="Location" Style="{StaticResource SectionTitle}" />

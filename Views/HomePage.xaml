@@ -4,11 +4,11 @@
              x:Class="CrewHop.Views.HomePage" x:DataType="vm:HomeViewModel" Title="Home">
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640" HorizontalOptions="Fill">
-            <Label Text="{Binding AppName, StringFormat='Welcome to {0}'}" Style="{StaticResource CardTitle}" />
+            <controls:BrandHeader />
             <Label Text="{Binding City, StringFormat='{0} · demo city'}" Style="{StaticResource Secondary}" />
             <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="24">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Make yourself&#10;at home." FontSize="32" FontFamily="OpenSansSemibold" TextColor="White" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Make yourself&#10;at home." FontSize="32" FontFamily="JakartaBold" TextColor="White" SemanticProperties.HeadingLevel="Level1" />
                     <Label Text="New places. Shared plans.&#10;Your city, a little more familiar." TextColor="White" />
                     <Button Text="Explore sample places" Clicked="OnDiscoverClicked" BackgroundColor="White" TextColor="{StaticResource Primary}" HorizontalOptions="Start" Margin="0,8,0,0" />
                 </VerticalStackLayout>

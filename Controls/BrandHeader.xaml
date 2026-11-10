@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CrewHop.Controls.BrandHeader"
+             HorizontalOptions="Start">
+    <!-- Keep the approved artwork on white in both themes so its colors and proportions stay intact. -->
+    <Border BackgroundColor="{StaticResource SurfaceLight}" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+        <Image Source="crewhop_logo.png" Aspect="AspectFit" WidthRequest="190" HeightRequest="76"
+               SemanticProperties.Description="CrewHop" />
+    </Border>
+</ContentView>

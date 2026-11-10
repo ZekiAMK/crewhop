@@ -9,7 +9,7 @@
             <Button Text="Create activity" Clicked="OnCreateClicked" />
             <Label Text="Loading your activities…" IsVisible="{Binding IsBusy}" />
             <VerticalStackLayout IsVisible="{Binding HasError}" Spacing="12">
-                <Label Text="{Binding ErrorMessage}" />
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
                 <Button Text="Try again" Clicked="OnRetryClicked" />
             </VerticalStackLayout>
             <VerticalStackLayout IsVisible="{Binding ShowResults}" Spacing="16">

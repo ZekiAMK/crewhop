@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#17624F</color>
+    <color name="colorPrimary">#526B58</color>
     <!-- Match the light page surface so Android's dark status icons remain readable. -->
-    <color name="colorPrimaryDark">#F7F8F3</color>
-    <color name="colorAccent">#17624F</color>
+    <color name="colorPrimaryDark">#F6F4ED</color>
+    <color name="colorAccent">#526B58</color>
 </resources>

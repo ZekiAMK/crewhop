@@ -11,6 +11,7 @@ public class DiscoverViewModel : INotifyPropertyChanged
     private string selectedCategory = "All";
 
     public IReadOnlyList<string> Categories => catalog.Categories;
+    public string City => catalog.City;
     public IReadOnlyList<Place> Places { get; private set; }
     public string ResultsSummary
     {

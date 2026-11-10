@@ -5,7 +5,6 @@ namespace CrewHop.ViewModels;
 
 public class HomeViewModel
 {
-    public string AppName => AppInfo.Current.Name;
     public string City { get; }
     public IReadOnlyList<Place> Places { get; }
     public IReadOnlyList<Activity> Activities { get; }

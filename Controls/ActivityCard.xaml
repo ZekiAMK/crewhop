@@ -3,16 +3,22 @@
              xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Controls.ActivityCard" x:DataType="models:Activity">
     <Border Style="{StaticResource Card}">
         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
-        <VerticalStackLayout Spacing="8">
-            <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-            <Label Text="{Binding Category}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
-            <Label Text="{Binding Schedule}" FontFamily="OpenSansSemibold" />
-            <Label Text="{Binding Location}" />
-            <Label Text="{Binding Kind}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
-            <Label Text="{Binding AttendanceLabel}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
-            <Label Text="{Binding ParticipationLabel}" IsVisible="{Binding IsSample}" FontFamily="OpenSansSemibold" />
-            <Label Text="{Binding ContentNotice}" Style="{StaticResource Secondary}" />
-            <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
+        <VerticalStackLayout Spacing="10">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                <Label Text="{Binding Category, StringFormat='Sample · {0}'}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding Schedule}" FontFamily="JakartaSemibold" />
+                <Label Text="{Binding Location}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="2" IsVisible="{Binding IsSample}">
+                <Label Text="{Binding AttendanceLabel}" Style="{StaticResource InfoLabel}" />
+                <Label Text="{Binding ParticipationLabel}" Style="{StaticResource Secondary}" />
+            </VerticalStackLayout>
+            <Label Text="{Binding ContentNotice}" IsVisible="{Binding IsCreatedByYou}" Style="{StaticResource Secondary}" />
+            <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
+                    SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
         </VerticalStackLayout>
     </Border>
 </ContentView>
