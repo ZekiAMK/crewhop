@@ -25,6 +25,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<ActivityParticipation>();
         builder.Services.AddSingleton<ICreatedActivityStore>(_ => new FileCreatedActivityStore(FileSystem.Current.AppDataDirectory));
         builder.Services.AddSingleton<CreatedActivities>();
+        // Pushed routes get fresh screen state; Shell itself retains tabs that are already open.
         builder.Services.AddTransient<CreateActivityViewModel>();
         builder.Services.AddTransient<CreateActivityPage>();
         builder.Services.AddTransient<MyActivitiesViewModel>();

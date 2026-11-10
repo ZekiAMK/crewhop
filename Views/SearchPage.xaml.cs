@@ -28,6 +28,7 @@ public partial class SearchPage : ContentPage
         LoadError.Text = error;
         LoadError.IsVisible = RetryLoad.IsVisible = error is not null;
         RetryLoad.IsEnabled = true;
+        // The current query can now include personal plans loaded into the shared catalog.
         viewModel.Refresh();
     }
 

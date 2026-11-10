@@ -10,6 +10,7 @@ public partial class ActivityCard : ContentView
 
     private async void OnOpenDetails(object? sender, EventArgs e)
     {
+        // The card tap and its details button share this navigation guard.
         if (opening || BindingContext is not Models.Activity activity)
             return;
         opening = true;

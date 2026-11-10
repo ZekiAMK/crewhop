@@ -16,6 +16,7 @@ public partial class MyActivitiesPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        // Rebuild the saved list when returning from a detail or creation page.
         await viewModel.RefreshAsync();
     }
 

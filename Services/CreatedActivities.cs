@@ -5,6 +5,7 @@ namespace CrewHop.Services;
 
 public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivityStore store)
 {
+    // Each save appends to the full snapshot, so it must wait for any earlier write.
     private readonly SemaphoreSlim gate = new(1, 1);
     private IReadOnlyList<CreatedActivity> records = [];
     public bool IsLoaded { get; private set; }

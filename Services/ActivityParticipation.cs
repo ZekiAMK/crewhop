@@ -56,6 +56,7 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
             return null;
         try
         {
+            // Keep IDs absent from this catalog so they survive subsequent saves.
             joinedIds = new HashSet<string>(await store.ReadAsync(), StringComparer.Ordinal);
             IsLoaded = true;
             ApplyToCatalog();
