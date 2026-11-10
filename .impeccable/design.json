@@ -408,18 +408,23 @@
       }
     },
     "evidence": {
-      "mode": "Source scan of Android MAUI resources and 0.5.0 views",
+      "mode": "Source scan of Android MAUI resources and 0.6.0 views",
       "sources": [
         "Resources/Styles/Colors.xaml",
         "Resources/Styles/Styles.xaml",
         "MauiProgram.cs",
         "CrewHop.csproj",
+        "App.xaml.cs",
+        "Platforms/Android/MainApplication.cs",
         "Controls/BrandHeader.xaml",
         "Controls/PlaceCard.xaml",
         "Controls/ActivityCard.xaml",
         "Controls/SampleNotice.xaml",
+        "Controls/PromotionCard.xaml",
         "Views/HomePage.xaml",
         "Views/DiscoverPage.xaml",
+        "Views/ActivityDetailPage.xaml",
+        "Views/PlaceDetailPage.xaml",
         "Views/ActivitiesPage.xaml",
         "Views/CreateActivityPage.xaml",
         "AppShell.xaml"
@@ -427,30 +432,38 @@
       "limitations": [
         "Browser previews illustrate MAUI geometry and colors. Font fallback and browser interaction states are preview-only.",
         "Tonal ramps are preview illustrations. Only the XAML colors are used by the app.",
-        "See docs/verification.md for 0.5.0 device and review results."
+        "See docs/verification.md for release-specific device and review results."
       ],
       "runtime": {
-        "target": "Version 0.5.0 (code 6), Samsung Galaxy S22 Ultra, Android 16",
-        "configurations": [
-          "Main screens in light mode at 110% text",
-          "Main screens in dark mode at 130% text"
-        ],
-        "verified": [
-          "Final ARM64 debug build passed with zero warnings or errors and all 75 source-linked checks passed",
-          "Installed build passed navigation across all tabs, filtering, search, empty/Clear, details and Back",
-          "City map handed off to the Android geo chooser",
-          "Join and leave choices persisted across restarts",
-          "Personal activity saved all four fields with native pickers and remained available in My activities, search and details after restart",
-          "Both original JSON files matched byte for byte after exact test cleanup"
-        ],
-        "reviewStatus": "Independent SHIP verdict for updated S22 screens and tested flows, with no material fixes outstanding",
-        "screenshots": [
-          "docs/screenshots/city-discovery.png",
-          "docs/screenshots/events-and-activities.png",
-          "docs/screenshots/activity-details.png"
-        ]
+        "target": "Version 0.6.0 (code 7), Samsung Galaxy S22 Ultra, Android 16",
+        "reviewStatus": "Independent Sol High SHIP verdict for the tested S22 screens and flows; no outstanding material fixes.",
+        "configurations": ["App light while Android dark, 110% and 130% text", "Raw WQHD+ poster captures at standard text"],
+        "verified": ["ARM64 build: zero warnings/errors; 82 checks passed", "Category filtering, offer links, search, details and Back", "Join, leave and four-field creation across restarts", "Original JSON bytes and phone settings preserved", "External map handoff and return; no map-rendering claim"],
+        "screenshots": ["docs/screenshots/060-city-discovery.png", "docs/screenshots/060-activity-details.png", "docs/screenshots/060-events-and-activities.png"],
+        "limitations": ["S22 phone scope, not tablets or accessibility certification", "Opaque logo preserved; animation video not supplied"]
       },
       "historicalRuntime": [
+        {
+          "target": "Version 0.5.0 (code 6), Samsung Galaxy S22 Ultra, Android 16",
+          "configurations": [
+            "Main screens in light mode at 110% text",
+            "Main screens in dark mode at 130% text"
+          ],
+          "verified": [
+            "Final ARM64 debug build passed with zero warnings or errors and all 75 source-linked checks passed",
+            "Installed build passed navigation across all tabs, filtering, search, empty/Clear, details and Back",
+            "City map handed off to the Android geo chooser",
+            "Join and leave choices persisted across restarts",
+            "Personal activity saved all four fields with native pickers and remained available in My activities, search and details after restart",
+            "Both original JSON files matched byte for byte after exact test cleanup"
+          ],
+          "reviewStatus": "Independent SHIP verdict for updated S22 screens and tested flows, with no material fixes outstanding",
+          "screenshots": [
+            "docs/screenshots/city-discovery.png",
+            "docs/screenshots/events-and-activities.png",
+            "docs/screenshots/activity-details.png"
+          ]
+        },
         {
           "target": "Version 0.4.0 (code 4): Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
           "configurations": [
@@ -606,7 +619,7 @@
       "refersTo": "button-inverse",
       "description": "Browser illustration of the MAUI action.",
       "html": "<div class=\"ds-welcome\"><button class=\"ds-action\">Explore sample places</button></div>",
-      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#FFFFFF;color:#526B58}.ds-welcome{background:#526B58;padding:24px;border-radius:16px}.ds-action:focus-visible{outline-color:#FFFFFF}"
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#FFFFFF;color:#526B58}.ds-welcome{background:#526B58;padding:16px;border-radius:16px}.ds-action:focus-visible{outline-color:#FFFFFF}"
     },
     {
       "name": "Disabled button",
@@ -637,15 +650,15 @@
       "refersTo": "card",
       "description": "A fictional activity with a schedule, location, local join state and details action.",
       "html": "<article class=\"ds-card\"><h3 class=\"ds-title\">Coffee &amp; conversation</h3><p class=\"ds-meta\">Sample · Social meetup</p><p class=\"ds-schedule\">Example Friday · 16:00</p><p>Example meeting place</p><p class=\"ds-info\">Fictional attendance</p><p class=\"ds-meta\">You haven’t joined on this device</p><button class=\"ds-action\">View details</button></article>",
-      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#E6EBE3;color:#526B58}.ds-card{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#29352D;background:#FFFFFF;border:1px solid #D9DED4;border-radius:16px;padding:16px;max-width:420px}.ds-card p{margin:4px 0}.ds-title{font-size:18px;font-weight:600;margin:0}.ds-meta,.ds-info{font-size:14px;color:#505850}.ds-info{color:#436C79}.ds-schedule{font-weight:600}"
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#E6EBE3;color:#526B58}.ds-card{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#29352D;background:#FFFFFF;border:1px solid #D9DED4;border-radius:16px;padding:12px;max-width:420px}.ds-card p{margin:4px 0}.ds-title{font-size:18px;font-weight:600;margin:0}.ds-meta,.ds-info{font-size:14px;color:#505850}.ds-info{color:#436C79}.ds-schedule{font-weight:600}"
     },
     {
       "name": "Sample notice",
       "kind": "custom",
       "refersTo": "sample-notice",
       "description": "The sand notice uses explicit fictional-content wording.",
-      "html": "<aside class=\"ds-notice\">Fictional demo content. No verified listings, offers or attendance.</aside>",
-      "css": ".ds-notice{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;background:#E7D0AA;color:#29352D;padding:12px;border-radius:12px;max-width:450px}"
+      "html": "<aside class=\"ds-notice\">Demo content · fictional places and attendance</aside>",
+      "css": ".ds-notice{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;background:#E7D0AA;color:#29352D;padding:4px 8px;border-radius:8px;max-width:450px}"
     },
     {
       "name": "Four-tab navigation",
@@ -658,7 +671,7 @@
   ],
   "narrative": {
     "northStar": "A familiar city welcome",
-    "overview": "CrewHop gives students and newcomers a clear way to explore a city and save plans. Cream pages, white cards and forest green actions carry the approved 10 November 2026 identity. The supplied CrewHop artwork stays on white so its colors and proportions hold in either theme.\n\nThe app uses native Android controls, a single scrolling column and a compact text hierarchy. Fictional content is identified next to the places and activities it describes.",
+    "overview": "CrewHop gives students and newcomers a clear way to explore a city and save plans. Cream pages, white cards and forest green actions carry the approved 10 November 2026 identity. MAUI and native Android controls use light mode. The compact white logo tile preserves the supplied artwork and its proportions.\n\nThe app uses native Android controls, a single scrolling column and a compact text hierarchy. Dark resources remain in the source. This release exposes a single light theme.",
     "keyCharacteristics": [
       "Forest actions, cream pages and sand notices.",
       "Plus Jakarta Sans headings and regular body text.",
@@ -668,7 +681,7 @@
     "rules": [
       {
         "name": "The Sample Clarity Rule",
-        "body": "Put the fictional label beside the sample content it describes. Keep the device-only label with personal plans.",
+        "body": "Label fictional places, attendance and offers beside the content. Keep the device-only label with personal plans.",
         "section": "colors"
       }
     ],

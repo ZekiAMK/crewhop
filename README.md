@@ -14,20 +14,20 @@ Repository: [ZekiAMK/crewhop](https://github.com/ZekiAMK/crewhop) (private). Loc
 
 ## Current scope
 
-Version **0.5.0** applies CrewHop’s approved logo, Plus Jakarta Sans and light and dark colors to the Android prototype. Discover puts city context, category filtering and search alongside sample places. Activities puts creation, saved plans and search ahead of the sample meetups. Both screens put roadmap copy below the catalog.
+Version **0.6.0** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
 
 Sønderborg is the fixed demonstration city. Built-in venues, activities, times and participant counts are fictional. Your own activities contain the details you enter and stay on this device.
 
 | Area | Available now | Still planned |
 | --- | --- | --- |
 | Navigation | Four native bottom tabs; Home shortcuts; search and detail pages with Back navigation | Account and social flows |
-| Home | Branded welcome, categories, search and tappable sample cards | Actual popularity and student deals |
+| Home | Branded welcome, categories, search and tappable sample cards | Actual popularity and verified student deals |
 | Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
-| Discover | Local category filtering of three sample places; place details; external city map | Embedded map, real listings, distance/popularity/deal filters |
+| Discover | Category filtering of three sample places, editorial featured selection and one labeled demo offer; linked place/activity details; external city map | Embedded map, real listings, actual popularity and verified deals |
 | Activities | Create a personal activity; four samples with details and local join/leave; persistent My activities | Publishing/inviting others, public events, shared attendance and attendee profiles |
 | Profile | My activities entry and account/friends/settings preview | Authentication, profile management, privacy controls |
 
-No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. Joined sample IDs and your created activity details are saved in separate app-private JSON files on this device; no identity or account sync is connected. **Open city map** asks your installed maps app to show Sønderborg, Denmark. It does not place fictional venues or your entered locations on a map or request the phone's location. Map loading depends on the external app and its connection.
+No backend, database, account, messaging, notifications, geolocation, paid API or business integration is configured. The student offer is fictional and cannot be redeemed; its actions open existing sample details. Joined sample IDs and your created activity details are saved in separate app-private JSON files on this device; no identity or account sync is connected. **Open city map** asks your installed maps app to show Sønderborg, Denmark. It does not place fictional venues or your entered locations on a map or request the phone's location. Map loading depends on the external app and its connection.
 
 ## Create your own activity
 
@@ -53,7 +53,8 @@ These are local demo choices, not real bookings. Participant counts add your loc
 2. Try `coffee`, `lunch`, `football`, or a category name. Results update as you type. All words must match the same record; matching ignores case and accents.
 3. Tap a result card or **View details**. Android Back returns to the same results and query.
 4. Clear the search to browse all seven samples and your saved activities. A query with no matches offers **Clear search**.
-5. On a sample detail page or near the top of Discover, **Open city map** opens the demonstration city in a separate maps app. Real venue pins and an embedded map are deferred.
+5. On a sample detail page or below Student deals in Discover, **Open city map** opens the demonstration city in a separate maps app. Real venue pins and an embedded map are deferred.
+6. On Discover, try the demo offer's **View place** and **View activity** links. The matching details show the same related offer. Choosing Barbershops hides the restaurant offer and featured place; All restores them.
 
 ## Technology
 
@@ -61,7 +62,7 @@ These are local demo choices, not real bookings. Participant counts add your loc
 - XAML views with typed compiled bindings
 - Simple MVVM; built-in dependency injection
 - MAUI Shell for navigation
-- Git and GitHub, working directly on `main`
+- Git and GitHub; this follow-up uses `codex/ui-refinement-mvp`
 
 There is one application project. The only package references are MAUI Controls and the .NET debug logger. No MVVM framework or UI package is needed for this scope.
 
@@ -124,9 +125,12 @@ CrewHop/
 - Starting point and project assessment. [Initial assessment](docs/initial-assessment.md)
 - Assignment 5 capture notes. [Assignment 5 captures](docs/assignment5-capture.md)
 - Work completed for the brand update. [Modernization report](docs/modernization-report.md)
+- Follow-up changes, verification and next priorities. [UI refinement report](docs/ui-refinement-report.md)
+- Current implemented, partial, demo-only and missing capabilities. [MVP feature audit](docs/mvp-feature-audit.md)
+- Embedded-map feasibility, opaque logo and animation boundary. [Map and splash assessment](docs/maps-and-splash-assessment.md)
 - Build, device and review evidence by version. [Verification](docs/verification.md)
 
-Version 0.5.0 (code 6) passed the ARM64 debug build with zero warnings or errors and all 75 source-linked checks. The S22 Ultra on Android 16 passed browsing, local search, details, map chooser handoff, participation and personal plan flows. The independent reviewer returned SHIP for the updated S22 screens and tested flows. [City discovery](docs/screenshots/city-discovery.png), [Events & activities](docs/screenshots/events-and-activities.png), [Activity details](docs/screenshots/activity-details.png)
+Version 0.6.0 (code 7) passed the ARM64 debug build with zero warnings or errors and all 82 source-linked checks. The S22 Ultra on Android 16 passed filtering, offer links, search, details, external map handoff/return, participation and personal-plan persistence. CrewHop stayed light while Android used dark mode. Original data and phone settings were preserved. Full-resolution poster images: [City discovery](docs/screenshots/060-city-discovery.png), [Activity details with Join](docs/screenshots/060-activity-details.png), [Events & activities](docs/screenshots/060-events-and-activities.png).
 
 The sample catalog is intentionally small and in memory; joined activity IDs and created activities persist in separate files in the app's data directory. Storage errors are surfaced without overwriting unreadable saved data. There is no network failure handling because no backend is connected. The UI supports light/dark resources and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
 
@@ -134,6 +138,6 @@ The next phase should agree a small end-to-end user journey and its acceptance c
 
 ## Working together
 
-Use small commits on `main` for now. Build Android before pushing. Build outputs, local verification captures, signing files and `.env` files are ignored. Never place credentials in code or commits. We can introduce feature branches when collaboration requires them.
+Use small commits on a dedicated feature branch for this follow-up. Build Android before pushing. Build outputs, local diagnostic captures, signing files and `.env` files are ignored; selected public-safe poster captures live in `docs/screenshots`. Never place credentials in code or commits. Keep `main` unchanged until the branch is ready to merge.
 
 Source inputs: the owner's Phase 0 brief, **ETE - Group Assignment 1.pdf** (concept) and **Technical requirements .pdf** (requirements). The original PDFs stay outside this repository. The concept document's market statements and assumptions are not treated as validated product claims.

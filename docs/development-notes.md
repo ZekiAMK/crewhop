@@ -62,7 +62,7 @@ Search and details use registered relative Shell routes: `search`, `place-detail
 
 `CityMapLink` uses MAUI's `Map.Default.TryOpenAsync` with the real demo city's placemark. Android's manifest declares the `geo` intent query. It requests no location permission, adds no venue coordinates, disables the button during launch and shows an inline retry explanation if launch fails. An embedded Android map would need a provider/API-key setup and real location data. See [opening a map app](https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/appmodel/maps?view=net-maui-10.0) and [MAUI map setup](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0).
 
-Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 75 checks against actual application source: 31 catalog, 19 participation and 25 creation checks. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
+Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 82 checks against actual application source: 38 catalog, 19 participation and 25 creation checks. The catalog checks include the featured/other partition, category-filtered offers, shared detail relationships and clearing stale offers. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
 
 ## Add a screen
 
@@ -95,6 +95,10 @@ The internal rename also updated `CrewHop.csproj`, `CrewHop.sln`, `RootNamespace
 On 23 October 2026 the owner renamed the app, solution, namespaces, project folder and repository to CrewHop (`crewhop` on GitHub). The Android identifier `dk.citylink.studentprototype` deliberately remains the installed package identity: retaining it lets CrewHop update the existing app and preserve its private activity files. Changing it would install a separate app. The repository remote is `https://github.com/ZekiAMK/crewhop.git`.
 
 ## Brand resources
+
+Version 0.6 pins the light theme in `App` and native Android day mode in `MainApplication.OnCreate`. Android 12+ also receives the app-local night-mode preference so later native launches use the same light choice. The phone's system theme is untouched. The smaller white logo tile and white native splash preserve the opaque supplied asset. A transparent/vector master is still needed to blend it into cream. No custom animation is present.
+
+`Promotion` is a compiled demo record referencing the same `Place` and optional `Activity` objects already in `SampleCatalog`. `DiscoverViewModel` filters offers through the filtered places, while the detail view models find related offers by stable ID. `PromotionCard` opens existing routes and hides self-links in detail pages. There is no offer persistence, validity check, redemption or business identity.
 
 Version 0.5.0 uses the brand approved on 10 November 2026. Start with the theme pairs in `Resources/Styles/Colors.xaml` and the shared text, button, card and field styles in `Resources/Styles/Styles.xaml`. Use the information, error and success labels for status text. Keep the message clear in words.
 

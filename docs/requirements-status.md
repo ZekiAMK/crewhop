@@ -11,11 +11,11 @@ Statuses: **Not started** = no functional implementation; **Placeholder** = visi
 | UA-1 | Create an account, log in and manage a basic profile | Placeholder | Profile explains the future account area; no auth or editable profile. |
 | CD-1 | Organize places into categories such as restaurants, barbershops and clothing stores | Partially implemented | Sample models and local category filtering work; no real place catalog. |
 | CD-2 | Display places on a map so users can see what is around them | Placeholder | A working external city-map shortcut opens Sønderborg, but no venue pins, embedded map or user location are implemented. This shortcut does not satisfy the requirement. |
-| CD-3 | Identify/display popular places based on actual visits, saves or interactions | Placeholder | Home has a labeled preview; no activity collection or ranking. |
-| CD-4 | Display current deals and discounts for specific locations | Placeholder | Home shows a future deals empty state; no real or invented offers. |
+| CD-3 | Identify/display popular places based on actual visits, saves or interactions | Placeholder | Home previews samples and Discover features an editorial sample selection; no activity collection or ranking. |
+| CD-4 | Display current deals and discounts for specific locations | Placeholder | One explicitly fictional, non-redeemable student offer links to its sample place/activity. No current verified deals. |
 | CD-5 | Allow users to add new places | Not started | No creation, persistence or moderation. |
 | CD-6 | Search for places and activities | Partially implemented | Working search across samples and locally created activities, grouped results, empty/clear states and details. No live catalog or backend search. |
-| CD-7 | Filter by category, distance, popularity and available deals | Partially implemented | Only local category filtering works. Other criteria are not implemented. |
+| CD-7 | Filter by category, distance, popularity and available deals | Partially implemented | Category filtering applies to places, featured selection and demo offers. Distance, popularity and offers-only criteria are not implemented. |
 | EC-1 | See public events happening in the city | Placeholder | Separate public-events empty state; no feed or public-event records. |
 | EC-2 | Create social activities for others to join | Partially implemented | Create a named plan with date, time and location; persist locally and find it in My activities/search. Publishing, invitations and other users joining are absent. |
 | EC-3 | Display the number attending an activity | Partially implemented | Fictional base count adds the saved local choice and updates across screens. No real shared attendance. |
@@ -31,7 +31,7 @@ Statuses: **Not started** = no functional implementation; **Placeholder** = visi
 | SN-6 | Block and report other users | Not started | No user safety workflow. |
 | BI-1 | Allow businesses to promote their venues | Not started | No business tools. |
 | BI-2 | Allow businesses to create offers and student discounts | Not started | No offer creation or verification. |
-| BI-3 | Support promoted listings and special offers from businesses | Not started | No promotion system or real offers. |
+| BI-3 | Support promoted listings and special offers from businesses | Placeholder | Illustrative offer display and related navigation exist; no business-submitted or verified promotion system. |
 
 ## Non-functional requirements
 

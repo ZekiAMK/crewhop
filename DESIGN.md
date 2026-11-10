@@ -31,15 +31,15 @@ colors:
 typography:
   display:
     fontFamily: "JakartaBold"
-    fontSize: "32px"
+    fontSize: "28px"
     fontWeight: 700
   headline:
     fontFamily: "JakartaBold"
-    fontSize: "30px"
+    fontSize: "26px"
     fontWeight: 700
   section-title:
     fontFamily: "JakartaSemibold"
-    fontSize: "21px"
+    fontSize: "19px"
     fontWeight: 600
   card-title:
     fontFamily: "JakartaSemibold"
@@ -57,6 +57,10 @@ typography:
     fontFamily: "JakartaRegular"
     fontSize: "14px"
     fontWeight: 400
+  notice:
+    fontFamily: "JakartaRegular"
+    fontSize: "13px"
+    fontWeight: 400
   button:
     fontFamily: "JakartaSemibold"
     fontSize: "14px"
@@ -67,6 +71,7 @@ typography:
     fontWeight: 400
 rounded:
   icon: "10px"
+  notice: "8px"
   control: "12px"
   card: "16px"
 spacing:
@@ -74,7 +79,7 @@ spacing:
   compact: "8px"
   list: "12px"
   section: "16px"
-  page: "16px 20px 32px"
+  page: "12px 20px 24px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -116,24 +121,24 @@ components:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.ink-light}"
     rounded: "{rounded.card}"
-    padding: "16px"
+    padding: "12px"
   card-dark:
     backgroundColor: "{colors.surface-dark}"
     textColor: "{colors.ink-dark}"
     rounded: "{rounded.card}"
-    padding: "16px"
+    padding: "12px"
   sample-notice:
     backgroundColor: "{colors.sand}"
     textColor: "{colors.ink-light}"
-    rounded: "{rounded.control}"
-    padding: "12px"
-    typography: "{typography.secondary}"
+    rounded: "{rounded.notice}"
+    padding: "4px 8px"
+    typography: "{typography.notice}"
   sample-notice-dark:
     backgroundColor: "{colors.sand-dark}"
     textColor: "{colors.ink-dark}"
-    rounded: "{rounded.control}"
-    padding: "12px"
-    typography: "{typography.secondary}"
+    rounded: "{rounded.notice}"
+    padding: "4px 8px"
+    typography: "{typography.notice}"
   picker-container:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.ink-light}"
@@ -154,9 +159,9 @@ components:
 
 **Creative North Star: "A familiar city welcome"**
 
-CrewHop gives students and newcomers a clear way to explore a city and save plans. Cream pages, white cards and forest green actions carry the approved 10 November 2026 identity. The supplied CrewHop artwork stays on white so its colors and proportions hold in either theme.
+CrewHop gives students and newcomers a clear way to explore a city and save plans. Cream pages, white cards and forest green actions carry the approved 10 November 2026 identity. MAUI and native Android controls use light mode. The compact white logo tile preserves the supplied artwork and its proportions.
 
-The app uses native Android controls, a single scrolling column and a compact text hierarchy. Fictional content is identified next to the places and activities it describes.
+The app uses native Android controls, a single scrolling column and a compact text hierarchy. Dark resources remain in the source. This release exposes a single light theme.
 
 **Key Characteristics:**
 
@@ -165,13 +170,13 @@ The app uses native Android controls, a single scrolling column and a compact te
 - Flat, rounded surfaces with a visible card outline.
 - Four native tabs with labeled destinations.
 
-The XAML in [Resources/Styles](Resources/Styles), [Controls](Controls) and [Views](Views) defines the native UI. The CSS-sized values in the frontmatter describe MAUI device-independent measurements for the design panel. The independent 0.5.0 finish review returned SHIP for the updated S22 screens and tested flows. The main screen review covered light mode at 110% text and dark mode at 130% text. See [verification](docs/verification.md).
+The XAML in [Resources/Styles](Resources/Styles), [Controls](Controls) and [Views](Views) defines the native UI. The CSS-sized values in the frontmatter describe MAUI device-independent measurements for the design panel. The independent 0.6.0 finish review returned SHIP for the tested S22 screens and flows. It covered the light app under Android's dark setting at 110% and 130% text, native pickers and raw WQHD+ poster captures. This is not a tablet or accessibility certification. See [verification](docs/verification.md) for the exact scope and historical results.
 
 ## Colors
 
 ### Primary
 
-- Forest green (`primary`) fills the default button and Home welcome panel in both themes. White is their foreground.
+- Forest green (`primary`) fills the default button and Home welcome panel. White is their foreground.
 - Pale forest (`primary-dark`) marks the selected tab and secondary action text in dark mode. Android also uses it for native picker actions and selection.
 
 ### Secondary
@@ -190,22 +195,22 @@ The XAML in [Resources/Styles](Resources/Styles), [Controls](Controls) and [View
 - Forest ink and pale ink carry body text. Muted ink carries supporting text and placeholders.
 - Soft sage fills secondary buttons. Outline tokens define one-unit card strokes. The disabled button pairs the disabled surface with muted ink.
 
-Android app-bar padding behind the status icons uses the theme page color through `MauiAppBarLayout`. Native picker accent colors are set separately in the Android light and night resource files.
+Android app-bar padding behind the status icons uses the theme page color through `MauiAppBarLayout`. The native picker uses the Android light accent resources.
 
-**The Sample Clarity Rule.** Put the fictional label beside the sample content it describes. Keep the device-only label with personal plans.
+**The Sample Clarity Rule.** Label fictional places, attendance and offers beside the content. Keep the device-only label with personal plans.
 
 ## Typography
 
 Plus Jakarta Sans ships as four static font files. `MauiProgram.cs` registers `JakartaRegular` (400), `JakartaMedium` (500), `JakartaSemibold` (600) and `JakartaBold` (700). Medium is registered for use, with current XAML text roles using regular, semibold and bold. Android owns the typography of Shell chrome and picker dialogs. See [branding assets](docs/branding-assets.md) for provenance and license.
 
-- Display (32, bold) is used on the Home welcome panel. Page titles (30, bold) carry level-one heading semantics.
-- Section titles (21, semibold) carry level-two heading semantics. Card titles are 18, semibold.
+- Display (28, bold) is used on the Home welcome panel. Page titles (26, bold) carry level-one heading semantics.
+- Section titles (19, semibold) carry level-two heading semantics. Card titles are 18, semibold.
 - Body is 15, regular. Creation field labels and activity schedules use 15, semibold.
-- Supporting text and notices use 14, regular. Buttons use 14, semibold. Search and form inputs use 16, regular.
+- Supporting text uses 14, regular. Compact sand notices use 13, regular. Buttons use 14, semibold. Search and form inputs use 16, regular.
 
 ## Layout
 
-Pages use a single scrolling column with 20-unit side gutters, 16 units at the top and 32 at the bottom. Common content containers request a maximum width of 640. Card lists generally use 12 units between cards. Flex rows wrap when space is limited. Entry, SearchBar, Picker, DatePicker and TimePicker request a minimum height of 48 units. Buttons request 48 in both dimensions. Let Android scale text and let content increase in height.
+Pages use a single scrolling column with 20-unit side gutters, 12 units at the top and 24 at the bottom. Common content containers request a maximum width of 640. Card lists generally use 12 units between cards. Flex rows wrap when space is limited. Entry, SearchBar, Picker, DatePicker and TimePicker request a minimum height of 48 units. Buttons request 48 in both dimensions. Let Android scale text and let content increase in height.
 
 ## Elevation & Depth
 
@@ -213,16 +218,17 @@ Cards and the tab bar sit on distinct surfaces. Cards use a one-unit outline. Sh
 
 ## Shapes
 
-Cards use a 16-unit radius, with 12 for buttons, sample notices and the logo tile. Place icon tiles use a 10-unit radius.
+Cards use a 16-unit radius, with 12 for buttons. Place icon tiles and the logo tile use a 10-unit radius. Compact sand notices use an 8-unit radius.
 
 ## Components
 
 - **Buttons.** Primary and secondary variants share 14-unit horizontal and 10-unit vertical padding. Home's inverse action uses white with forest text. The shared disabled state uses the theme's disabled surface and muted ink.
-- **Cards.** Places and activities share the outlined card with 16-unit padding and a secondary **View details** action. Places show a sand icon tile and a fictional-place label. Sample activities show fictional attendance and local join state. Personal plans show their schedule, meeting location and device-only label.
+- **Cards.** Places and activities share the outlined card with 12-unit padding and a secondary details action. Places show a sand icon tile and a fictional-place label. Sample activities show fictional attendance and local join state. Personal plans show their schedule, meeting location and device-only label.
 - **Fields.** Discover's category picker sits in a card. Creation fields pair persistent semibold labels with native entry and date/time controls. Android owns the picker dialogs and keyboard.
-- **Notices.** The sand sample notice uses regular ink text. Errors and saved confirmations pair their status color with explicit wording.
+- **Notices.** The sand sample notice uses regular ink text and 8 horizontal by 4 vertical units of padding. Errors and saved confirmations pair their status color with explicit wording.
+- **Discover and activity details.** Discover filters featured places, other samples and student offers by the selected category. Featured places are selected examples. Activity details group time, location and demo attendance above Join or Leave. The Student coffee break card links the sample place and activity and carries a **Demo offer · not redeemable** label.
 - **Navigation.** Home, Discover, Activities and Profile are native Shell tabs. Search, detail, My activities and Create activity use a native title and Back bar with tabs hidden.
-- **Logo.** `BrandHeader` uses the supplied landscape image in a 190 by 76 aspect-fit box on white. Home, Discover and Activities use this header. Android packages the supplied image for the launcher and static splash. The wide artwork limits legibility at launcher sizes.
+- **Logo.** `BrandHeader` uses the supplied landscape image in a 150 by 60 aspect-fit box on an outlined white tile. The supplied raster has an opaque white background. Home, Discover and Activities use this header. Android uses the approved artwork for the launcher and a static white splash, matching the opaque image background. The wide artwork limits legibility at launcher sizes.
 
 ## Do's and Don'ts
 

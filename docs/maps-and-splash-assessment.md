@@ -1,0 +1,21 @@
+# Android map and splash assessment
+
+## Maps
+
+CrewHop uses `Map.Default.TryOpenAsync` to hand the real city of Sønderborg to an external map app. The Android manifest declares a `geo:` intent query. The 0.5.0 device check reached the app chooser. The current place records describe fictional venues and have no verified coordinates. [Microsoft Learn: Open the map app](https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/appmodel/maps) · [CrewHop device verification](verification.md#approved-branding-and-documentation--050)
+
+An embedded, interactive Android map is technically feasible with the .NET MAUI 10 `Map` control, the `Microsoft.Maui.Controls.Maps` package and `UseMauiMaps()`. The Android provider is the Google Maps SDK for Android. It requires a Google Cloud project with billing enabled, the SDK enabled and a valid API key supplied in the Android manifest as `com.google.android.geo.API_KEY`. Google recommends restricting the key to the SDK and to the Android application ID and SHA-1 signing certificate. Map tiles require connectivity. Location permission is optional for browsing pins and becomes relevant if the app reads or displays the user's location. [Microsoft Learn: Map](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0) · [Google Maps SDK for Android setup](https://developers.google.com/maps/documentation/android-sdk/get-api-key)
+
+Keep the external city link for Assignment 5. An embedded venue map needs a team-managed Google Cloud project and restricted key, plus a verified place dataset with coordinates. A future first pass can center on Sønderborg, show verified pins and keep the existing list usable when tiles are unavailable.
+
+## Logo and native launch splash
+
+The supplied logo, `Resources/Images/crewhop_logo.png` and `Resources/AppIcon/crewhop_appicon.png` are byte-identical 1983×793 images. Pixel inspection found minimum alpha 255 and an off-white corner (RGB 254, 253, 254). The active full CrewHop lockup has an opaque background. The legacy linked-ring SVG is a separate artwork. A consistently styled white surface can retain the original logo and its intentional white details. A transparent or vector master of the current logo would let the approved artwork sit directly on cream. See [branding assets](branding-assets.md).
+
+The 0.5.0 project packages the raster logo as a static `MauiSplashScreen` with the approved cream background (`#F6F4ED`). MAUI's Android launch theme displays a centered image while the app starts. Android 12+ supports a system splash with a single opaque window color and an icon. Native icon animation uses an AnimatedVectorDrawable, and Android recommends a duration of at most one second on phones. The native splash normally exits at the first app frame. [Microsoft Learn: Add a splash screen](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/images/splashscreen?view=net-maui-10.0) · [Android Developers: Splash screens](https://developer.android.com/develop/ui/views/launch/splash-screen/)
+
+Version 0.6.0 switches the static splash background to white to match the supplied opaque artwork. The app keeps cream content pages and uses the same white treatment for its compact brand header. Native day mode is set per app before MAUI startup, including Android 12+'s application night-mode preference; the phone's system theme remains unchanged. See [Android's theme guidance](https://developer.android.com/develop/ui/views/theming/darktheme) and [MAUI's UserAppTheme](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/system-theme-changes?view=net-maui-10.0).
+
+## Teammate animation
+
+The brief describes a blue full-screen transition. The video or editable source was unavailable for review. Keep the native light launch splash and evaluate a short cream-and-forest treatment once the video arrives. If the transition depends on full-screen motion, run it as an optional overlay on the first MAUI page, after the system splash. Let readiness dismiss the overlay immediately and allow users to skip it at any time. Review cold start on the S22 with reduced motion and ordinary launch settings before adopting it. [Android Developers: Migrate to the system splash screen](https://developer.android.com/develop/ui/views/launch/splash-screen/migrate)

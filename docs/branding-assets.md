@@ -6,7 +6,7 @@ Approved by the owner on 10 November 2026: forest #526B58, blue-green #61747A, c
 
 `Resources/Images/crewhop_logo.png` is an unchanged copy of the supplied `8f9c0dbd-db74-4a1c-9eb4-4f589da58864.png`. SHA-256: `76f1687e7f04f24e91a517045300b310ab3fe4f725ddf7998cb7d17382eea4e6`.
 
-The same image is copied to `Resources/AppIcon/crewhop_appicon.png` for Android packaging. Headers and the static splash preserve its aspect ratio. The supplied wide lockup has a white background and substantial margins; it is not redrawn or treated as transparent. A separately approved square icon would improve launcher legibility. No custom loading animation is introduced; replace the static splash resource when the team's animation is ready.
+The same image is copied to `Resources/AppIcon/crewhop_appicon.png` for Android packaging. Headers and the static splash preserve its aspect ratio. The supplied wide lockup has an opaque, nearly white background and substantial margins; it is not redrawn or treated as transparent. Version 0.6 uses a compact 150×60 white header tile and a white native splash background. All intentional white artwork is retained. A transparent/vector master would allow it to blend directly into cream; a separately approved square icon would improve launcher legibility. No custom loading animation is introduced. A future teammate video belongs in a separate optional in-app overlay, rather than replacing the native splash with a blocking video.
 
 The other supplied images are design references, not application screenshots or data. In particular, the mood mockup does not add a mood recommendation feature or establish real attendance.
 

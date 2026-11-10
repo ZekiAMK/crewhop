@@ -45,6 +45,14 @@ The city map action asks MAUI’s map launcher to open a placemark for Sønderbo
 2. The view model generates one `local-` GUID per draft. `CreatedActivities.SaveAsync` recognizes the ID on retry, so the same draft cannot be appended twice. The service validates the record, loads existing plans and saves the new list before it updates the catalog.
 3. The page shows a success summary and opens My activities on request. A failed save keeps the form entries so the user can try again. The plan is searchable after loading and its detail page displays the saved time and meeting place. The plan has no public attendees, join action or publishing flow.
 
+## Theme and demo offers in 0.6.0
+
+`App.UserAppTheme` selects light resources. `Platforms/Android/MainApplication.cs` sets app-local native day mode before MAUI startup, keeping picker and system-bar resources consistent even when the phone uses dark mode. The phone's system preference is unchanged. Dark resource pairs remain in source but there is no theme selector. The static native splash uses white to match the opaque supplied artwork; a future video overlay is a separate, optional in-app concern.
+
+`Place.IsFeatured` identifies an editorial sample selection, not a popularity score. Discover partitions the filtered list into featured and other places, so each place appears once. The new `Promotion` model references existing catalog place/activity objects. Names and route IDs derive from those objects; category filtering applies to the offers too. Place and activity details find offers through those stable IDs, while unrelated or missing IDs return no offer. `PromotionCard` reuses the existing detail routes and prevents rapid double taps from opening duplicate pages.
+
+The student offer is explicitly non-redeemable demo content. There is no promotion server, validity check, commercial partnership or entitlement. The new checks verify the section partition, filter behavior, shared record relationships and stale-offer clearing. Existing storage checks still exercise the actual persistence code. See the [feature audit](mvp-feature-audit.md) and [map/splash assessment](maps-and-splash-assessment.md).
+
 ## Storage, accounts and error handling
 
 | File in the app data directory | Version 1 structure |
@@ -68,6 +76,7 @@ These choices keep the semester prototype small. MAUI provides native Android co
 - **How would you debug a failed API request?** There are no CrewHop API calls today. For a current storage failure, reproduce the action, identify the file and service, inspect the exception and schema in a safe test environment, and run the failure/retry checks. If a backend is added, reproduce the request in development and use its status, correlation ID and server log to distinguish network, validation and authorization failures.
 - **What makes a repeated tap safe?** The view model guards in-flight work. The service serializes changes and checks the requested participation state or draft ID before persisting.
 - **Why preserve these boundaries?** You can explain and test the persistence rules without starting Android. A future real data source would also have a clear place to enter the app.
+- **Are the student offers real?** No. The one bundled promotion illustrates a relationship between a place and activity. The card labels it as a non-redeemable demo, and its actions open related details only.
 
 ## Run and test
 
@@ -85,7 +94,7 @@ dotnet run --project tests/CatalogChecks/CatalogChecks.csproj
 
 See the [README](../README.md) for the standalone ARM64 debug APK flags and device-specific installation command. On a phone with existing plans, use an in-place update. Create a temporary plan only on an emulator or designated test device if you need a clean saved list afterward, since there is currently no delete action in the app.
 
-For a demonstration, open Discover from a Home category, switch back to All, open a place and try the city map. Then open Activities, view a sample detail, join it and confirm My activities shows it. Force-stop and relaunch, confirm the joined status, leave the sample and verify that it stays removed after another restart. Separately validate an empty form, save a future plan, and confirm the plan appears in My activities and Search after relaunch. Repeat the screen checks in light and dark mode and at larger text. These manual checks cover UI, navigation and the Android lifecycle that the console suite cannot exercise. See the [verification history](verification.md) for recorded device results.
+For a demonstration, open Discover from a Home category, switch back to All, open a place and try the city map. Open the demo offer's place/activity links and check Back. Then open Activities, view a sample detail, join it and confirm My activities shows it. Force-stop and relaunch, confirm the joined status, leave the sample and verify that it stays removed after another restart. Separately validate an empty form, save a future plan, and confirm the plan appears in My activities and Search after relaunch. Check that CrewHop stays light while Android uses dark mode, and repeat at larger text. These manual checks cover UI, navigation and the Android lifecycle that the console suite cannot exercise. See the [verification history](verification.md) for recorded device results.
 
 ## Scope to state in the demo
 
