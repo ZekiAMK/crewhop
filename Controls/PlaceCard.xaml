@@ -3,7 +3,7 @@
              xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Controls.PlaceCard" x:DataType="models:Place">
     <Border Style="{StaticResource Card}">
         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
-        <VerticalStackLayout Spacing="8">
+        <VerticalStackLayout Spacing="6">
             <Grid ColumnDefinitions="40,*" ColumnSpacing="12">
                 <Border BackgroundColor="{StaticResource Sand}" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="8" VerticalOptions="Start">
                     <Image Source="{Binding Icon}" WidthRequest="24" HeightRequest="24" />
@@ -15,8 +15,8 @@
             </Grid>
             <Label Text="{Binding Description}" />
             <Label Text="{Binding Area, StringFormat='{0} · fictional place'}" Style="{StaticResource InfoLabel}" />
-            <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
-                    SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
+            <Button Text="View place" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
+                    SemanticProperties.Description="{Binding Name, StringFormat='View place details for {0}'}" />
         </VerticalStackLayout>
     </Border>
 </ContentView>

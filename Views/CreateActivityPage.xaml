@@ -3,10 +3,10 @@
              xmlns:vm="clr-namespace:CrewHop.ViewModels" x:Class="CrewHop.Views.CreateActivityPage" x:DataType="vm:CreateActivityViewModel"
              Title="Create activity" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
     <ScrollView x:Name="FormScroll">
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
             <Label Text="{Binding TitleText}" Style="{StaticResource Title}" />
-            <Label Text="Save an activity on this phone. It stays after closing the app and is not published or shared." IsVisible="{Binding ShowForm}" Style="{StaticResource Secondary}" />
-            <VerticalStackLayout Spacing="16" IsEnabled="{Binding CanEdit}" IsVisible="{Binding ShowForm}">
+            <Label Text="Save a personal plan on this phone." IsVisible="{Binding ShowForm}" Style="{StaticResource Secondary}" />
+            <VerticalStackLayout Spacing="12" IsEnabled="{Binding CanEdit}" IsVisible="{Binding ShowForm}">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="Activity name" FontFamily="JakartaSemibold" />
                     <Entry x:Name="NameEntry" Text="{Binding Name}" Placeholder="For example, an evening walk" MaxLength="100" AutomationId="ActivityNameInput" SemanticProperties.Description="Activity name" ReturnType="Next" Completed="OnNameCompleted" />
@@ -24,7 +24,7 @@
                     <Entry x:Name="LocationEntry" Text="{Binding Location}" Placeholder="A place or address to meet" MaxLength="200" AutomationId="ActivityLocationInput" SemanticProperties.Description="Meeting location" ReturnType="Done" />
                 </VerticalStackLayout>
             </VerticalStackLayout>
-            <Label Text="Date and time are saved as entered. There is no time-zone conversion or venue booking." IsVisible="{Binding ShowForm}" Style="{StaticResource Secondary}" />
+            <Label Text="Date and time are saved as entered." IsVisible="{Binding ShowForm}" Style="{StaticResource Secondary}" />
             <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
             <Button Text="{Binding SaveText}" IsVisible="{Binding ShowForm}" IsEnabled="{Binding CanEdit}" Clicked="OnSaveClicked" AutomationId="SaveActivityButton" />
             <VerticalStackLayout x:Name="SavedNotice" IsVisible="{Binding IsSaved}" Spacing="12">

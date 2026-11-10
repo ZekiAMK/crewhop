@@ -3,7 +3,7 @@
              xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Controls.ActivityCard" x:DataType="models:Activity">
     <Border Style="{StaticResource Card}">
         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
-        <VerticalStackLayout Spacing="10">
+        <VerticalStackLayout Spacing="6">
             <VerticalStackLayout Spacing="2">
                 <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
                 <Label Text="{Binding Category, StringFormat='Sample · {0}'}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />

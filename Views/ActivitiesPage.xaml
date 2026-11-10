@@ -3,7 +3,7 @@
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.ActivitiesPage" x:DataType="vm:ActivitiesViewModel" Title="Activities">
     <ScrollView>
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="10" MaximumWidthRequest="640">
             <controls:BrandHeader />
             <VerticalStackLayout Spacing="4">
                 <Label Text="Events &amp; activities" Style="{StaticResource Title}" />
@@ -11,25 +11,18 @@
             </VerticalStackLayout>
 
             <FlexLayout Wrap="Wrap" Direction="Row">
-                <Button Text="Create activity" Clicked="OnCreateClicked" Margin="0,0,8,8" />
-                <Button Text="My activities" Clicked="OnMyActivitiesClicked" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8" />
-                <Button Text="Search" Clicked="OnSearchClicked" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" />
+                <Button Text="Create activity" Clicked="OnCreateClicked" Margin="0,0,8,4" />
+                <Button Text="My activities" Clicked="OnMyActivitiesClicked" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
+                <Button Text="Search" Clicked="OnSearchClicked" Style="{StaticResource SecondaryButton}" Margin="0,0,0,4" />
             </FlexLayout>
 
-            <VerticalStackLayout Spacing="4">
-                <Label Text="Sample activities" Style="{StaticResource SectionTitle}" Margin="0" />
-                <Label Text="Fictional meetups and attendance. Open any activity to try joining on this device." Style="{StaticResource InfoLabel}" />
-            </VerticalStackLayout>
+            <Label Text="Sample activities" Style="{StaticResource SectionTitle}" Margin="0" />
             <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="4">
-                <Label Text="Public events" Style="{StaticResource SectionTitle}" />
-                <Label Text="A public event feed and attendee profiles are not available in this demo." Style="{StaticResource Secondary}" />
-            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

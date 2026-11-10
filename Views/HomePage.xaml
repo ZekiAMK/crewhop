@@ -3,43 +3,34 @@
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.HomePage" x:DataType="vm:HomeViewModel" Title="Home">
     <ScrollView>
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640" HorizontalOptions="Fill">
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <controls:BrandHeader />
             <Label Text="{Binding City, StringFormat='{0} · demo city'}" Style="{StaticResource Secondary}" />
-            <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="24">
+            <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Make yourself&#10;at home." FontSize="32" FontFamily="JakartaBold" TextColor="White" SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="New places. Shared plans.&#10;Your city, a little more familiar." TextColor="White" />
+                    <Label Text="Make yourself at home." FontSize="28" FontFamily="JakartaBold" TextColor="White" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="Explore places and find activities in Sønderborg." TextColor="White" />
                     <Button Text="Explore sample places" Clicked="OnDiscoverClicked" BackgroundColor="White" TextColor="{StaticResource Primary}" HorizontalOptions="Start" Margin="0,8,0,0" />
                 </VerticalStackLayout>
             </Border>
             <controls:SampleNotice />
             <Button Text="Search places &amp; activities" Clicked="OnSearchClicked" />
-            <Label Text="Start with the essentials" Style="{StaticResource SectionTitle}" />
+            <Label Text="Browse by category" Style="{StaticResource SectionTitle}" />
             <FlexLayout Wrap="Wrap" Direction="Row">
                 <Button Text="Restaurants" Style="{StaticResource SecondaryButton}" CommandParameter="Restaurants" Clicked="OnCategoryClicked" Margin="0,0,8,8" />
                 <Button Text="Barbershops" Style="{StaticResource SecondaryButton}" CommandParameter="Barbershops" Clicked="OnCategoryClicked" Margin="0,0,8,8" />
                 <Button Text="Clothing stores" Style="{StaticResource SecondaryButton}" CommandParameter="Clothing stores" Clicked="OnCategoryClicked" Margin="0,0,8,0" />
             </FlexLayout>
-            <Label Text="Popular places · preview" Style="{StaticResource SectionTitle}" />
-            <Label Text="Example cards, not a popularity ranking." Style="{StaticResource Secondary}" />
+            <Label Text="Featured places" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Places}">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>
             <Button Text="Browse all sample places" Style="{StaticResource SecondaryButton}" Clicked="OnDiscoverClicked" />
-            <Label Text="Upcoming activities · preview" Style="{StaticResource SectionTitle}" />
-            <Label Text="An idea of what meeting people could look like." Style="{StaticResource Secondary}" />
+            <Label Text="Sample activities" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>
             <Button Text="See sample activities" Style="{StaticResource SecondaryButton}" Clicked="OnActivitiesClicked" />
-            <Label Text="Student deals" Style="{StaticResource SectionTitle}" />
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="A place for future perks" Style="{StaticResource CardTitle}" />
-                    <Label Text="Verified student offers could appear here in a later phase. No deals are available in this prototype." />
-                </VerticalStackLayout>
-            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

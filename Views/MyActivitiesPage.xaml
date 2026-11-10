@@ -3,16 +3,16 @@
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.MyActivitiesPage" x:DataType="vm:MyActivitiesViewModel" Title="My activities" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
     <ScrollView>
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
             <Label Text="Your plans" Style="{StaticResource Title}" />
-            <Label Text="Your own plans and joined samples, saved on this device even after closing the app. No publishing, account sync or real booking is connected." Style="{StaticResource Secondary}" />
+            <Label Text="Your plans and joined samples are saved on this device." Style="{StaticResource Secondary}" />
             <Button Text="Create activity" Clicked="OnCreateClicked" />
             <Label Text="Loading your activities…" IsVisible="{Binding IsBusy}" />
             <VerticalStackLayout IsVisible="{Binding HasError}" Spacing="12">
                 <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
                 <Button Text="Try again" Clicked="OnRetryClicked" />
             </VerticalStackLayout>
-            <VerticalStackLayout IsVisible="{Binding ShowResults}" Spacing="16">
+            <VerticalStackLayout IsVisible="{Binding ShowResults}" Spacing="12">
                 <Label Text="{Binding Summary}" Style="{StaticResource SectionTitle}" />
                 <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12">
                     <Label Text="No saved activities yet" Style="{StaticResource CardTitle}" />

@@ -13,7 +13,7 @@
         </VerticalStackLayout>
         <ScrollView Grid.Row="1" x:Name="ResultsScroll">
             <VerticalStackLayout Spacing="12">
-                <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12" Padding="0,24">
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12" Padding="0,12">
                     <Label Text="No matches yet" Style="{StaticResource SectionTitle}" />
                     <Label Text="Try a name, category or location, such as coffee or lunch. Search includes fictional samples and your saved activities." />
                     <Button Text="Clear search" Clicked="OnClearSearch" HorizontalOptions="Start" />

@@ -8,6 +8,8 @@ public partial class App : Application
 	public App(Services.ActivityParticipation participation)
 	{
 		InitializeComponent();
+		// Keep the approved cream theme even when Android itself is set to dark mode.
+		UserAppTheme = AppTheme.Light;
 		this.participation = participation;
 	}
 

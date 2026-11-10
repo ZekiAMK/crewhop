@@ -14,14 +14,14 @@
     <Description>CrewHop: discover places, find activities and make plans together. An SDU Experts in Teams Android prototype.</Description>
     <!-- Keep the installed package identity so renaming preserves saved phone data. -->
     <ApplicationId>dk.citylink.studentprototype</ApplicationId>
-    <ApplicationDisplayVersion>0.5.0</ApplicationDisplayVersion>
-    <ApplicationVersion>6</ApplicationVersion>
+    <ApplicationDisplayVersion>0.6.0</ApplicationDisplayVersion>
+    <ApplicationVersion>7</ApplicationVersion>
     <SupportedOSPlatformVersion>21.0</SupportedOSPlatformVersion>
   </PropertyGroup>
   <ItemGroup>
     <MauiIcon Include="Resources\AppIcon\crewhop_appicon.png" Color="#FFFFFF" />
-    <!-- Static supplied logo only; the team's animation can replace this asset later. -->
-    <MauiSplashScreen Include="Resources\Images\crewhop_logo.png" Color="#F6F4ED" BaseSize="256,102" />
+    <!-- Native launch stays static; a future teammate animation belongs in an optional in-app overlay. -->
+    <MauiSplashScreen Include="Resources\Images\crewhop_logo.png" Color="#FFFFFF" BaseSize="256,102" />
     <MauiImage Include="Resources\Images\*" />
     <MauiFont Include="Resources\Fonts\PlusJakartaSans-*.ttf" />
     <MauiAsset Include="Resources\Fonts\PlusJakartaSans-OFL.txt" LogicalName="licenses/PlusJakartaSans-OFL.txt" />

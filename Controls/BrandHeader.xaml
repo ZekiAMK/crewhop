@@ -4,8 +4,8 @@
              x:Class="CrewHop.Controls.BrandHeader"
              HorizontalOptions="Start">
     <!-- Keep the approved artwork on white in both themes so its colors and proportions stay intact. -->
-    <Border BackgroundColor="{StaticResource SurfaceLight}" StrokeThickness="0" StrokeShape="RoundRectangle 12">
-        <Image Source="crewhop_logo.png" Aspect="AspectFit" WidthRequest="190" HeightRequest="76"
+    <Border BackgroundColor="{StaticResource SurfaceLight}" Stroke="{StaticResource OutlineLight}" StrokeThickness="1" StrokeShape="RoundRectangle 10">
+        <Image Source="crewhop_logo.png" Aspect="AspectFit" WidthRequest="150" HeightRequest="60"
                SemanticProperties.Description="CrewHop" />
     </Border>
 </ContentView>

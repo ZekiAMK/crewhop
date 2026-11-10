@@ -3,7 +3,7 @@
              x:Class="CrewHop.Controls.CityMapLink">
     <VerticalStackLayout Spacing="6">
         <Button x:Name="OpenMapButton" Text="Open city map" Clicked="OnOpenMapClicked" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
-        <Label Text="Opens Sønderborg in your maps app. The demo uses no venue pins or device location." Style="{StaticResource Secondary}" />
+        <Label Text="Opens Sønderborg in your maps app." Style="{StaticResource Secondary}" />
         <Label x:Name="MapError" IsVisible="False" Style="{StaticResource ErrorLabel}" Text="The map could not be opened. Check that a maps app is installed, then try again." />
     </VerticalStackLayout>
 </ContentView>
