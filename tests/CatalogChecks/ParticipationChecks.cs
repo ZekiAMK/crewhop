@@ -56,21 +56,29 @@ static class ParticipationChecks
             Directory.Delete(path + ".tmp");
             check(await blocked.SetJoinedAsync("coffee-conversation", false) is null, "A failed save can be retried");
 
-            var testStore = new TestStore { FailRead = true };
+            var testStore = new TestStore();
+            await testStore.WriteAsync(["coffee-conversation"]);
+            testStore.FailRead = true;
             var failureCatalog = new SampleCatalog();
             var failureService = new ActivityParticipation(failureCatalog, testStore);
             var failureDetail = new ActivityDetailViewModel(failureCatalog, failureService);
             failureDetail.Load("coffee-conversation");
+            check(!failureDetail.HasParticipationMessage && failureDetail.ParticipationMessage.Length == 0,
+                "Detail hides the participation message before reading the saved choice");
             await failureDetail.RefreshParticipationAsync();
             check(failureDetail.NeedsLoadRetry && !failureDetail.CanChangeParticipation, "Load failure disables changes and offers retry");
+            check(!failureDetail.HasParticipationMessage && failureDetail.ParticipationMessage.Length == 0,
+                "A failed read leaves the participation message hidden");
             var failedMine = new MyActivitiesViewModel(failureService, new CreatedActivities(failureCatalog, new CreationTestStore()), failureCatalog);
             await failedMine.RefreshAsync();
             check(failedMine.HasError && !failedMine.IsEmpty && !failedMine.ShowResults, "Load failure is not shown as an empty saved list");
             testStore.FailRead = false;
             await failureDetail.RefreshParticipationAsync();
+            check(failureDetail.HasParticipationMessage && failureDetail.ParticipationMessage.StartsWith("You're in.", StringComparison.Ordinal),
+                "A successful retry shows the stored joined status");
             testStore.FailWrite = true;
             await failureDetail.ToggleParticipationAsync();
-            check(failureDetail.HasError && !failureDetail.Activity.IsJoined && failureDetail.CanChangeParticipation, "Failed save keeps original state and allows retry");
+            check(failureDetail.HasError && failureDetail.Activity.IsJoined && failureDetail.CanChangeParticipation, "Failed save keeps original state and allows retry");
             testStore.FailWrite = false;
             testStore.WriteGate = new(TaskCreationOptions.RunContinuationsAsynchronously);
             var firstTap = failureDetail.ToggleParticipationAsync();
@@ -78,7 +86,7 @@ static class ParticipationChecks
             check(failureDetail.IsBusy && !failureDetail.CanChangeParticipation, "Repeated taps are ignored during a save");
             testStore.WriteGate.SetResult();
             await firstTap;
-            check(failureDetail.Activity.IsJoined && !failureDetail.HasError, "Retry saves successfully after storage recovers");
+            check(!failureDetail.Activity.IsJoined && !failureDetail.HasError, "Retry saves successfully after storage recovers");
             Console.WriteLine("Participation checks passed.");
         }
         finally { if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true); }

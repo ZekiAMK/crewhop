@@ -17,9 +17,10 @@ public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipatio
     public bool NeedsLoadRetry => HasError && !participation.IsLoaded;
     // Require a loaded choice before offering a toggle, so an unread file cannot look like an unjoined sample.
     public bool CanChangeParticipation => IsAvailable && Activity.IsSample && participation.IsLoaded && !IsBusy;
-    public string PlanHeading => Activity.IsCreatedByYou ? "Your plan" : "The sample plan";
     public string ActionText => IsBusy ? "Please wait…" : Activity.IsJoined ? "Leave activity" : "Join activity";
-    public string ParticipationMessage => Activity.IsJoined
+    // The default unjoined flag only represents a saved choice after the store loads.
+    public bool HasParticipationMessage => Activity.IsSample && Activity.ParticipationLoaded;
+    public string ParticipationMessage => !HasParticipationMessage ? "" : Activity.IsJoined
         ? "You're in. Your choice is saved on this device."
         : "Join this demo activity to save it in My activities.";
 

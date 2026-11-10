@@ -13,7 +13,7 @@
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4">
                     <Label Text="Date" FontFamily="JakartaSemibold" />
-                    <DatePicker Date="{Binding Date}" Format="ddd, d MMM yyyy" AutomationId="ActivityDateInput" SemanticProperties.Description="Activity date" />
+                    <DatePicker x:Name="ActivityDatePicker" Date="{Binding Date}" Format="ddd, d MMM yyyy" AutomationId="ActivityDateInput" SemanticProperties.Description="Activity date" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4">
                     <Label Text="Time" FontFamily="JakartaSemibold" />

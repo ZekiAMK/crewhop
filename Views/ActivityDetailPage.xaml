@@ -24,7 +24,7 @@
                 </Border>
                 <VerticalStackLayout Spacing="6" IsVisible="{Binding Activity.IsSample}">
                     <Button Text="{Binding ActionText}" IsEnabled="{Binding CanChangeParticipation}" Clicked="OnParticipationClicked" AutomationId="ParticipationButton" />
-                    <Label Text="{Binding ParticipationMessage}" Style="{StaticResource Secondary}" />
+                    <Label Text="{Binding ParticipationMessage}" IsVisible="{Binding HasParticipationMessage}" Style="{StaticResource Secondary}" />
                     <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
                     <Button Text="Try loading again" IsVisible="{Binding NeedsLoadRetry}" Clicked="OnRetryClicked" Style="{StaticResource SecondaryButton}" />
                 </VerticalStackLayout>

@@ -1,3 +1,4 @@
+using System.Globalization;
 using CrewHop.Models;
 using CrewHop.Services;
 using CrewHop.ViewModels;
@@ -49,7 +50,8 @@ static class CreationChecks
             check(mine.Activities.Count == 2 && mine.Activities[0].IsCreatedByYou, "My activities combines own plans with joined samples");
             var detail = new ActivityDetailViewModel(freshCatalog, participation);
             detail.Load(record.Id);
-            check(detail.IsAvailable && !detail.CanChangeParticipation && detail.Activity.IsCreatedByYou && detail.PlanHeading == "Your plan", "Own detail has truthful ownership and no demo join action");
+            check(detail.IsAvailable && !detail.CanChangeParticipation && detail.Activity.IsCreatedByYou && !detail.HasParticipationMessage,
+                "Own detail shows ownership without demo participation controls or messages");
             check(await participation.SetJoinedAsync(record.Id, true) is not null, "Created plans cannot acquire demo membership");
             await participation.SetJoinedAsync("coffee-conversation", false);
             await mine.RefreshAsync();
@@ -80,8 +82,48 @@ static class CreationChecks
             check(retry.IsBusy && !await retry.SaveAsync(now), "A second tap is ignored while saving");
             fake.WriteGate.SetResult();
             check(await pending && retryCatalog.Created.Count == 1, "Retry after storage recovery saves one activity");
+            await CheckCalendarChange(check, Path.Combine(directory, "calendar"), now);
         }
         finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
+    }
+
+    private static async Task CheckCalendarChange(Action<bool, string> check, string directory, DateTime now)
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            var store = new FileCreatedActivityStore(directory);
+            var startsAt = new DateTime(2090, 5, 2, 18, 30, 0);
+            var form = new CreateActivityViewModel(new CreatedActivities(new SampleCatalog(), store))
+            {
+                Name = "Future harbour walk",
+                Location = "North pier",
+                Date = startsAt.Date,
+                Time = startsAt.TimeOfDay
+            };
+            CultureInfo.CurrentCulture = new CultureInfo("en-US", useUserOverride: false);
+            check(await form.SaveAsync(now) && form.SavedSchedule == "Tue, 2 May 2090 · 18:30",
+                "A far-future plan saves with the ordinary English schedule");
+            var path = Path.Combine(directory, "created-activities.json");
+            var before = await File.ReadAllBytesAsync(path);
+
+            CultureInfo.CurrentCulture = new CultureInfo("ar-SA", useUserOverride: false);
+            var catalog = new SampleCatalog();
+            var restarted = new CreatedActivities(catalog, store);
+            check(await restarted.LoadAsync() is null, "A plan outside the active calendar range still loads");
+            var result = new CatalogSearch(catalog).Search("future pier").Activities.Single();
+            var detail = new ActivityDetailViewModel(catalog, new ActivityParticipation(catalog, new TestStore()));
+            detail.Load(result.Id);
+            var after = await File.ReadAllBytesAsync(path);
+            check(detail.IsAvailable && detail.Activity.Schedule == "Tue, 2 May 2090 · 18:30" &&
+                form.SavedSchedule == detail.Activity.Schedule && before.SequenceEqual(after),
+                "Search, detail and save confirmation display the fallback schedule without changing the saved file");
+
+            var turkish = CultureInfo.CurrentCulture = new CultureInfo("tr-TR", useUserOverride: false);
+            check(form.SavedSchedule == startsAt.ToString("ddd, d MMM yyyy · HH:mm", turkish),
+                "A supported date keeps the current locale's schedule format");
+        }
+        finally { CultureInfo.CurrentCulture = originalCulture; }
     }
 }
 

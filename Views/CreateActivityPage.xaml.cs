@@ -10,6 +10,12 @@ public partial class CreateActivityPage : ContentPage
     public CreateActivityPage(CreateActivityViewModel viewModel)
     {
         InitializeComponent();
+        // MAUI formats picker dates with the current calendar, whose range can be narrower than 1900–2100.
+        var calendar = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.Calendar;
+        if (ActivityDatePicker.MinimumDate < calendar.MinSupportedDateTime.Date)
+            ActivityDatePicker.MinimumDate = calendar.MinSupportedDateTime.Date;
+        if (ActivityDatePicker.MaximumDate > calendar.MaxSupportedDateTime.Date)
+            ActivityDatePicker.MaximumDate = calendar.MaxSupportedDateTime.Date;
         this.viewModel = viewModel;
         BindingContext = viewModel;
     }
