@@ -12,8 +12,11 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>().ConfigureFonts(fonts =>
         {
-            fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-            fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            // Static instances keep the approved weights predictable in Android native controls.
+            fonts.AddFont("PlusJakartaSans-Regular.ttf", "JakartaRegular");
+            fonts.AddFont("PlusJakartaSans-Medium.ttf", "JakartaMedium");
+            fonts.AddFont("PlusJakartaSans-Semibold.ttf", "JakartaSemibold");
+            fonts.AddFont("PlusJakartaSans-Bold.ttf", "JakartaBold");
         });
 
         // Shell resolves pages through DI. Shared models keep participation consistent across screens.
