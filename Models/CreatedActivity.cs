@@ -8,6 +8,7 @@ public sealed record CreatedActivity(string Id, string Name, DateTime StartsAt, 
         !string.IsNullOrWhiteSpace(Location) && Location.Length <= 200 &&
         StartsAt != default && StartsAt.Kind == DateTimeKind.Unspecified;
 
+    // Reuse the activity cards and detail page while storing only the plan's own fields.
     public Activity ToActivity() => new()
     {
         Id = Id, Name = Name, Location = Location, IsCreatedByYou = true,

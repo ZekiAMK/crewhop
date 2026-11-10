@@ -30,6 +30,7 @@ public class Activity : INotifyPropertyChanged
             return;
         IsJoined = joined;
         ParticipationLoaded = true;
+        // Status, button labels and the demo count all depend on these two flags.
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }
 

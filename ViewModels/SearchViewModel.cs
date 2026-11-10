@@ -39,6 +39,7 @@ public class SearchViewModel : INotifyPropertyChanged
 
     public void Refresh()
     {
+        // Re-run the same query after personal plans load as well as when the search text changes.
         (Places, Activities) = search.Search(query);
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }

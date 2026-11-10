@@ -16,6 +16,7 @@ public class CatalogSearch(SampleCatalog catalog)
                 activity.Description, activity.Location, activity.Schedule)).ToList());
     }
 
+    // Different words can match different fields, such as a category and a neighbourhood.
     private static bool Matches(string[] terms, params string[] fields) =>
         terms.All(term => fields.Any(field => CultureInfo.InvariantCulture.CompareInfo.IndexOf(
             field, term, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0));

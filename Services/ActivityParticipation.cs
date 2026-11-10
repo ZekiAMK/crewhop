@@ -5,6 +5,7 @@ namespace CrewHop.Services;
 
 public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivityStore store)
 {
+    // Serialize the read, write and catalog update so simultaneous taps cannot lose a choice.
     private readonly SemaphoreSlim gate = new(1, 1);
     private HashSet<string> joinedIds = new(StringComparer.Ordinal);
 
@@ -41,6 +42,7 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
                 return "Your change couldn't be saved. Your previous choices are unchanged. Try again.";
             }
 
+            // Publish the choice to other screens only after the file replacement succeeds.
             joinedIds = next;
             ApplyToCatalog();
             return null;

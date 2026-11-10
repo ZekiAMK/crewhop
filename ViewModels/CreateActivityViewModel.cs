@@ -6,6 +6,7 @@ namespace CrewHop.ViewModels;
 
 public class CreateActivityViewModel(CreatedActivities activities) : INotifyPropertyChanged
 {
+    // Reuse one ID if this form has to retry saving the same draft.
     private readonly string draftId = "local-" + Guid.NewGuid().ToString("N");
     public string Name { get; set; } = "";
     public string Location { get; set; } = "";
@@ -31,6 +32,7 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
         Notify();
         try
         {
+            // Preserve the clock time the user entered without applying a timezone conversion.
             var startsAt = DateTime.SpecifyKind(Date!.Value.Date + Time!.Value, DateTimeKind.Unspecified);
             ErrorMessage = await activities.SaveAsync(new CreatedActivity(draftId, Name.Trim(), startsAt, Location.Trim())) ?? "";
             IsSaved = !HasError;

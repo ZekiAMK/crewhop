@@ -23,6 +23,7 @@ public class MyActivitiesViewModel(ActivityParticipation participation, CreatedA
         {
             var createdError = await created.LoadAsync();
             var joinedError = await participation.LoadAsync();
+            // This screen reports both stores' errors and only shows results when both loads succeed.
             ErrorMessage = string.Join("\n", new[] { createdError, joinedError }.Where(e => e is not null));
             Activities = catalog.Created.Concat(participation.JoinedActivities).ToList();
         }

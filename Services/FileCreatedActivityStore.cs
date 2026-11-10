@@ -30,6 +30,7 @@ public sealed class FileCreatedActivityStore(string directory) : ICreatedActivit
             CreatedActivityJsonContext.Default.CreatedActivityData);
         try
         {
+            // Keep the previous file in place until the replacement has been written and flushed.
             await using (var stream = new FileStream(temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
             {
                 await stream.WriteAsync(bytes);

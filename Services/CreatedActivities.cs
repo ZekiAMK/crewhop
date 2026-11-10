@@ -32,6 +32,7 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
             {
                 return "Your activity couldn't be saved. Your entries are still here. Try again.";
             }
+            // Search and My activities only see a new plan after it is saved.
             records = next;
             catalog.SetCreatedActivities(records);
             return null;

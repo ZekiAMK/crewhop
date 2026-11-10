@@ -13,6 +13,7 @@ public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipatio
     public string ErrorMessage { get; private set; } = "";
     public bool HasError => ErrorMessage.Length > 0;
     public bool NeedsLoadRetry => HasError && !participation.IsLoaded;
+    // Require a loaded choice before offering a toggle, so an unread file cannot look like an unjoined sample.
     public bool CanChangeParticipation => IsAvailable && Activity.IsSample && participation.IsLoaded && !IsBusy;
     public string PlanHeading => Activity.IsCreatedByYou ? "Your plan" : "The sample plan";
     public string ActionText => IsBusy ? "Please wait…" : Activity.IsJoined ? "Leave activity" : "Join activity";

@@ -13,6 +13,7 @@ public partial class App : Application
 
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
+		// Give Shell the same participation service used by the activity pages.
 		return new Window(new AppShell(participation));
 	}
 }

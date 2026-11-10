@@ -17,6 +17,7 @@ public class SampleCatalog
     };
 
     public IReadOnlyList<Activity> Created { get; private set; } = [];
+    // Search and detail lookup can see personal plans alongside the same shared sample objects.
     public IReadOnlyList<Activity> Activities => SampleActivities.Concat(Created).ToList();
 
     internal void SetCreatedActivities(IReadOnlyList<CreatedActivity> activities) =>

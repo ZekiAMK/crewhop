@@ -7,6 +7,7 @@ public partial class AppShell : Shell
 	{
 		InitializeComponent();
 		this.participation = participation;
+        // These routes open pages above the current tab so Back can return to it.
         Routing.RegisterRoute("search", typeof(Views.SearchPage));
         Routing.RegisterRoute("place-details", typeof(Views.PlaceDetailPage));
         Routing.RegisterRoute("activity-details", typeof(Views.ActivityDetailPage));
@@ -17,6 +18,7 @@ public partial class AppShell : Shell
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        // Hydrate saved status for shared cards. Detail and My activities handle retries.
         await participation.LoadAsync();
     }
 }
