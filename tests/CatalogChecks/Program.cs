@@ -77,6 +77,27 @@ var discover = new DiscoverViewModel(catalog) { SelectedCategory = "Barbershops"
 Check(discover.Places.Single().Id == "sample-barber", "Existing category filtering still works");
 discover.SelectedCategory = "All";
 Check(discover.Places.Count == 3, "Resetting the category still restores every place");
+Check(discover.FeaturedPlaces.Concat(discover.OtherPlaces).Select(p => p.Id).Order()
+    .SequenceEqual(discover.Places.Select(p => p.Id).Order()), "Featured and other sections contain every place exactly once");
+var offer = discover.Promotions.Single();
+Check(ReferenceEquals(catalog.FindPlace(offer.PlaceId), offer.Place) &&
+    ReferenceEquals(catalog.FindActivity(offer.ActivityId), offer.RelatedActivity), "Offer routes resolve the shared sample place and activity");
+discover.SelectedCategory = "Barbershops";
+Check(!discover.HasFeaturedPlaces && !discover.HasPromotions && discover.OtherPlaces.Single().Id == "sample-barber",
+    "Category filtering excludes unrelated featured places and offers");
+discover.SelectedCategory = "Restaurants";
+Check(discover.HasFeaturedPlaces && discover.HasPromotions && !discover.HasOtherPlaces,
+    "Restaurant category restores its featured place and offer without duplicates");
+placeDetail.Load(offer.PlaceId);
+activityDetail.Load(offer.ActivityId);
+Check(placeDetail.Promotions.Single() == offer && activityDetail.Promotions.Single() == offer,
+    "Place and activity details share the matching offer");
+placeDetail.Load("sample-barber");
+activityDetail.Load("friendly-kickabout");
+Check(!placeDetail.HasPromotions && !activityDetail.HasPromotions, "Unrelated details never inherit a previous offer");
+placeDetail.Load("missing");
+activityDetail.Load("missing");
+Check(!placeDetail.HasPromotions && !activityDetail.HasPromotions, "Missing detail routes clear related offers");
 Console.WriteLine($"{checks} catalog checks passed.");
 await ParticipationChecks.Run(Check);
 await CreationChecks.Run(Check);

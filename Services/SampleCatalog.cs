@@ -11,7 +11,7 @@ public class SampleCatalog
 
     public IReadOnlyList<Place> Places { get; } = new List<Place>
     {
-        new Place { Id = "sample-kitchen", Name = "Sample kitchen", Category = "Restaurants", Area = "Demo city centre", Icon = "place_food.png", Description = "An imagined spot for a relaxed lunch after class.", Details = "Picture a casual neighbourhood kitchen where you could meet classmates over lunch. This example shows how a place's atmosphere and useful information could appear in CrewHop. No menu, prices, opening hours or address have been verified." },
+        new Place { Id = "sample-kitchen", Name = "Sample kitchen", Category = "Restaurants", Area = "Demo city centre", Icon = "place_food.png", IsFeatured = true, Description = "An imagined spot for a relaxed lunch after class.", Details = "A casual neighbourhood kitchen for lunch with classmates. This fictional listing illustrates the kind of place CrewHop could help you discover. Address, opening hours and menu are not verified." },
         new Place { Id = "sample-barber", Name = "Sample barber", Category = "Barbershops", Area = "Demo neighbourhood", Icon = "place_cut.png", Description = "A fictional local barbershop to illustrate city essentials.", Details = "Finding everyday services can help a new city feel familiar. This example represents a barbershop you might discover near home. No services, prices, appointments or opening hours are available for this fictional place." },
         new Place { Id = "sample-clothing", Name = "Sample clothing shop", Category = "Clothing stores", Area = "Demo shopping street", Icon = "place_shop.png", Description = "An example of a clothing store in the discovery list.", Details = "An imagined shop for browsing everyday clothes while exploring the city. This is a sample listing, with no real products, stock information, prices or student offers." }
     };
@@ -33,4 +33,24 @@ public class SampleCatalog
 
     public Place? FindPlace(string? id) => Places.FirstOrDefault(place => place.Id == id);
     public Activity? FindActivity(string? id) => Activities.FirstOrDefault(activity => activity.Id == id);
+
+    public IReadOnlyList<Promotion> Promotions { get; }
+
+    public SampleCatalog()
+    {
+        // Reuse the catalog objects so offer labels and navigation cannot name different records.
+        Promotions = [new Promotion
+        {
+            Id = "student-coffee-break", Title = "Student coffee break",
+            Description = "An example student coffee offer for a meetup break.",
+            Place = Places.Single(place => place.Id == "sample-kitchen"),
+            RelatedActivity = SampleActivities.Single(activity => activity.Id == "coffee-conversation")
+        }];
+    }
+
+    public IReadOnlyList<Promotion> PromotionsForPlace(string? id) =>
+        Promotions.Where(promotion => promotion.PlaceId == id).ToList();
+
+    public IReadOnlyList<Promotion> PromotionsForActivity(string? id) =>
+        Promotions.Where(promotion => promotion.HasRelatedActivity && promotion.ActivityId == id).ToList();
 }

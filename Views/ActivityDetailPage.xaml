@@ -1,38 +1,50 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:controls="clr-namespace:CrewHop.Controls"
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.ActivityDetailPage" x:DataType="vm:ActivityDetailViewModel" Title="Activity details" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
     <ScrollView>
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
-            <VerticalStackLayout IsVisible="{Binding IsMissing}" Spacing="12">
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
+            <VerticalStackLayout IsVisible="{Binding IsMissing}" Spacing="8">
                 <Label Text="Activity not found" Style="{StaticResource Title}" />
                 <Label Text="This activity is no longer available. Go back and choose another activity." />
             </VerticalStackLayout>
-            <VerticalStackLayout IsVisible="{Binding IsAvailable}" Spacing="16">
-                <Label Text="{Binding Activity.Name}" Style="{StaticResource Title}" />
-                <Label Text="{Binding Activity.Category}" Style="{StaticResource Secondary}" />
-                <controls:SampleNotice IsVisible="{Binding Activity.IsSample}" />
-                <Label Text="Saved on this device. Not published or shared." IsVisible="{Binding Activity.IsCreatedByYou}" Style="{StaticResource Secondary}" />
-                <Button Text="{Binding ActionText}" IsVisible="{Binding Activity.IsSample}" IsEnabled="{Binding CanChangeParticipation}" Clicked="OnParticipationClicked" AutomationId="ParticipationButton" />
-                <Label Text="{Binding ParticipationMessage}" IsVisible="{Binding Activity.IsSample}" Style="{StaticResource Secondary}" />
-                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
-                <Button Text="Try loading again" IsVisible="{Binding NeedsLoadRetry}" Clicked="OnRetryClicked" Style="{StaticResource SecondaryButton}" />
-                <Label Text="About this activity" Style="{StaticResource SectionTitle}" />
-                <Label Text="{Binding Activity.Description}" />
-                <Label Text="{Binding PlanHeading}" Style="{StaticResource SectionTitle}" />
+            <VerticalStackLayout IsVisible="{Binding IsAvailable}" Spacing="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding Activity.Name}" Style="{StaticResource Title}" />
+                    <Label Text="{Binding Activity.Category}" Style="{StaticResource Secondary}" />
+                    <controls:SampleNotice IsVisible="{Binding Activity.IsSample}" />
+                    <Label Text="Saved on this device." IsVisible="{Binding Activity.IsCreatedByYou}" Style="{StaticResource Secondary}" />
+                </VerticalStackLayout>
                 <Border Style="{StaticResource Card}">
-                    <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="4">
                         <Label Text="{Binding Activity.Schedule}" FontFamily="JakartaSemibold" />
                         <Label Text="{Binding Activity.Location}" />
-                        <Label Text="{Binding Activity.Kind}" Style="{StaticResource Secondary}" />
-                        <Label Text="{Binding Activity.AttendanceLabel}" Style="{StaticResource Secondary}" />
+                        <Label Text="{Binding Activity.AttendanceLabel}" IsVisible="{Binding Activity.IsSample}" Style="{StaticResource InfoLabel}" />
                     </VerticalStackLayout>
                 </Border>
-                <Label Text="Joining saves a demo choice on this device. It does not book a place or contact anyone. Real events and attendee profiles are not connected." IsVisible="{Binding Activity.IsSample}" />
-                <Label Text="Location" Style="{StaticResource SectionTitle}" />
-                <Label Text="Sønderborg is the demo setting. This fictional meeting place has no real address or map pin." IsVisible="{Binding Activity.IsSample}" Style="{StaticResource Secondary}" />
-                <Label Text="The location is the meeting place you entered. Date and time are saved as entered, with no time-zone conversion. No venue booking or map pin is connected." IsVisible="{Binding Activity.IsCreatedByYou}" Style="{StaticResource Secondary}" />
-                <controls:CityMapLink IsVisible="{Binding Activity.IsSample}" />
+                <VerticalStackLayout Spacing="6" IsVisible="{Binding Activity.IsSample}">
+                    <Button Text="{Binding ActionText}" IsEnabled="{Binding CanChangeParticipation}" Clicked="OnParticipationClicked" AutomationId="ParticipationButton" />
+                    <Label Text="{Binding ParticipationMessage}" Style="{StaticResource Secondary}" />
+                    <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
+                    <Button Text="Try loading again" IsVisible="{Binding NeedsLoadRetry}" Clicked="OnRetryClicked" Style="{StaticResource SecondaryButton}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding HasPromotions}" Spacing="6">
+                    <Label Text="Related student deal" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Promotions}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Promotion"><controls:PromotionCard ShowActivityAction="False" /></DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="About this activity" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{Binding Activity.Description}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding Activity.IsSample}" Spacing="6">
+                    <Label Text="City map" Style="{StaticResource SectionTitle}" />
+                    <Label Text="The fictional meeting place has no map pin." Style="{StaticResource Secondary}" />
+                    <controls:CityMapLink />
+                </VerticalStackLayout>
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

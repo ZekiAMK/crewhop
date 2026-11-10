@@ -9,6 +9,8 @@ public class PlaceDetailViewModel(SampleCatalog catalog) : INotifyPropertyChange
     public Place Place { get; private set; } = new();
     public bool IsAvailable { get; private set; }
     public bool IsMissing => !IsAvailable;
+    public IReadOnlyList<Promotion> Promotions => catalog.PromotionsForPlace(Place.Id);
+    public bool HasPromotions => Promotions.Count > 0;
 
     public void Load(string? id)
     {

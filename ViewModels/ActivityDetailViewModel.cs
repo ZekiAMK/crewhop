@@ -9,6 +9,8 @@ public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipatio
     public Activity Activity { get; private set; } = new();
     public bool IsAvailable { get; private set; }
     public bool IsMissing => !IsAvailable;
+    public IReadOnlyList<CrewHop.Models.Promotion> Promotions => catalog.PromotionsForActivity(Activity.Id);
+    public bool HasPromotions => Promotions.Count > 0;
     public bool IsBusy { get; private set; }
     public string ErrorMessage { get; private set; } = "";
     public bool HasError => ErrorMessage.Length > 0;
