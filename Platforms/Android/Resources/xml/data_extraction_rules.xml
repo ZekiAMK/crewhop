@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <!-- Android 12+ configures cloud backup and device transfer separately. These files belong to this installation. -->
+    <cloud-backup>
+        <exclude domain="file" path="created-activities.json" />
+        <exclude domain="file" path="created-activities.json.tmp" />
+        <exclude domain="file" path="joined-activities.json" />
+        <exclude domain="file" path="joined-activities.json.tmp" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="created-activities.json" />
+        <exclude domain="file" path="created-activities.json.tmp" />
+        <exclude domain="file" path="joined-activities.json" />
+        <exclude domain="file" path="joined-activities.json.tmp" />
+    </device-transfer>
+</data-extraction-rules>
