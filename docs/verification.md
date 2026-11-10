@@ -101,9 +101,38 @@ Date: 23 October 2026. User-authorized scope: rename the app, project folder, Gi
 - No fatal/unhandled exception or binding-error matches appeared in the inspected app-process log. Local evidence: `.local/crewhop-rename-{build,tests,phone,runtime}.log` and `.impeccable/review/crewhop-{home,profile,my-activities}.png`.
 - Earlier verification entries refer to the same application under its previous name. The historical local emulator name remains `CityLinkPhase0`; its stored path was updated for the renamed project folder. Editing and deleting personal activities remain deferred.
 
+## Approved branding and documentation — 0.5.0
+
+Date: 10 November 2026. Scope: modernize the existing Android app with the supplied identity, clarify Discover and Activities, document real code paths, and verify the update on the connected phone.
+
+- **Environment and deployment:** this was the local Windows development computer, not a cloud host. The repository targets `net10.0-android` with C#/XAML and MAUI 10.0.20. The .NET 10.0.100 SDK, Android SDK and Java 21 supported ARM64 deployment. The connected Samsung S22 Ultra (SM-S908E, Android 16) initially needed USB debugging authorization; the owner authorized it before deployment. Version 0.5.0 (code 6) installed over 0.4.1 using the existing `dk.citylink.studentprototype` identity. No uninstall or data clearing occurred.
+- **Build and logic:** the standalone ARM64 debug build succeeded with zero warnings and zero errors. The source-linked suite passed all 75 checks: 31 catalog, 19 participation and 25 creation. The final signed APK contains all four static Jakarta fonts and the complete OFL at `assets/licenses/PlusJakartaSans-OFL.txt`; the license matches the source file.
+- **Navigation and discovery:** all four tabs opened. Restaurant filtering survived a place-detail visit and Back, as well as a search visit and Back. The `lunch` query found Sample kitchen, retained its query after details, and the no-match/Clear search states worked. Lists scrolled to their last records.
+- **Participation:** Coffee & conversation was joined through its real detail action, appeared in My activities after force-stop/relaunch, then was left through details and remained absent after another restart. The original joined choices were preserved.
+- **Creation:** a temporary name, future date, time and location were entered through the real form and native pickers. Saving displayed the confirmation and My activities record. Force-stop/relaunch retained all four fields; search found the plan and opened its matching details. Only the exact temporary record was removed. Both original private activity files were byte-identical after cleanup, as they were immediately after installation.
+- **Maps:** Open city map sent Android's `ACTION_VIEW` with a `geo:` URI and reached the map-app chooser. Back returned to CrewHop. No map provider was selected in this pass, so this proves the handoff, not map rendering, geolocation, venue pins or unavailable-provider behavior.
+- **Visual verification:** the priority screens were captured in light mode at 110% system text and dark mode at 130%. Cards, controls, typography, wrapping, scrolling and system bars were inspected. The create form and activity details were also reviewed. Android owns Shell and dialog chrome; the app's styled XAML text uses Jakarta. The independent Sol High reviewer returned **ship**, with no outstanding material findings for the supplied S22 screen and runtime evidence. This is not a tablet, full accessibility or production certification.
+- **Real screenshots:** the three raw 1080×2316 exports are [City discovery](screenshots/city-discovery.png), [Events and activities](screenshots/events-and-activities.png) and [Activity details](screenshots/activity-details.png). They contain actual sample labels and working controls. The Samsung Edge Panels handle and status notification icons were temporarily hidden. Native clock/battery values remain; no app content was edited into the images.
+- **Fixes and review:** Android manifest icon references were corrected after the supplied icon changed the generated resource name. Review found the font license was present in source but initially absent from the APK; it is now explicitly packaged and verified. The city subtitle now reads the catalog's city value, and unused replaced heading copy was removed. An initial device harness used the wrong Android search-widget class; correcting its selector allowed the affected flows to pass. That harness issue was not an application defect.
+- **Completion:** the phone was left on Home. Its original dark theme, 1.1 font scale, SystemUI demo setting and Edge Panels settings were restored. The inspected app-UID log since installation contained no fatal signal, fatal exception, unhandled exception or binding-diagnostic matches. This log scan is limited to the exercised session.
+
+Local evidence: `.local/branding-build.log`, `.local/branding-tests.log`, `.local/s22-050-device-recheck.log` (passing final run), and `.impeccable/review/s22-050-*.png`. The earlier `.local/s22-050-device-checks.log` retains the first harness failure and is not the final verdict. Private data snapshots and diagnostic logs remain ignored.
+
+The final build used:
+
+```powershell
+dotnet build CrewHop.csproj -f net10.0-android `
+  -p:RuntimeIdentifier=android-arm64 `
+  -p:EmbedAssembliesIntoApk=true -p:AndroidUseAssemblyStore=false `
+  -p:JavaSdkDirectory="C:\Program Files\Java\jdk-21.0.10"
+dotnet run --project tests/CatalogChecks/CatalogChecks.csproj
+```
+
+Java's path is machine-specific. No emulator was needed for this pass. Storage failure handling was exercised in the console suite, without corrupting the user's phone files. Authentication, backend access, real attendance, live offers, embedded maps, editing/deleting plans and the custom loading animation remain absent. Other devices/platforms, TalkBack and production signing were not verified. See the [modernization report](modernization-report.md) and [capture guide](assignment5-capture.md).
+
 ## Manual repeat checklist
 
-1. Launch into Home. Confirm the temporary name and demonstration city.
+1. Launch into Home. Confirm CrewHop branding and the demonstration city.
 2. Open each tab. Return to Home and try its category shortcuts.
 3. In Discover choose each category, then All. Confirm one matching place per category and three for All.
 4. Scroll through Home and Activities. Confirm sample notices and no real offers. Open an activity, join it, and find it under My activities from Activities or Profile.

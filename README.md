@@ -14,12 +14,14 @@ Repository: [ZekiAMK/crewhop](https://github.com/ZekiAMK/crewhop) (private). Loc
 
 ## Current scope
 
-This is a local prototype, not a live service. Sønderborg is a fixed demonstration city, not a detected location. Built-in venues, activities, times and participant counts are fictional. Your own activities contain the details you enter and remain on this device. There are no verified offers or popularity rankings.
+Version **0.5.0** applies CrewHop’s approved logo, Plus Jakarta Sans and light and dark colors to the Android prototype. Discover puts city context, category filtering and search alongside sample places. Activities puts creation, saved plans and search ahead of the sample meetups. Both screens put roadmap copy below the catalog.
+
+Sønderborg is the fixed demonstration city. Built-in venues, activities, times and participant counts are fictional. Your own activities contain the details you enter and stay on this device.
 
 | Area | Available now | Still planned |
 | --- | --- | --- |
 | Navigation | Four native bottom tabs; Home shortcuts; search and detail pages with Back navigation | Account and social flows |
-| Home | Welcome, categories, search entry and tappable sample cards | Actual popularity and student deals |
+| Home | Branded welcome, categories, search and tappable sample cards | Actual popularity and student deals |
 | Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
 | Discover | Local category filtering of three sample places; place details; external city map | Embedded map, real listings, distance/popularity/deal filters |
 | Activities | Create a personal activity; four samples with details and local join/leave; persistent My activities | Publishing/inviting others, public events, shared attendance and attendee profiles |
@@ -47,11 +49,11 @@ These are local demo choices, not real bookings. Participant counts add your loc
 
 ## Try search and details
 
-1. Tap **Search places & activities** on Home, Discover or Activities.
+1. Tap **Search places & activities** on Home or **Search** on Discover or Activities.
 2. Try `coffee`, `lunch`, `football`, or a category name. Results update as you type. All words must match the same record; matching ignores case and accents.
 3. Tap a result card or **View details**. Android Back returns to the same results and query.
 4. Clear the search to browse all seven samples and your saved activities. A query with no matches offers **Clear search**.
-5. On a detail page or at the bottom of Discover, **Open city map** opens the demonstration city in a separate maps app. Real venue pins and an embedded map are deferred.
+5. On a sample detail page or near the top of Discover, **Open city map** opens the demonstration city in a separate maps app. Real venue pins and an embedded map are deferred.
 
 ## Technology
 
@@ -106,15 +108,25 @@ CrewHop/
   Services/SampleCatalog.cs   All fictional sample content
   ViewModels/                Screen data and local filtering
   Views/                     Tab, search, detail and My activities screens
-  Controls/                  Reused place/activity cards and sample notice
-  Resources/                 Colors, styles, fonts and original vector icons
+  Controls/                  Reused brand header, place/activity cards and sample notice
+  Resources/                 Colors, styles, fonts, logo and original vector icons
   Platforms/Android/         Android entry points and manifest
   docs/                      Development, requirements and verification notes
 ```
 
 ## Development and limitations
 
-See [development notes](docs/development-notes.md) for MVVM, navigation, adding content and renaming. See [requirements status](docs/requirements-status.md) for all requirements from the supplied Technical Requirements document, including targets that have not been measured. See [verification](docs/verification.md) for the actual build and runtime checks.
+- Visual tokens and component styles. [Design system](DESIGN.md)
+- Logo, fonts, license and packaging. [Branding assets](docs/branding-assets.md)
+- MVVM, navigation, content and app identity. [Development notes](docs/development-notes.md)
+- Feature scope and project targets. [Requirements status](docs/requirements-status.md)
+- Walkthrough and questions for the oral exam. [Oral exam guide](docs/ORAL_EXAM_GUIDE.md)
+- Starting point and project assessment. [Initial assessment](docs/initial-assessment.md)
+- Assignment 5 capture notes. [Assignment 5 captures](docs/assignment5-capture.md)
+- Work completed for the brand update. [Modernization report](docs/modernization-report.md)
+- Build, device and review evidence by version. [Verification](docs/verification.md)
+
+Version 0.5.0 (code 6) passed the ARM64 debug build with zero warnings or errors and all 75 source-linked checks. The S22 Ultra on Android 16 passed browsing, local search, details, map chooser handoff, participation and personal plan flows. The independent reviewer returned SHIP for the updated S22 screens and tested flows. [City discovery](docs/screenshots/city-discovery.png), [Events & activities](docs/screenshots/events-and-activities.png), [Activity details](docs/screenshots/activity-details.png)
 
 The sample catalog is intentionally small and in memory; joined activity IDs and created activities persist in separate files in the app's data directory. Storage errors are surfaced without overwriting unreadable saved data. There is no network failure handling because no backend is connected. The UI supports light/dark resources and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
 

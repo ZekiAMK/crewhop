@@ -8,7 +8,7 @@
 
 `SampleCatalog` exposes the original samples separately from created plans. My activities combines own plans with joined samples; search loads created records before refreshing its results. Own details omit sample notices, attendance actions and the demo-city map link, because entered locations have not been geocoded. Editing, deletion, publishing and invitations remain future scope.
 
-The native Entry/DatePicker/TimePicker styles reuse existing Open Sans and semantic colors. Android's night `colorPrimary` and `colorAccent` use the existing pale mint token for readable native picker actions and selection; XAML primary buttons keep their existing forest-green background. `MauiAppBarLayout` explicitly uses the existing theme-aware `colorPrimaryDark` page color because MAUI pads that surface behind status icons; this keeps it independent of picker colors. See the official [DatePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/datepicker?view=net-maui-10.0) and [TimePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/timepicker?view=net-maui-10.0) references and the [MAUI 10.0.20 inset implementation](https://github.com/dotnet/maui/blob/10.0.20/src/Core/src/Platform/Android/MauiWindowInsetListener.cs).
+Entry, DatePicker and TimePicker share the 16-unit Jakarta regular input style. Persistent field labels use semibold. Android owns the dialogs and keyboard. See [DatePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/datepicker?view=net-maui-10.0) and [TimePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/timepicker?view=net-maui-10.0).
 
 ## Joining samples
 
@@ -40,9 +40,9 @@ Most values never change during a session, so most view models need only read-on
 | `Services` | Sample catalog, search, participation coordination and local file storage |
 | `ViewModels` | Screen data and application logic |
 | `Views` | Page layouts and UI-only navigation handlers |
-| `Controls` | Reused card layouts and the sample warning |
+| `Controls` | Reused brand header, cards and sample notice |
 | `Resources/Styles` | Semantic colors, text roles, spacing and control styles |
-| `Resources/Images` | Small original SVG icons; MAUI converts them to PNG resources |
+| `Resources/Images` | Supplied logo and original SVG icons. MAUI converts the icons to PNG resources |
 | `Platforms` | Platform-specific bootstrap code; only Android is enabled |
 | `docs` | Decisions, requirements and verification evidence summaries |
 
@@ -88,14 +88,25 @@ Start from one agreed use case. Add a data-access service for it, pass that serv
 
 ## Application name and installed identity
 
-For the **user-facing name**, change `ApplicationTitle` in `CrewHop.csproj`. Home and Profile read `AppInfo.Current.Name`, which uses installed app metadata. Also review the working name in authored sample descriptions and the map helper text when renaming. Rebuild/reinstall to refresh the launcher label. The linked-ring icon contains no name or initials.
+For the **user-facing name**, change `ApplicationTitle` in `CrewHop.csproj`. Profile reads `AppInfo.Current.Name` from the installed metadata. The supplied logo contains the CrewHop name and also appears in the Home, Discover and Activities headers, launcher and splash. A future rename needs updated artwork as well as the launcher label and authored copy.
 
 The internal rename also updated `CrewHop.csproj`, `CrewHop.sln`, `RootNamespace`, all C# namespaces and XAML `x:Class`/`clr-namespace` declarations, including the disabled platform templates. Any future rename should update those references consistently and rerun the build and source-linked checks.
 
 On 23 October 2026 the owner renamed the app, solution, namespaces, project folder and repository to CrewHop (`crewhop` on GitHub). The Android identifier `dk.citylink.studentprototype` deliberately remains the installed package identity: retaining it lets CrewHop update the existing app and preserve its private activity files. Changing it would install a separate app. The repository remote is `https://github.com/ZekiAMK/crewhop.git`.
 
+## Brand resources
+
+Version 0.5.0 uses the brand approved on 10 November 2026. Start with the theme pairs in `Resources/Styles/Colors.xaml` and the shared text, button, card and field styles in `Resources/Styles/Styles.xaml`. Use the information, error and success labels for status text. Keep the message clear in words.
+
+`CrewHop.csproj` packages the four static Plus Jakarta Sans fonts and the OFL at `licenses/PlusJakartaSans-OFL.txt`. `MauiProgram.cs` registers `JakartaRegular` (400), `JakartaMedium` (500), `JakartaSemibold` (600) and `JakartaBold` (700). Current app XAML styles use 400, 600 and 700. Android owns fonts in Shell chrome and picker dialogs.
+
+`Controls/BrandHeader.xaml` places the supplied logo on white using aspect fit. The project packages the same artwork for the launcher and static splash. The wide lockup has less room at launcher size. See [branding assets](branding-assets.md) for provenance and licensing.
+
+Android's light and night `colorPrimary` and `colorAccent` use the matching forest accents for native picker actions. `MauiAppBarLayout` uses `colorPrimaryDark` for the surface behind status icons. That resource matches the page in each theme. See the [MAUI 10.0.20 inset implementation](https://github.com/dotnet/maui/blob/10.0.20/src/Core/src/Platform/Android/MauiWindowInsetListener.cs).
+
 ## Design and documentation references
 
-See `DESIGN.md` for implemented visual tokens and `docs/interface-direction.md` for the Phase 0 screen direction. Useful framework explanations: [MAUI Shell tabs](https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/shell/tabs?view=net-maui-10.0) and [compiled bindings](https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/data-binding/compiled-bindings?view=net-maui-10.0).
-
-The search/details extension is recorded in `docs/search-details-direction.md`. It preserves the existing visual tokens. Use README and `docs/requirements-status.md` for current feature coverage and `docs/verification.md` for the tests actually performed.
+- Current tokens and components. [Design system](../DESIGN.md)
+- Approved brand and first-screen direction. [Brand integration](brand-integration-direction.md)
+- Earlier decisions. [Phase 0 interface](interface-direction.md), [search and details](search-details-direction.md), [participation](participation-direction.md), [activity creation](create-activity-direction.md)
+- Current feature coverage and evidence by version. [README](../README.md), [requirements status](requirements-status.md), [verification](verification.md)

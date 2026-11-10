@@ -1,362 +1,512 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-17T17:07:23.915897Z",
+  "generatedAt": "2026-11-10T21:29:52.707Z",
   "title": "Design System: CrewHop",
   "extensions": {
     "colorMeta": {
       "primary": {
-        "role": "primary",
         "displayName": "Forest green",
+        "role": "primary",
         "tonalRamp": [
-          "oklch(15.00% 0.07793 171.76)",
-          "oklch(26.43% 0.07793 171.76)",
-          "oklch(37.86% 0.07793 171.76)",
-          "oklch(49.29% 0.07793 171.76)",
-          "oklch(60.71% 0.07793 171.76)",
-          "oklch(72.14% 0.07793 171.76)",
-          "oklch(83.57% 0.07793 171.76)",
-          "oklch(95.00% 0.07793 171.76)"
+          "oklch(15% 0.0422 152.0)",
+          "oklch(26% 0.0422 152.0)",
+          "oklch(38% 0.0422 152.0)",
+          "oklch(49% 0.0422 152.0)",
+          "oklch(61% 0.0422 152.0)",
+          "oklch(72% 0.0422 152.0)",
+          "oklch(84% 0.0422 152.0)",
+          "oklch(95% 0.0422 152.0)"
         ]
       },
       "primary-dark": {
+        "displayName": "Pale forest",
         "role": "primary",
-        "displayName": "Pale mint",
         "tonalRamp": [
-          "oklch(15.00% 0.06317 170.37)",
-          "oklch(26.43% 0.06317 170.37)",
-          "oklch(37.86% 0.06317 170.37)",
-          "oklch(49.29% 0.06317 170.37)",
-          "oklch(60.71% 0.06317 170.37)",
-          "oklch(72.14% 0.06317 170.37)",
-          "oklch(83.57% 0.06317 170.37)",
-          "oklch(95.00% 0.06317 170.37)"
+          "oklch(15% 0.0476 148.0)",
+          "oklch(26% 0.0476 148.0)",
+          "oklch(38% 0.0476 148.0)",
+          "oklch(49% 0.0476 148.0)",
+          "oklch(61% 0.0476 148.0)",
+          "oklch(72% 0.0476 148.0)",
+          "oklch(84% 0.0476 148.0)",
+          "oklch(95% 0.0476 148.0)"
+        ]
+      },
+      "secondary-accent": {
+        "displayName": "Blue-green",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0244 218.9)",
+          "oklch(26% 0.0244 218.9)",
+          "oklch(38% 0.0244 218.9)",
+          "oklch(49% 0.0244 218.9)",
+          "oklch(61% 0.0244 218.9)",
+          "oklch(72% 0.0244 218.9)",
+          "oklch(84% 0.0244 218.9)",
+          "oklch(95% 0.0244 218.9)"
+        ]
+      },
+      "secondary-accent-dark": {
+        "displayName": "Pale blue-green",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0223 218.7)",
+          "oklch(26% 0.0223 218.7)",
+          "oklch(38% 0.0223 218.7)",
+          "oklch(49% 0.0223 218.7)",
+          "oklch(61% 0.0223 218.7)",
+          "oklch(72% 0.0223 218.7)",
+          "oklch(84% 0.0223 218.7)",
+          "oklch(95% 0.0223 218.7)"
         ]
       },
       "page-light": {
+        "displayName": "Cream",
         "role": "neutral",
-        "displayName": "Paper",
         "tonalRamp": [
-          "oklch(15.00% 0.00667 115.70)",
-          "oklch(26.43% 0.00667 115.70)",
-          "oklch(37.86% 0.00667 115.70)",
-          "oklch(49.29% 0.00667 115.70)",
-          "oklch(60.71% 0.00667 115.70)",
-          "oklch(72.14% 0.00667 115.70)",
-          "oklch(83.57% 0.00667 115.70)",
-          "oklch(95.00% 0.00667 115.70)"
+          "oklch(15% 0.0095 93.6)",
+          "oklch(26% 0.0095 93.6)",
+          "oklch(38% 0.0095 93.6)",
+          "oklch(49% 0.0095 93.6)",
+          "oklch(61% 0.0095 93.6)",
+          "oklch(72% 0.0095 93.6)",
+          "oklch(84% 0.0095 93.6)",
+          "oklch(95% 0.0095 93.6)"
         ]
       },
       "page-dark": {
+        "displayName": "Deep green",
         "role": "neutral",
-        "displayName": "Night",
         "tonalRamp": [
-          "oklch(15.00% 0.01769 170.07)",
-          "oklch(26.43% 0.01769 170.07)",
-          "oklch(37.86% 0.01769 170.07)",
-          "oklch(49.29% 0.01769 170.07)",
-          "oklch(60.71% 0.01769 170.07)",
-          "oklch(72.14% 0.01769 170.07)",
-          "oklch(83.57% 0.01769 170.07)",
-          "oklch(95.00% 0.01769 170.07)"
+          "oklch(15% 0.0177 170.1)",
+          "oklch(26% 0.0177 170.1)",
+          "oklch(38% 0.0177 170.1)",
+          "oklch(49% 0.0177 170.1)",
+          "oklch(61% 0.0177 170.1)",
+          "oklch(72% 0.0177 170.1)",
+          "oklch(84% 0.0177 170.1)",
+          "oklch(95% 0.0177 170.1)"
         ]
       },
       "surface-light": {
-        "role": "neutral",
         "displayName": "White",
+        "role": "neutral",
         "tonalRamp": [
-          "oklch(15.00% 0.00000 0)",
-          "oklch(26.43% 0.00000 0)",
-          "oklch(37.86% 0.00000 0)",
-          "oklch(49.29% 0.00000 0)",
-          "oklch(60.71% 0.00000 0)",
-          "oklch(72.14% 0.00000 0)",
-          "oklch(83.57% 0.00000 0)",
-          "oklch(95.00% 0.00000 0)"
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
         ]
       },
       "surface-dark": {
+        "displayName": "Dark leaf",
         "role": "neutral",
-        "displayName": "Deep leaf",
         "tonalRamp": [
-          "oklch(15.00% 0.02300 162.74)",
-          "oklch(26.43% 0.02300 162.74)",
-          "oklch(37.86% 0.02300 162.74)",
-          "oklch(49.29% 0.02300 162.74)",
-          "oklch(60.71% 0.02300 162.74)",
-          "oklch(72.14% 0.02300 162.74)",
-          "oklch(83.57% 0.02300 162.74)",
-          "oklch(95.00% 0.02300 162.74)"
+          "oklch(15% 0.0230 162.7)",
+          "oklch(26% 0.0230 162.7)",
+          "oklch(38% 0.0230 162.7)",
+          "oklch(49% 0.0230 162.7)",
+          "oklch(61% 0.0230 162.7)",
+          "oklch(72% 0.0230 162.7)",
+          "oklch(84% 0.0230 162.7)",
+          "oklch(95% 0.0230 162.7)"
         ]
       },
       "ink-light": {
+        "displayName": "Forest ink",
         "role": "neutral",
-        "displayName": "Ink on paper",
         "tonalRamp": [
-          "oklch(15.00% 0.03109 167.87)",
-          "oklch(26.43% 0.03109 167.87)",
-          "oklch(37.86% 0.03109 167.87)",
-          "oklch(49.29% 0.03109 167.87)",
-          "oklch(60.71% 0.03109 167.87)",
-          "oklch(72.14% 0.03109 167.87)",
-          "oklch(83.57% 0.03109 167.87)",
-          "oklch(95.00% 0.03109 167.87)"
+          "oklch(15% 0.0215 155.8)",
+          "oklch(26% 0.0215 155.8)",
+          "oklch(38% 0.0215 155.8)",
+          "oklch(49% 0.0215 155.8)",
+          "oklch(61% 0.0215 155.8)",
+          "oklch(72% 0.0215 155.8)",
+          "oklch(84% 0.0215 155.8)",
+          "oklch(95% 0.0215 155.8)"
         ]
       },
       "ink-dark": {
+        "displayName": "Pale ink",
         "role": "neutral",
-        "displayName": "Ink on night",
         "tonalRamp": [
-          "oklch(15.00% 0.01085 149.86)",
-          "oklch(26.43% 0.01085 149.86)",
-          "oklch(37.86% 0.01085 149.86)",
-          "oklch(49.29% 0.01085 149.86)",
-          "oklch(60.71% 0.01085 149.86)",
-          "oklch(72.14% 0.01085 149.86)",
-          "oklch(83.57% 0.01085 149.86)",
-          "oklch(95.00% 0.01085 149.86)"
+          "oklch(15% 0.0109 149.9)",
+          "oklch(26% 0.0109 149.9)",
+          "oklch(38% 0.0109 149.9)",
+          "oklch(49% 0.0109 149.9)",
+          "oklch(61% 0.0109 149.9)",
+          "oklch(72% 0.0109 149.9)",
+          "oklch(84% 0.0109 149.9)",
+          "oklch(95% 0.0109 149.9)"
         ]
       },
       "muted-light": {
+        "displayName": "Muted light",
         "role": "neutral",
-        "displayName": "Quiet ink on paper",
         "tonalRamp": [
-          "oklch(15.00% 0.02705 160.90)",
-          "oklch(26.43% 0.02705 160.90)",
-          "oklch(37.86% 0.02705 160.90)",
-          "oklch(49.29% 0.02705 160.90)",
-          "oklch(60.71% 0.02705 160.90)",
-          "oklch(72.14% 0.02705 160.90)",
-          "oklch(83.57% 0.02705 160.90)",
-          "oklch(95.00% 0.02705 160.90)"
+          "oklch(15% 0.0163 145.3)",
+          "oklch(26% 0.0163 145.3)",
+          "oklch(38% 0.0163 145.3)",
+          "oklch(49% 0.0163 145.3)",
+          "oklch(61% 0.0163 145.3)",
+          "oklch(72% 0.0163 145.3)",
+          "oklch(84% 0.0163 145.3)",
+          "oklch(95% 0.0163 145.3)"
         ]
       },
       "muted-dark": {
+        "displayName": "Muted dark",
         "role": "neutral",
-        "displayName": "Quiet ink on night",
         "tonalRamp": [
-          "oklch(15.00% 0.01975 152.75)",
-          "oklch(26.43% 0.01975 152.75)",
-          "oklch(37.86% 0.01975 152.75)",
-          "oklch(49.29% 0.01975 152.75)",
-          "oklch(60.71% 0.01975 152.75)",
-          "oklch(72.14% 0.01975 152.75)",
-          "oklch(83.57% 0.01975 152.75)",
-          "oklch(95.00% 0.01975 152.75)"
+          "oklch(15% 0.0198 152.8)",
+          "oklch(26% 0.0198 152.8)",
+          "oklch(38% 0.0198 152.8)",
+          "oklch(49% 0.0198 152.8)",
+          "oklch(61% 0.0198 152.8)",
+          "oklch(72% 0.0198 152.8)",
+          "oklch(84% 0.0198 152.8)",
+          "oklch(95% 0.0198 152.8)"
         ]
       },
       "soft-light": {
+        "displayName": "Soft light",
         "role": "neutral",
-        "displayName": "Soft sage",
         "tonalRamp": [
-          "oklch(15.00% 0.01639 142.56)",
-          "oklch(26.43% 0.01639 142.56)",
-          "oklch(37.86% 0.01639 142.56)",
-          "oklch(49.29% 0.01639 142.56)",
-          "oklch(60.71% 0.01639 142.56)",
-          "oklch(72.14% 0.01639 142.56)",
-          "oklch(83.57% 0.01639 142.56)",
-          "oklch(95.00% 0.01639 142.56)"
+          "oklch(15% 0.0119 133.4)",
+          "oklch(26% 0.0119 133.4)",
+          "oklch(38% 0.0119 133.4)",
+          "oklch(49% 0.0119 133.4)",
+          "oklch(61% 0.0119 133.4)",
+          "oklch(72% 0.0119 133.4)",
+          "oklch(84% 0.0119 133.4)",
+          "oklch(95% 0.0119 133.4)"
         ]
       },
       "soft-dark": {
+        "displayName": "Soft dark",
         "role": "neutral",
-        "displayName": "Deep sage",
         "tonalRamp": [
-          "oklch(15.00% 0.03463 157.06)",
-          "oklch(26.43% 0.03463 157.06)",
-          "oklch(37.86% 0.03463 157.06)",
-          "oklch(49.29% 0.03463 157.06)",
-          "oklch(60.71% 0.03463 157.06)",
-          "oklch(72.14% 0.03463 157.06)",
-          "oklch(83.57% 0.03463 157.06)",
-          "oklch(95.00% 0.03463 157.06)"
+          "oklch(15% 0.0346 157.1)",
+          "oklch(26% 0.0346 157.1)",
+          "oklch(38% 0.0346 157.1)",
+          "oklch(49% 0.0346 157.1)",
+          "oklch(61% 0.0346 157.1)",
+          "oklch(72% 0.0346 157.1)",
+          "oklch(84% 0.0346 157.1)",
+          "oklch(95% 0.0346 157.1)"
         ]
       },
       "outline-light": {
+        "displayName": "Outline light",
         "role": "neutral",
-        "displayName": "Outline on paper (unused)",
         "tonalRamp": [
-          "oklch(15.00% 0.01702 151.07)",
-          "oklch(26.43% 0.01702 151.07)",
-          "oklch(37.86% 0.01702 151.07)",
-          "oklch(49.29% 0.01702 151.07)",
-          "oklch(60.71% 0.01702 151.07)",
-          "oklch(72.14% 0.01702 151.07)",
-          "oklch(83.57% 0.01702 151.07)",
-          "oklch(95.00% 0.01702 151.07)"
+          "oklch(15% 0.0145 128.6)",
+          "oklch(26% 0.0145 128.6)",
+          "oklch(38% 0.0145 128.6)",
+          "oklch(49% 0.0145 128.6)",
+          "oklch(61% 0.0145 128.6)",
+          "oklch(72% 0.0145 128.6)",
+          "oklch(84% 0.0145 128.6)",
+          "oklch(95% 0.0145 128.6)"
         ]
       },
       "outline-dark": {
+        "displayName": "Outline dark",
         "role": "neutral",
-        "displayName": "Outline on night (unused)",
         "tonalRamp": [
-          "oklch(15.00% 0.03076 158.70)",
-          "oklch(26.43% 0.03076 158.70)",
-          "oklch(37.86% 0.03076 158.70)",
-          "oklch(49.29% 0.03076 158.70)",
-          "oklch(60.71% 0.03076 158.70)",
-          "oklch(72.14% 0.03076 158.70)",
-          "oklch(83.57% 0.03076 158.70)",
-          "oklch(95.00% 0.03076 158.70)"
+          "oklch(15% 0.0324 156.4)",
+          "oklch(26% 0.0324 156.4)",
+          "oklch(38% 0.0324 156.4)",
+          "oklch(49% 0.0324 156.4)",
+          "oklch(61% 0.0324 156.4)",
+          "oklch(72% 0.0324 156.4)",
+          "oklch(84% 0.0324 156.4)",
+          "oklch(95% 0.0324 156.4)"
+        ]
+      },
+      "sand": {
+        "displayName": "Sand",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0564 80.2)",
+          "oklch(26% 0.0564 80.2)",
+          "oklch(38% 0.0564 80.2)",
+          "oklch(49% 0.0564 80.2)",
+          "oklch(61% 0.0564 80.2)",
+          "oklch(72% 0.0564 80.2)",
+          "oklch(84% 0.0564 80.2)",
+          "oklch(95% 0.0564 80.2)"
+        ]
+      },
+      "sand-dark": {
+        "displayName": "Dark sand",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15% 0.0397 70.6)",
+          "oklch(26% 0.0397 70.6)",
+          "oklch(38% 0.0397 70.6)",
+          "oklch(49% 0.0397 70.6)",
+          "oklch(61% 0.0397 70.6)",
+          "oklch(72% 0.0397 70.6)",
+          "oklch(84% 0.0397 70.6)",
+          "oklch(95% 0.0397 70.6)"
+        ]
+      },
+      "success-light": {
+        "displayName": "Success light",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0567 152.9)",
+          "oklch(26% 0.0567 152.9)",
+          "oklch(38% 0.0567 152.9)",
+          "oklch(49% 0.0567 152.9)",
+          "oklch(61% 0.0567 152.9)",
+          "oklch(72% 0.0567 152.9)",
+          "oklch(84% 0.0567 152.9)",
+          "oklch(95% 0.0567 152.9)"
+        ]
+      },
+      "success-dark": {
+        "displayName": "Success dark",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0476 148.0)",
+          "oklch(26% 0.0476 148.0)",
+          "oklch(38% 0.0476 148.0)",
+          "oklch(49% 0.0476 148.0)",
+          "oklch(61% 0.0476 148.0)",
+          "oklch(72% 0.0476 148.0)",
+          "oklch(84% 0.0476 148.0)",
+          "oklch(95% 0.0476 148.0)"
+        ]
+      },
+      "error-light": {
+        "displayName": "Error light",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.1356 23.3)",
+          "oklch(26% 0.1356 23.3)",
+          "oklch(38% 0.1356 23.3)",
+          "oklch(49% 0.1356 23.3)",
+          "oklch(61% 0.1356 23.3)",
+          "oklch(72% 0.1356 23.3)",
+          "oklch(84% 0.1356 23.3)",
+          "oklch(95% 0.1356 23.3)"
+        ]
+      },
+      "error-dark": {
+        "displayName": "Error dark",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0893 27.6)",
+          "oklch(26% 0.0893 27.6)",
+          "oklch(38% 0.0893 27.6)",
+          "oklch(49% 0.0893 27.6)",
+          "oklch(61% 0.0893 27.6)",
+          "oklch(72% 0.0893 27.6)",
+          "oklch(84% 0.0893 27.6)",
+          "oklch(95% 0.0893 27.6)"
+        ]
+      },
+      "info-light": {
+        "displayName": "Info light",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0502 220.0)",
+          "oklch(26% 0.0502 220.0)",
+          "oklch(38% 0.0502 220.0)",
+          "oklch(49% 0.0502 220.0)",
+          "oklch(61% 0.0502 220.0)",
+          "oklch(72% 0.0502 220.0)",
+          "oklch(84% 0.0502 220.0)",
+          "oklch(95% 0.0502 220.0)"
+        ]
+      },
+      "info-dark": {
+        "displayName": "Info dark",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0426 219.5)",
+          "oklch(26% 0.0426 219.5)",
+          "oklch(38% 0.0426 219.5)",
+          "oklch(49% 0.0426 219.5)",
+          "oklch(61% 0.0426 219.5)",
+          "oklch(72% 0.0426 219.5)",
+          "oklch(84% 0.0426 219.5)",
+          "oklch(95% 0.0426 219.5)"
+        ]
+      },
+      "disabled-light": {
+        "displayName": "Disabled light",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0108 112.4)",
+          "oklch(26% 0.0108 112.4)",
+          "oklch(38% 0.0108 112.4)",
+          "oklch(49% 0.0108 112.4)",
+          "oklch(61% 0.0108 112.4)",
+          "oklch(72% 0.0108 112.4)",
+          "oklch(84% 0.0108 112.4)",
+          "oklch(95% 0.0108 112.4)"
+        ]
+      },
+      "disabled-dark": {
+        "displayName": "Disabled dark",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0267 157.4)",
+          "oklch(26% 0.0267 157.4)",
+          "oklch(38% 0.0267 157.4)",
+          "oklch(49% 0.0267 157.4)",
+          "oklch(61% 0.0267 157.4)",
+          "oklch(72% 0.0267 157.4)",
+          "oklch(84% 0.0267 157.4)",
+          "oklch(95% 0.0267 157.4)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Home introduction",
-        "purpose": "The Home welcome statement."
+        "displayName": "Display",
+        "purpose": "Native Plus Jakarta Sans Bold via JakartaBold."
       },
       "headline": {
-        "displayName": "Page heading",
-        "purpose": "The first semantic heading on browsing, search and detail pages."
+        "displayName": "Headline",
+        "purpose": "Native Plus Jakarta Sans Bold via JakartaBold."
       },
       "section-title": {
-        "displayName": "Section heading",
-        "purpose": "Divide scrolling content into readable sections."
+        "displayName": "Section title",
+        "purpose": "Native Plus Jakarta Sans Semibold via JakartaSemibold."
       },
       "card-title": {
         "displayName": "Card title",
-        "purpose": "Name places, activities and planned-content blocks."
+        "purpose": "Native Plus Jakarta Sans Semibold via JakartaSemibold."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default label text."
+        "purpose": "Native Plus Jakarta Sans Regular via JakartaRegular."
+      },
+      "strong-body": {
+        "displayName": "Strong body",
+        "purpose": "Native Plus Jakarta Sans Semibold via JakartaSemibold."
       },
       "secondary": {
-        "displayName": "Supporting text",
-        "purpose": "Categories, explanations and fictional-content labels."
+        "displayName": "Secondary",
+        "purpose": "Native Plus Jakarta Sans Regular via JakartaRegular."
       },
       "button": {
-        "displayName": "Default button",
-        "purpose": "Shared action typography inherited by implicit and secondary button styles."
+        "displayName": "Button",
+        "purpose": "Native Plus Jakarta Sans Semibold via JakartaSemibold."
       },
-      "picker": {
-        "displayName": "Native input text",
-        "purpose": "Shared native Picker, Entry, DatePicker, TimePicker and SearchBar text size and family."
-      },
-      "notice": {
-        "displayName": "Sample disclosure",
-        "purpose": "Compact fictional-data notice."
+      "input": {
+        "displayName": "Input",
+        "purpose": "Native Plus Jakarta Sans Regular via JakartaRegular."
       }
     },
-    "shadows": [],
-    "motion": [],
-    "breakpoints": [],
     "evidence": {
-      "mode": "source-derived-with-physical-device-and-emulator-runtime-evidence",
+      "mode": "Source scan of Android MAUI resources and 0.5.0 views",
       "sources": [
-        "PRODUCT.md",
-        "docs/interface-direction.md",
         "Resources/Styles/Colors.xaml",
         "Resources/Styles/Styles.xaml",
-        "Views/HomePage.xaml",
-        "Views/DiscoverPage.xaml",
-        "Views/ActivitiesPage.xaml",
-        "Views/ProfilePage.xaml",
+        "MauiProgram.cs",
+        "CrewHop.csproj",
+        "Controls/BrandHeader.xaml",
         "Controls/PlaceCard.xaml",
         "Controls/ActivityCard.xaml",
         "Controls/SampleNotice.xaml",
-        "AppShell.xaml",
-        "MauiProgram.cs",
-        "Resources/Images/tab_home.svg",
-        "Resources/Images/tab_discover.svg",
-        "Resources/Images/tab_activities.svg",
-        "Resources/Images/tab_profile.svg",
-        "Platforms/Android/Resources/values/colors.xml",
-        "Platforms/Android/Resources/values-night/colors.xml",
-        "docs/search-details-direction.md",
-        "Views/SearchPage.xaml",
-        "Views/PlaceDetailPage.xaml",
-        "Views/ActivityDetailPage.xaml",
-        "Controls/CityMapLink.xaml",
-        "docs/participation-direction.md",
-        "docs/verification.md",
-        "Views/MyActivitiesPage.xaml",
-        "ViewModels/ActivityDetailViewModel.cs",
-        "ViewModels/MyActivitiesViewModel.cs",
-        "Services/ActivityParticipation.cs",
-        "Services/FileJoinedActivityStore.cs",
-        "docs/create-activity-direction.md",
-        "docs/development-notes.md",
+        "Views/HomePage.xaml",
+        "Views/DiscoverPage.xaml",
+        "Views/ActivitiesPage.xaml",
         "Views/CreateActivityPage.xaml",
-        "Views/CreateActivityPage.xaml.cs",
-        "ViewModels/CreateActivityViewModel.cs",
-        "Models/CreatedActivity.cs",
-        "Models/Activity.cs",
-        "Services/CreatedActivities.cs",
-        "Services/ICreatedActivityStore.cs",
-        "Services/FileCreatedActivityStore.cs",
-        "Services/SampleCatalog.cs",
-        "ViewModels/SearchViewModel.cs",
-        "Platforms/Android/Resources/values/styles.xml"
+        "AppShell.xaml"
       ],
       "limitations": [
-        "No image comps; context launcher unavailable. Native design detector not applicable.",
-        "Tablet layouts, TalkBack, formal accessibility, performance, measured touch-target sizes and the no-maps-app path remain untested.",
-        "Current 0.4.0 evidence covers S22 dark/110% full creation before the final app-bar correction, followed by final-build save/compact-confirmation/list and corrected status-surface checks. Earlier Pixel light/default full creation predates card/night-primary corrections; Pixel dark/130% form/validation/native-picker checks predate the final app-bar correction and do not establish its appearance on other Android versions. The ship verdict is scoped to the scored fixes, not whole-interface certification. Historical 0.3.0 and 0.2.0 evidence is retained separately.",
-        "Tonal ramps are synthesized OKLCH panel metadata, not declared application colors.",
-        "Browser snippets approximate native components; preview hover/focus/active rules do not claim implemented native states.",
-        "Open Sans is not embedded into preview snippets; fallback sans-serif may render.",
-        "Preview place/activity text is illustrative; consult SampleCatalog and created records for actual content.",
-        "Storage failure handling has source-linked service/view-model checks; its appearance has no device capture. Phone data was not corrupted to test failures. Editing/deletion, publishing, invitations, geocoding, time-zone conversion, account recovery, cross-device sync, real membership and production reliability are outside verification."
+        "Browser previews illustrate MAUI geometry and colors. Font fallback and browser interaction states are preview-only.",
+        "Tonal ramps are preview illustrations. Only the XAML colors are used by the app.",
+        "See docs/verification.md for 0.5.0 device and review results."
       ],
       "runtime": {
-        "target": "Version 0.4.0 (code 4): Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
+        "target": "Version 0.5.0 (code 6), Samsung Galaxy S22 Ultra, Android 16",
         "configurations": [
-          "S22 Ultra: dark theme / 110% text",
-          "Pixel 7 emulator: light theme / default text, before card/night-primary corrections",
-          "Pixel 7 emulator: dark theme / 130% text, after card/night-primary corrections and before app-bar correction"
+          "Main screens in light mode at 110% text",
+          "Main screens in dark mode at 130% text"
         ],
         "verified": [
-          "75 source-linked checks passed: 31 catalog, 19 participation and 25 creation checks",
-          "Final standalone ARM64 debug build: zero warnings/errors; preceding picker/card correction x64 build: zero warnings/errors",
-          "Revised S22 build: required-name validation, native date/time changes, all four fields saved alongside an existing joined sample, retained after force-stop/relaunch, reachable from Profile, shown in details and found by search",
-          "S22 test plan used 19 October 2026 at 19:00; only the exact temporary record was removed afterward, preserving joined choices",
-          "Earlier Pixel light/default text build: full creation/save/restart/search flow passed before card/night-primary corrections",
-          "Pixel dark/130% text: form, validation and native date/time pickers passed after card/night-primary corrections, before app-bar correction",
-          "Review resolved native picker contrast and redundant personal-card rows, then resolved the resulting status-bar regression; MauiAppBarLayout maps its background to the existing colorPrimaryDark page surface independently of picker accents",
-          "Final ARM64 0.4.0/code 4 installed on S22; UI save, compact summary and personal card passed after the app-bar correction",
-          "S22 success/list captures recaptured at 19:06 show the corrected dark status surface with light icons",
-          "Final temporary plan removed precisely; existing friendly-kickabout joined choice retained; Activities left open; emulator restored and stopped"
+          "Final ARM64 debug build passed with zero warnings or errors and all 75 source-linked checks passed",
+          "Installed build passed navigation across all tabs, filtering, search, empty/Clear, details and Back",
+          "City map handed off to the Android geo chooser",
+          "Join and leave choices persisted across restarts",
+          "Personal activity saved all four fields with native pickers and remained available in My activities, search and details after restart",
+          "Both original JSON files matched byte for byte after exact test cleanup"
         ],
-        "reviewStatus": "Ship for the scored native-picker contrast, redundant personal-card metadata and resulting status-bar regression fixes. This scoped verdict does not certify the whole interface. Documenter records reviewer evidence without independently inspecting screenshots.",
+        "reviewStatus": "Independent SHIP verdict for updated S22 screens and tested flows, with no material fixes outstanding",
         "screenshots": [
-          ".impeccable/review/s22-creation-form.png",
-          ".impeccable/review/s22-creation-validation.png",
-          ".impeccable/review/s22-creation-date-picker.png",
-          ".impeccable/review/s22-creation-time-picker.png",
-          ".impeccable/review/s22-creation-filled.png",
-          ".impeccable/review/s22-creation-success.png",
-          ".impeccable/review/s22-creation-list.png",
-          ".impeccable/review/s22-creation-restarted.png",
-          ".impeccable/review/s22-creation-details.png",
-          ".impeccable/review/s22-creation-search.png",
-          ".impeccable/review/pixel-light-creation-form.png",
-          ".impeccable/review/pixel-light-creation-validation.png",
-          ".impeccable/review/pixel-light-creation-date-picker.png",
-          ".impeccable/review/pixel-light-creation-time-picker.png",
-          ".impeccable/review/pixel-light-creation-filled.png",
-          ".impeccable/review/pixel-light-creation-success.png",
-          ".impeccable/review/pixel-light-creation-list.png",
-          ".impeccable/review/pixel-light-creation-restarted.png",
-          ".impeccable/review/pixel-light-creation-details.png",
-          ".impeccable/review/pixel-light-creation-search.png",
-          ".impeccable/review/pixel-dark-large-creation-form.png",
-          ".impeccable/review/pixel-dark-large-creation-validation.png",
-          ".impeccable/review/pixel-dark-large-creation-date-picker.png",
-          ".impeccable/review/pixel-dark-large-creation-time-picker.png"
-        ],
-        "logs": [
-          ".local/creation-phone-reviewed.log",
-          ".local/creation-pixel-light.log",
-          ".local/creation-reviewed-large.log",
-          ".local/creation-status-build.log",
-          ".local/creation-status-phone.log",
-          ".local/creation-final-runtime.log"
-        ],
-        "crashObservation": "No fatal/unhandled exception or binding-error matches observed in the final app-process log inspection"
+          "docs/screenshots/city-discovery.png",
+          "docs/screenshots/events-and-activities.png",
+          "docs/screenshots/activity-details.png"
+        ]
       },
       "historicalRuntime": [
+        {
+          "target": "Version 0.4.0 (code 4): Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
+          "configurations": [
+            "S22 Ultra: dark theme / 110% text",
+            "Pixel 7 emulator: light theme / default text, before card/night-primary corrections",
+            "Pixel 7 emulator: dark theme / 130% text, after card/night-primary corrections and before app-bar correction"
+          ],
+          "verified": [
+            "75 source-linked checks passed: 31 catalog, 19 participation and 25 creation checks",
+            "Final standalone ARM64 debug build: zero warnings/errors; preceding picker/card correction x64 build: zero warnings/errors",
+            "Revised S22 build: required-name validation, native date/time changes, all four fields saved alongside an existing joined sample, retained after force-stop/relaunch, reachable from Profile, shown in details and found by search",
+            "S22 test plan used 19 October 2026 at 19:00; only the exact temporary record was removed afterward, preserving joined choices",
+            "Earlier Pixel light/default text build: full creation/save/restart/search flow passed before card/night-primary corrections",
+            "Pixel dark/130% text: form, validation and native date/time pickers passed after card/night-primary corrections, before app-bar correction",
+            "Review resolved native picker contrast and redundant personal-card rows, then resolved the resulting status-bar regression; MauiAppBarLayout maps its background to the existing colorPrimaryDark page surface independently of picker accents",
+            "Final ARM64 0.4.0/code 4 installed on S22; UI save, compact summary and personal card passed after the app-bar correction",
+            "S22 success/list captures recaptured at 19:06 show the corrected dark status surface with light icons",
+            "Final temporary plan removed precisely; existing friendly-kickabout joined choice retained; Activities left open; emulator restored and stopped"
+          ],
+          "reviewStatus": "Ship for the scored native-picker contrast, redundant personal-card metadata and resulting status-bar regression fixes. This scoped verdict does not certify the whole interface. Documenter records reviewer evidence without independently inspecting screenshots.",
+          "screenshots": [
+            ".impeccable/review/s22-creation-form.png",
+            ".impeccable/review/s22-creation-validation.png",
+            ".impeccable/review/s22-creation-date-picker.png",
+            ".impeccable/review/s22-creation-time-picker.png",
+            ".impeccable/review/s22-creation-filled.png",
+            ".impeccable/review/s22-creation-success.png",
+            ".impeccable/review/s22-creation-list.png",
+            ".impeccable/review/s22-creation-restarted.png",
+            ".impeccable/review/s22-creation-details.png",
+            ".impeccable/review/s22-creation-search.png",
+            ".impeccable/review/pixel-light-creation-form.png",
+            ".impeccable/review/pixel-light-creation-validation.png",
+            ".impeccable/review/pixel-light-creation-date-picker.png",
+            ".impeccable/review/pixel-light-creation-time-picker.png",
+            ".impeccable/review/pixel-light-creation-filled.png",
+            ".impeccable/review/pixel-light-creation-success.png",
+            ".impeccable/review/pixel-light-creation-list.png",
+            ".impeccable/review/pixel-light-creation-restarted.png",
+            ".impeccable/review/pixel-light-creation-details.png",
+            ".impeccable/review/pixel-light-creation-search.png",
+            ".impeccable/review/pixel-dark-large-creation-form.png",
+            ".impeccable/review/pixel-dark-large-creation-validation.png",
+            ".impeccable/review/pixel-dark-large-creation-date-picker.png",
+            ".impeccable/review/pixel-dark-large-creation-time-picker.png"
+          ],
+          "logs": [
+            ".local/creation-phone-reviewed.log",
+            ".local/creation-pixel-light.log",
+            ".local/creation-reviewed-large.log",
+            ".local/creation-status-build.log",
+            ".local/creation-status-phone.log",
+            ".local/creation-final-runtime.log"
+          ],
+          "crashObservation": "No fatal/unhandled exception or binding-error matches observed in the final app-process log inspection"
+        },
         {
           "target": "Version 0.3.0: Samsung S22 Ultra, Android 16; Pixel 7 emulator, Android 14 / API 34",
           "configurations": [
@@ -427,112 +577,110 @@
   },
   "components": [
     {
-      "name": "Primary button style",
+      "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Default XAML button style for browsing, participation, creation/save and saved confirmation; browser illustration only. Busy saves disable the form and show Saving…; no custom native visual-state tokens are implemented.",
-      "html": "<button class=\"ds-button ds-primary\">Browse</button>",
-      "css": ".ds-button{font-family:'Open Sans',sans-serif;font-size:14px;font-weight:600;min-height:48px;min-width:48px;padding:12px 16px;border:0;border-radius:12px;cursor:pointer}.ds-button:hover{filter:brightness(.97)}.ds-button:focus-visible{outline:2px solid #17624F;outline-offset:3px}.ds-button:active{filter:brightness(.92)}.ds-primary{background:#17624F;color:#fff}"
+      "description": "Browser illustration of the MAUI action.",
+      "html": "<button class=\"ds-action\">Create activity</button>",
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#526B58;color:#FFFFFF}"
     },
     {
-      "name": "Secondary action",
+      "name": "Secondary button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary colors and shared BaseButton geometry for category/list navigation, details and city-map actions; browser illustration only.",
-      "html": "<button class=\"ds-button ds-secondary-button\">Restaurants</button>",
-      "css": ".ds-button{font-family:'Open Sans',sans-serif;font-size:14px;font-weight:600;min-height:48px;min-width:48px;padding:12px 16px;border:0;border-radius:12px;cursor:pointer}.ds-button:hover{filter:brightness(.97)}.ds-button:focus-visible{outline:2px solid #17624F;outline-offset:3px}.ds-button:active{filter:brightness(.92)}.ds-secondary-button{background:#E4EDE3;color:#17624F}"
+      "description": "Browser illustration of the MAUI action.",
+      "html": "<button class=\"ds-action\">My activities</button>",
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#E6EBE3;color:#526B58}"
     },
     {
-      "name": "Inverse introduction action",
+      "name": "Dark secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary-dark",
+      "description": "Browser illustration of the MAUI action.",
+      "html": "<button class=\"ds-action\">My activities</button>",
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#304538;color:#B1CEB4}.ds-action:focus-visible{outline-color:#B1CEB4}"
+    },
+    {
+      "name": "Inverse welcome button",
       "kind": "button",
       "refersTo": "button-inverse",
-      "description": "White action used in the green Home introduction.",
-      "html": "<div class=\"ds-intro\"><button class=\"ds-button ds-inverse\">Explore sample places</button></div>",
-      "css": ".ds-button{font-family:'Open Sans',sans-serif;font-size:14px;font-weight:600;min-height:48px;min-width:48px;padding:12px 16px;border:0;border-radius:12px;cursor:pointer}.ds-button:hover{filter:brightness(.97)}.ds-button:focus-visible{outline:2px solid #17624F;outline-offset:3px}.ds-button:active{filter:brightness(.92)}.ds-intro{background:#17624F;padding:24px;border-radius:16px}.ds-inverse{background:#fff;color:#17624F}.ds-inverse:focus-visible{outline-color:#fff}"
+      "description": "Browser illustration of the MAUI action.",
+      "html": "<div class=\"ds-welcome\"><button class=\"ds-action\">Explore sample places</button></div>",
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#FFFFFF;color:#526B58}.ds-welcome{background:#526B58;padding:24px;border-radius:16px}.ds-action:focus-visible{outline-color:#FFFFFF}"
+    },
+    {
+      "name": "Disabled button",
+      "kind": "button",
+      "refersTo": "button-disabled",
+      "description": "Browser illustration of the MAUI action.",
+      "html": "<button class=\"ds-action\" disabled>Saving…</button>",
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#E1E2DA;color:#505850}"
     },
     {
       "name": "Category picker",
       "kind": "input",
       "refersTo": "picker-container",
-      "description": "HTML select illustration of the native MAUI Picker; native popup and focus appearance are platform-owned.",
+      "description": "HTML illustration of the native category picker. Android supplies the popup and its states.",
       "html": "<div class=\"ds-picker-card\"><select class=\"ds-picker\" aria-label=\"Filter sample places by category\"><option>All</option><option>Restaurants</option><option>Barbershops</option><option>Clothing stores</option></select></div>",
-      "css": ".ds-picker-card{background:#fff;border-radius:16px;padding:4px 16px}.ds-picker{font-family:'Open Sans',sans-serif;font-size:16px;min-height:48px;width:100%;background:transparent;color:#182D25;border:0}.ds-picker:hover{background:#F7F8F3}.ds-picker:focus-visible{outline:2px solid #17624F;outline-offset:2px}"
+      "css": ".ds-picker-card{background:#FFFFFF;border:1px solid #D9DED4;border-radius:16px;padding:0 12px}.ds-picker{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;min-height:48px;width:100%;background:transparent;color:#29352D;border:0}.ds-picker:hover{background:#F6F4ED}.ds-picker:focus-visible{outline:2px solid #526B58;outline-offset:2px}"
     },
     {
-      "name": "Place card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Fictional place hierarchy. Native cards open details by tap or a secondary View details button; this browser illustration shows the content hierarchy only.",
-      "html": "<article class=\"ds-card\"><h3 class=\"ds-title\">Sample place</h3><p class=\"ds-secondary\">Restaurants</p><p class=\"ds-body\">An example place to explore.</p><p class=\"ds-secondary\">Demonstration city</p><p class=\"ds-secondary\">Fictional place · demonstration only</p></article>",
-      "css": ".ds-card{font-family:'Open Sans',sans-serif;color:#182D25;background:#fff;border-radius:16px;padding:20px;max-width:420px}.ds-title{font-size:18px;font-weight:600;margin:0 0 8px}.ds-body{font-size:15px;margin:8px 0}.ds-secondary{font-size:14px;color:#52645A;margin:8px 0}"
+      "name": "Creation text field",
+      "kind": "input",
+      "description": "Browser illustration of a persistent form label and native Entry.",
+      "html": "<label class=\"ds-field\"><span>Activity name</span><input class=\"ds-entry\" placeholder=\"For example, an evening walk\" maxlength=\"100\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:4px;max-width:420px;color:#29352D;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600}.ds-entry{min-height:48px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;color:#29352D;background:transparent;border:0;border-bottom:1px solid currentColor}.ds-entry::placeholder{color:#505850}.ds-entry:hover{background:#F6F4ED}.ds-entry:focus-visible{outline:2px solid #526B58;outline-offset:2px}"
     },
     {
-      "name": "Activity card",
+      "name": "Sample activity card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Fictional activity hierarchy with local participation and no real booking. Personal-plan cards reuse this surface but show only name, schedule, location, device-only ownership and View details; sample category, kind, attendance and participation rows are hidden. My activities combines personal plans and joined samples. Browser illustration only.",
-      "html": "<article class=\"ds-card\"><h3 class=\"ds-title\">Sample activity</h3><p class=\"ds-secondary\">Social activity</p><p class=\"ds-schedule\">Example day and time</p><p class=\"ds-body\">Example meeting place</p><p class=\"ds-secondary\">Fictional activity · no real booking</p></article>",
-      "css": ".ds-card{font-family:'Open Sans',sans-serif;color:#182D25;background:#fff;border-radius:16px;padding:20px;max-width:420px}.ds-title{font-size:18px;font-weight:600;margin:0 0 8px}.ds-body{font-size:15px;margin:8px 0}.ds-secondary{font-size:14px;color:#52645A;margin:8px 0}.ds-schedule{font-size:15px;font-weight:600;margin:8px 0}"
+      "description": "A fictional activity with a schedule, location, local join state and details action.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-title\">Coffee &amp; conversation</h3><p class=\"ds-meta\">Sample · Social meetup</p><p class=\"ds-schedule\">Example Friday · 16:00</p><p>Example meeting place</p><p class=\"ds-info\">Fictional attendance</p><p class=\"ds-meta\">You haven’t joined on this device</p><button class=\"ds-action\">View details</button></article>",
+      "css": ".ds-action{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;box-sizing:border-box;min-height:48px;min-width:48px;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}.ds-action:not(:disabled):hover{filter:brightness(.97)}.ds-action:focus-visible{outline:2px solid #526B58;outline-offset:3px}.ds-action:not(:disabled):active{filter:brightness(.92)}.ds-action{background:#E6EBE3;color:#526B58}.ds-card{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#29352D;background:#FFFFFF;border:1px solid #D9DED4;border-radius:16px;padding:16px;max-width:420px}.ds-card p{margin:4px 0}.ds-title{font-size:18px;font-weight:600;margin:0}.ds-meta,.ds-info{font-size:14px;color:#505850}.ds-info{color:#436C79}.ds-schedule{font-weight:600}"
     },
     {
       "name": "Sample notice",
       "kind": "custom",
       "refersTo": "sample-notice",
-      "description": "Content disclosure on browsing and sample detail screens; sample search cards retain fictional labels. Personal-plan details instead explain device-only storage and no publishing or sharing.",
-      "html": "<aside class=\"ds-notice\">Demo only. Places, activities and attendance are fictional. Nothing here is a verified listing or offer.</aside>",
-      "css": ".ds-notice{font-family:'Open Sans',sans-serif;font-size:13px;background:#E4EDE3;color:#182D25;padding:14px;border-radius:12px;max-width:450px}"
+      "description": "The sand notice uses explicit fictional-content wording.",
+      "html": "<aside class=\"ds-notice\">Fictional demo content. No verified listings, offers or attendance.</aside>",
+      "css": ".ds-notice{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;background:#E7D0AA;color:#29352D;padding:12px;border-radius:12px;max-width:450px}"
     },
     {
       "name": "Four-tab navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Browser illustration of top-level Shell destinations. Search, detail, My activities and Create activity routes use a native title and Back bar with tabs hidden. Activities and My activities open creation. Runtime evidence is under extensions.evidence; browser metrics remain illustrative.",
+      "description": "Browser illustration of four native Shell tabs. Android owns native tab sizing and states.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><button class=\"ds-tab\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 12 3l9 8v10h-6v-7H9v7H3Z\"/></g></svg><span>Home</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m16 8-3 5-5 3 3-5Z\"/></g></svg><span>Discover</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2\"/></g></svg><span>Activities</span></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/></g></svg><span>Profile</span></button></nav>",
-      "css": ".ds-nav{display:flex;background:#fff;max-width:500px}.ds-tab{flex:1;display:flex;align-items:center;gap:4px;flex-direction:column;padding:12px 4px;font-family:'Open Sans',sans-serif;font-size:12px;color:#52645A;background:transparent;border:0;cursor:pointer}.ds-tab[aria-current]{color:#17624F}.ds-tab:hover{background:#F7F8F3}.ds-tab:focus-visible{outline:2px solid #17624F;outline-offset:-2px}.ds-tab:active{background:#E4EDE3}"
-    },
-    {
-      "name": "Creation text field",
-      "kind": "input",
-      "description": "Illustration of the native Entry using existing input typography and semantic colors, with a persistent semibold body label. Native form also uses platform DatePicker and TimePicker; browser input geometry and focus feedback are illustrative.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Activity name</span><input class=\"ds-entry\" placeholder=\"For example, an evening walk\" maxlength=\"100\"></label>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:4px;max-width:420px;color:#182D25;font-family:\"Open Sans\",sans-serif}.ds-field-label{font-size:15px;font-weight:600}.ds-entry{min-height:48px;font-family:\"Open Sans\",sans-serif;font-size:16px;color:#182D25;background:transparent;border:0;border-bottom:1px solid currentColor}.ds-entry::placeholder{color:#52645A}.ds-entry:hover{background:#F7F8F3}.ds-entry:focus-visible{outline:2px solid #17624F;outline-offset:2px}"
-    },
-    {
-      "name": "Personal activity card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Personal-plan card content after the finish-review simplification. Reuses the incumbent card and secondary button; no sample attendance or participation rows. Browser illustration only.",
-      "html": "<article class=\"ds-personal-card\"><h3 class=\"ds-personal-title\">Evening walk</h3><p class=\"ds-personal-schedule\">Example saved date · 18:00</p><p class=\"ds-personal-body\">Your meeting location</p><p class=\"ds-personal-note\">Your activity · saved only on this device</p><button class=\"ds-personal-action\">View details</button></article>",
-      "css": ".ds-personal-card{font-family:\"Open Sans\",sans-serif;color:#182D25;background:#fff;border-radius:16px;padding:20px;max-width:420px}.ds-personal-title{font-size:18px;font-weight:600;margin:0 0 8px}.ds-personal-schedule{font-size:15px;font-weight:600;margin:8px 0}.ds-personal-body{font-size:15px;margin:8px 0}.ds-personal-note{font-size:14px;color:#52645A;margin:8px 0}.ds-personal-action{font-family:\"Open Sans\",sans-serif;font-size:14px;font-weight:600;min-height:48px;min-width:48px;padding:12px 16px;border:0;border-radius:12px;background:#E4EDE3;color:#17624F;cursor:pointer}.ds-personal-action:hover{filter:brightness(.97)}.ds-personal-action:focus-visible{outline:2px solid #17624F;outline-offset:3px}.ds-personal-action:active{filter:brightness(.92)}"
+      "css": ".ds-nav{display:flex;background:#fff;max-width:500px}.ds-tab{flex:1;display:flex;align-items:center;gap:4px;flex-direction:column;padding:12px 4px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:#61747A;background:transparent;border:0;cursor:pointer}.ds-tab[aria-current]{color:#526B58}.ds-tab:hover{background:#F6F4ED}.ds-tab:focus-visible{outline:2px solid #526B58;outline-offset:-2px}.ds-tab:active{background:#E6EBE3}"
     }
   ],
   "narrative": {
     "northStar": "A familiar city welcome",
-    "overview": "CrewHop uses the owner's requested Wolt-inspired browsing clarity with its own deep green identity. Off-white pages, readable white cards and plain language support a small Android phone prototype. The metaphor above is descriptive shorthand for the implemented direction, not a separately approved brand concept.\n\nThe interface makes fictional content explicit and distinguishes personal plans saved on this device. Local catalog search, place and activity details, category selection, external demo-city maps, local join/leave, My activities and personal activity creation have working controls. Activities and Profile open My activities; Activities and My activities open Create activity. Deals, accounts, personal profiles, friends and activity history remain explanatory planned content. Search, details, local participation and creation extend the existing visual system without changing branding. This document captures source evidence in `Resources/Styles`, `Views`, `Controls`, `AppShell.xaml` and the font registrations in `MauiProgram.cs`; `docs/search-details-direction.md`, `docs/participation-direction.md` and `docs/create-activity-direction.md` record the extension directions.",
+    "overview": "CrewHop gives students and newcomers a clear way to explore a city and save plans. Cream pages, white cards and forest green actions carry the approved 10 November 2026 identity. The supplied CrewHop artwork stays on white so its colors and proportions hold in either theme.\n\nThe app uses native Android controls, a single scrolling column and a compact text hierarchy. Fictional content is identified next to the places and activities it describes.",
     "keyCharacteristics": [
-      "Deep green actions and calm neutral surfaces.",
-      "Open Sans headings with a compact, readable hierarchy.",
-      "Rounded cards, generous page gutters and a single scrolling column.",
-      "Four native tabs and clearly labeled fictional content."
+      "Forest actions, cream pages and sand notices.",
+      "Plus Jakarta Sans headings and regular body text.",
+      "Flat, rounded surfaces with a visible card outline.",
+      "Four native tabs with labeled destinations."
     ],
     "rules": [
       {
         "name": "The Sample Clarity Rule",
-        "body": "Keep sample notices and fictional labels readable alongside the content they qualify.",
+        "body": "Put the fictional label beside the sample content it describes. Keep the device-only label with personal plans.",
         "section": "colors"
       }
     ],
     "dos": [
-      "Do reuse the existing theme-aware resources and shared card styles.",
-      "Do preserve the distinction between working controls and explanatory planned content.",
-      "Do keep fictional-content labels near sample places and activities.",
-      "Do repeat Android light/dark and text-scaling checks after changes, and verify touch targets on physical hardware."
+      "Do use the shared theme-aware colors, text styles and card outlines.",
+      "Do keep the original CrewHop logo on white and use aspect-fit sizing.",
+      "Do let labels wrap and actions stay reachable when Android text size increases."
     ],
     "donts": [
-      "Don't copy Wolt branding or assets.",
-      "Don't present demonstration content as verified listings, live events or available offers.",
-      "Don't invent shadows, motion, responsive breakpoints or interaction states as existing tokens.",
-      "Don't treat sidecar browser previews as evidence of native rendering."
+      "Don't use sample attendance, listings or deals as real-world claims.",
+      "Don't recolor, crop or redraw the approved logo.",
+      "Don't use browser previews as evidence of Android rendering."
     ]
   }
 }
