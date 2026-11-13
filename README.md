@@ -14,7 +14,7 @@ Repository: [ZekiAMK/crewhop](https://github.com/ZekiAMK/crewhop) (private). Loc
 
 ## Current scope
 
-Version **0.7.0** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
+Version **0.7.1** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
 
 Aarhus is the initial city, independently of the phone’s physical location. Five real venues have verified addresses, coordinates and source links in `Services/SampleCatalog.cs`. Built-in activities, times, attendance and the promotion remain fictional; no venue partnership is implied. Your activities stay on this device.
 
@@ -28,6 +28,8 @@ Aarhus is the initial city, independently of the phone’s physical location. Fi
 | Profile | My activities entry and account/friends/settings preview | Authentication, profile management, privacy controls |
 
 No backend, account, messaging, notifications, GPS tracking, paid API or business integration is configured. The student offer is fictional and cannot be redeemed. Joined IDs and created plans remain in separate app-private JSON files. The embedded map uses Mapsui.Maui 5.1.0 and OpenStreetMap street tiles, with attribution, an application User-Agent and disk caching. Browsing Aarhus needs no location permission, API key or billing account. See [map configuration and limits](docs/maps-and-splash-assessment.md).
+
+The map frames located results on entry and when search or category filters change. Ordinary refreshes and Map/List switching preserve manual exploration. Counts distinguish mapped records from distinct locations; the location picker makes coincident places and activities individually accessible. Plans without coordinates stay in List view with a clear label. The built-in catalog contains nine mapped records at five locations; saved plans can add more.
 
 ## Create your own activity
 
@@ -99,6 +101,16 @@ Use your own device serial from `adb devices`. Keep `AndroidUseAssemblyStore=fal
 
 Android is the only enabled target. The template's iOS, Mac Catalyst and Windows platform files remain as starting points, but those targets are disabled and untested. iOS work would require a compatible Mac setup.
 
+Run the console-based regression checks from the repository root:
+
+```powershell
+dotnet run --project tests/CatalogChecks/CatalogChecks.csproj
+dotnet run --project tests/MapTileChecks/MapTileChecks.csproj
+dotnet run --project tests/MapViewportChecks/MapViewportChecks.csproj
+```
+
+The viewport checks use the same Mapsui version as the app to exercise framing after panning, overlapping coordinates, different canvas sizes and marker clearance around zoom controls. They complement physical-device checks of native layout, gestures and navigation.
+
 ## Project structure
 
 ```text
@@ -137,6 +149,8 @@ The sample catalog is intentionally small and in memory; joined activity IDs and
 The next phase should agree a small end-to-end user journey and its acceptance criteria before choosing data storage, authentication or providers. Moderation, privacy and real listing provenance need design decisions before adding user or business content.
 
 Version **0.7.0 (code 8)** passed the ARM64 Android build with zero warnings/errors, 118 catalog/persistence/map-result checks and 15 tile-source checks on 13 November 2026. The S22 Ultra passed embedded street-map loading, marker/overlap selection, zoom controls and panning, search/category/Map–List consistency, details, join/leave restarts, and creation using both known places and manual coordinates. Offline cached tiles, uncached failure, List fallback and online Retry recovery also passed. The final APK received focused normal/130% text and navigation checks after a panel-only change that keeps **Open details** visible; the broad functional pass used the preceding build with the same data/map logic. Original saved files matched byte for byte, phone settings were restored, and no CrewHop crashes were observed. Physical pinch gestures were not automated.
+
+Version **0.7.1 (code 9)** fixes filters retaining an offscreen camera, markers partly hidden by zoom controls, and Back navigation replaying the original category. The ARM64 Android build passed with zero warnings/errors, alongside 123 catalog checks, 35 Mapsui viewport checks and 15 tile-source checks. The final APK passed the S22 Ultra category sweep, pan/zoom followed by filtering, Map/List synchronization, overlapping-record details, Back navigation and restart checks on 13 November 2026. Search-to-map entry, fresh place/activity focus links and keyboard dismissal when opening Map also passed. Saved JSON files matched the pre-update copies byte for byte, and checked phone settings were unchanged. Zoom buttons and drag gestures were tested; physical pinch gestures were not automated.
 
 ## Working together
 
