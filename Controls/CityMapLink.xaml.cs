@@ -2,6 +2,10 @@ namespace CrewHop.Controls;
 
 public partial class CityMapLink : ContentView
 {
+    public static readonly BindableProperty FocusKeyProperty = BindableProperty.Create(nameof(FocusKey), typeof(string), typeof(CityMapLink), "");
+    public static readonly BindableProperty CategoryProperty = BindableProperty.Create(nameof(Category), typeof(string), typeof(CityMapLink), "All");
+    public string FocusKey { get => (string)GetValue(FocusKeyProperty); set => SetValue(FocusKeyProperty, value); }
+    public string Category { get => (string)GetValue(CategoryProperty); set => SetValue(CategoryProperty, value); }
     public CityMapLink()
     {
         InitializeComponent();
@@ -13,9 +17,8 @@ public partial class CityMapLink : ContentView
         MapError.IsVisible = false;
         try
         {
-            // Search for the real demo city, never a fictional venue or the user's location.
-            var city = new Placemark { Locality = "Sønderborg", CountryName = "Denmark" };
-            MapError.IsVisible = !await Map.Default.TryOpenAsync(city, new MapLaunchOptions { Name = "Sønderborg, Denmark" });
+            // These routes stay inside CrewHop and retain the selected catalog record.
+            await Shell.Current.GoToAsync($"city-map?category={Uri.EscapeDataString(Category)}&focus={Uri.EscapeDataString(FocusKey)}");
         }
         catch (Exception ex)
         {

@@ -15,8 +15,8 @@
     <Description>CrewHop: discover places, find activities and make plans together. An SDU Experts in Teams Android prototype.</Description>
     <!-- Keep the installed package identity so renaming preserves saved phone data. -->
     <ApplicationId>dk.citylink.studentprototype</ApplicationId>
-    <ApplicationDisplayVersion>0.6.0</ApplicationDisplayVersion>
-    <ApplicationVersion>7</ApplicationVersion>
+    <ApplicationDisplayVersion>0.7.0</ApplicationDisplayVersion>
+    <ApplicationVersion>8</ApplicationVersion>
     <SupportedOSPlatformVersion>21.0</SupportedOSPlatformVersion>
   </PropertyGroup>
   <ItemGroup>
@@ -32,5 +32,6 @@
     <Compile Remove="tests/**/*.cs" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+    <PackageReference Include="Mapsui.Maui" Version="5.1.0" />
   </ItemGroup>
 </Project>

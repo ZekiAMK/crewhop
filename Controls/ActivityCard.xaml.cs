@@ -17,4 +17,12 @@ public partial class ActivityCard : ContentView
         try { await Shell.Current.GoToAsync($"activity-details?id={Uri.EscapeDataString(activity.Id)}"); }
         finally { opening = false; }
     }
+
+    private async void OnShowMap(object? sender, EventArgs e)
+    {
+        if (opening || BindingContext is not Models.Activity activity) return;
+        opening = true;
+        try { await Shell.Current.GoToAsync($"city-map?focus={Uri.EscapeDataString("activity:" + activity.Id)}"); }
+        finally { opening = false; }
+    }
 }

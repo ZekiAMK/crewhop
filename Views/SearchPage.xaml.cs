@@ -34,6 +34,12 @@ public partial class SearchPage : ContentPage
 
     private async void OnRetryLoad(object? sender, EventArgs e) => await LoadCreatedAsync();
 
+    private async void OnMapResults(object? sender, EventArgs e)
+    {
+        await CatalogSearchBar.HideSoftInputAsync(CancellationToken.None);
+        await Shell.Current.GoToAsync($"city-map?query={Uri.EscapeDataString(viewModel.Query)}");
+    }
+
     private async void OnSearchSubmitted(object? sender, EventArgs e)
     {
         // Keep focus in the search field: moving it during Enter can activate a result.

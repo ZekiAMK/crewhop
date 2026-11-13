@@ -6,7 +6,8 @@
         <VerticalStackLayout Spacing="8">
             <Label Text="Places &amp; activities" Style="{StaticResource Title}" />
             <SearchBar x:Name="CatalogSearchBar" Placeholder="Try coffee, lunch or football" Text="{Binding Query, Mode=TwoWay}"
-                       SearchButtonPressed="OnSearchSubmitted" AutomationId="CatalogSearchInput" SemanticProperties.Description="Search sample places and activities" />
+                       SearchButtonPressed="OnSearchSubmitted" AutomationId="CatalogSearchInput" SemanticProperties.Description="Search places and activities" />
+            <Button Text="Map results" Clicked="OnMapResults" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
             <Label Text="{Binding ResultsSummary}" Style="{StaticResource Secondary}" />
             <Label x:Name="LoadError" IsVisible="False" />
             <Button x:Name="RetryLoad" Text="Try loading again" IsVisible="False" Clicked="OnRetryLoad" />
@@ -15,7 +16,7 @@
             <VerticalStackLayout Spacing="12">
                 <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12" Padding="0,12">
                     <Label Text="No matches yet" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Try a name, category or location, such as coffee or lunch. Search includes fictional samples and your saved activities." />
+                    <Label Text="Try a name, category or location. Search includes Aarhus places, demo activities and your saved plans." />
                     <Button Text="Clear search" Clicked="OnClearSearch" HorizontalOptions="Start" />
                 </VerticalStackLayout>
                 <VerticalStackLayout IsVisible="{Binding HasPlaces}" Spacing="12">

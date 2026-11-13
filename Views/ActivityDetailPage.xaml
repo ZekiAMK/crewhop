@@ -40,10 +40,9 @@
                     <Label Text="About this activity" Style="{StaticResource SectionTitle}" />
                     <Label Text="{Binding Activity.Description}" />
                 </VerticalStackLayout>
-                <VerticalStackLayout IsVisible="{Binding Activity.IsSample}" Spacing="6">
+                <VerticalStackLayout IsVisible="{Binding Activity.HasCoordinates}" Spacing="6">
                     <Label Text="City map" Style="{StaticResource SectionTitle}" />
-                    <Label Text="The fictional meeting place has no map pin." Style="{StaticResource Secondary}" />
-                    <controls:CityMapLink />
+                    <controls:CityMapLink FocusKey="{Binding Activity.Id, StringFormat='activity:{0}'}" />
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </VerticalStackLayout>

@@ -6,13 +6,14 @@
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
             <VerticalStackLayout IsVisible="{Binding IsMissing}" Spacing="8">
                 <Label Text="Place not found" Style="{StaticResource Title}" />
-                <Label Text="This sample is no longer available. Go back and choose another place." />
+                <Label Text="This place is no longer available. Go back and choose another place." />
             </VerticalStackLayout>
             <VerticalStackLayout IsVisible="{Binding IsAvailable}" Spacing="12">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="{Binding Place.Name}" Style="{StaticResource Title}" />
                     <Label Text="{Binding Place.Category}" Style="{StaticResource Secondary}" />
-                    <Label Text="{Binding Place.Area, StringFormat='{0} · fictional place'}" Style="{StaticResource InfoLabel}" />
+                    <Label Text="{Binding Place.Area}" Style="{StaticResource InfoLabel}" />
+                    <Label Text="{Binding Place.ContentNotice}" Style="{StaticResource Secondary}" FontSize="12" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4">
                     <Label Text="About this place" Style="{StaticResource SectionTitle}" />
@@ -29,8 +30,8 @@
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Location" Style="{StaticResource SectionTitle}" />
-                    <Label Text="The city map shows Sønderborg. This fictional place has no map pin." Style="{StaticResource Secondary}" />
-                    <controls:CityMapLink />
+                    <Label Text="{Binding Place.Address}" Style="{StaticResource Secondary}" />
+                    <controls:CityMapLink FocusKey="{Binding Place.Id, StringFormat='place:{0}'}" IsVisible="{Binding Place.HasCoordinates}" />
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </VerticalStackLayout>

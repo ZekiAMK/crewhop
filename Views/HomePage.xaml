@@ -5,12 +5,12 @@
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <controls:BrandHeader />
-            <Label Text="{Binding City, StringFormat='{0} · demo city'}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding City}" Style="{StaticResource Secondary}" />
             <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Make yourself at home." FontSize="28" FontFamily="JakartaBold" TextColor="White" SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="Explore places and find activities in Sønderborg." TextColor="White" />
-                    <Button Text="Explore sample places" Clicked="OnDiscoverClicked" BackgroundColor="White" TextColor="{StaticResource Primary}" HorizontalOptions="Start" Margin="0,8,0,0" />
+                    <Label Text="{Binding Introduction}" TextColor="White" />
+                    <Button Text="Explore places" Clicked="OnDiscoverClicked" BackgroundColor="White" TextColor="{StaticResource Primary}" HorizontalOptions="Start" Margin="0,8,0,0" />
                 </VerticalStackLayout>
             </Border>
             <controls:SampleNotice />
@@ -25,7 +25,7 @@
             <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Places}">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>
-            <Button Text="Browse all sample places" Style="{StaticResource SecondaryButton}" Clicked="OnDiscoverClicked" />
+            <Button Text="Browse all places" Style="{StaticResource SecondaryButton}" Clicked="OnDiscoverClicked" />
             <Label Text="Sample activities" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>

@@ -5,12 +5,23 @@ namespace CrewHop.Views;
 public partial class DiscoverPage : ContentPage, IQueryAttributable
 {
     private readonly DiscoverViewModel viewModel;
+    private readonly Services.CreatedActivities created;
 
-    public DiscoverPage(DiscoverViewModel viewModel)
+    public DiscoverPage(DiscoverViewModel viewModel, Services.CreatedActivities created)
     {
         InitializeComponent();
         this.viewModel = viewModel;
+        this.created = created;
         BindingContext = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        var error = await created.LoadAsync();
+        LoadError.Text = error;
+        LoadError.IsVisible = error is not null;
+        viewModel.Refresh();
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)

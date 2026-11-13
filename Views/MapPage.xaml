@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:controls="clr-namespace:CrewHop.Controls"
+             x:Class="CrewHop.Views.MapPage" x:DataType="vm:MapPageViewModel" Title="{Binding City}"
+             Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="6" Padding="12,4,12,8">
+        <VerticalStackLayout Spacing="4">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                <Label Text="Explore" FontFamily="JakartaBold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Map" Clicked="OnMapClicked" Style="{StaticResource SecondaryButton}" AutomationId="MapViewButton">
+                    <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding IsMap}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="TextColor" Value="White" />
+                    </DataTrigger></Button.Triggers>
+                </Button>
+                <Button Grid.Column="2" Text="List" Clicked="OnListClicked" Style="{StaticResource SecondaryButton}" AutomationId="MapListButton">
+                    <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding IsList}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" /><Setter Property="TextColor" Value="White" />
+                    </DataTrigger></Button.Triggers>
+                </Button>
+            </Grid>
+            <SearchBar x:Name="MapSearch" Text="{Binding Query, Mode=TwoWay}" Placeholder="Search places &amp; activities"
+                       SearchButtonPressed="OnSearchSubmitted" AutomationId="MapSearchInput" />
+            <Picker Title="Category" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" AutomationId="MapCategoryPicker" />
+            <Label Text="{Binding Summary}" FontSize="12" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding UnmappedNotice}" IsVisible="{Binding HasUnmapped}" FontSize="12" Style="{StaticResource Secondary}" />
+            <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" FontSize="12" />
+            <Button x:Name="RetryLoad" Text="Reload saved plans" IsVisible="False" Clicked="OnRetryLoad" />
+        </VerticalStackLayout>
+        <!-- A dedicated grid gives the native map ownership of pan/pinch gestures; it is never inside a ScrollView. -->
+        <Grid x:Name="MapHost" Grid.Row="1" IsVisible="{Binding IsMap}">
+            <VerticalStackLayout x:Name="MapSetupNotice" VerticalOptions="Center" Padding="16" Spacing="8">
+                <Label x:Name="MapSetupText" Text="Preparing the city map…" />
+                <Button Text="Retry map" Clicked="OnRetryMap" />
+            </VerticalStackLayout>
+        </Grid>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Results}" IsVisible="{Binding IsList}" SelectionMode="None" AutomationId="MapResultList">
+            <CollectionView.EmptyView><Label Text="No matches. Clear the search or choose another category." Padding="12" /></CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:MapResult">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                            <Label Text="{Binding Category}" Style="{StaticResource Secondary}" />
+                            <Label Text="{Binding Location}" FontSize="14" />
+                            <Label Text="{Binding Description}" FontSize="13" />
+                            <Label Text="{Binding Notice}" FontSize="12" Style="{StaticResource InfoLabel}" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="Details" Clicked="OnResultDetails" Style="{StaticResource SecondaryButton}" />
+                                <Button Text="Show on map" IsVisible="{Binding HasCoordinates}" Clicked="OnResultMap" Style="{StaticResource SecondaryButton}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="10" IsVisible="{Binding HasSelection}">
+            <ScrollView MaximumHeightRequest="280">
+            <VerticalStackLayout Spacing="3">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Selected location" Style="{StaticResource Secondary}" FontSize="12" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="Close" Clicked="OnCloseSelection" Style="{StaticResource SecondaryButton}" Padding="8,0" HeightRequest="36" MinimumHeightRequest="36" />
+                </Grid>
+                <Picker Title="At this location" ItemsSource="{Binding SelectionGroup}" ItemDisplayBinding="{Binding Name, x:DataType=vm:MapResult}"
+                        SelectedItem="{Binding Selected, Mode=TwoWay}" IsVisible="{Binding HasMultipleAtLocation}" AutomationId="MapLocationChoices" />
+                <Label Text="{Binding Selected.Name}" FontFamily="JakartaBold" FontSize="17">
+                    <Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding HasMultipleAtLocation}" Value="True"><Setter Property="IsVisible" Value="False" /></DataTrigger></Label.Triggers>
+                </Label>
+                <Label Text="{Binding Selected.Category}" FontSize="12" Style="{StaticResource Secondary}" />
+                <Label Text="{Binding Selected.Location}" FontSize="13" MaxLines="2" />
+                <Label Text="{Binding Selected.Description}" FontSize="12" MaxLines="2" />
+                <Label Text="{Binding Selected.Notice}" FontSize="12" Style="{StaticResource InfoLabel}" />
+                <Label Text="{Binding Selected.PromotionText}" IsVisible="{Binding Selected.HasPromotion}" FontSize="12" />
+                <Button Text="Open details" Clicked="OnSelectedDetails" AutomationId="MapDetailsButton" />
+            </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

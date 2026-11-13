@@ -2,6 +2,7 @@ using CrewHop.Services;
 using CrewHop.ViewModels;
 using CrewHop.Views;
 using Microsoft.Extensions.Logging;
+using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace CrewHop;
 
@@ -10,7 +11,7 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
-        builder.UseMauiApp<App>().ConfigureFonts(fonts =>
+        builder.UseMauiApp<App>().UseSkiaSharp().ConfigureFonts(fonts =>
         {
             // Static instances keep the approved weights predictable in Android native controls.
             fonts.AddFont("PlusJakartaSans-Regular.ttf", "JakartaRegular");
@@ -31,6 +32,8 @@ public static class MauiProgram
         builder.Services.AddTransient<MyActivitiesViewModel>();
         builder.Services.AddTransient<MyActivitiesPage>();
         builder.Services.AddSingleton<CatalogSearch>();
+        builder.Services.AddTransient<MapPageViewModel>();
+        builder.Services.AddTransient<MapPage>();
         builder.Services.AddTransient<SearchViewModel>();
         builder.Services.AddTransient<PlaceDetailViewModel>();
         builder.Services.AddTransient<ActivityDetailViewModel>();

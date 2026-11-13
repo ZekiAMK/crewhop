@@ -17,8 +17,11 @@
                 <Label Text="{Binding ParticipationLabel}" Style="{StaticResource Secondary}" />
             </VerticalStackLayout>
             <Label Text="{Binding ContentNotice}" IsVisible="{Binding IsCreatedByYou}" Style="{StaticResource Secondary}" />
+            <HorizontalStackLayout Spacing="8">
             <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
                     SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
+                <Button Text="Show on map" Clicked="OnShowMap" IsVisible="{Binding HasCoordinates}" Style="{StaticResource SecondaryButton}" />
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </Border>
 </ContentView>

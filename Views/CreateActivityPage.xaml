@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:CrewHop.ViewModels" x:Class="CrewHop.Views.CreateActivityPage" x:DataType="vm:CreateActivityViewModel"
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Views.CreateActivityPage" x:DataType="vm:CreateActivityViewModel"
              Title="Create activity" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
     <ScrollView x:Name="FormScroll">
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
@@ -21,7 +21,18 @@
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4">
                     <Label Text="Meeting location" FontFamily="JakartaSemibold" />
-                    <Entry x:Name="LocationEntry" Text="{Binding Location}" Placeholder="A place or address to meet" MaxLength="200" AutomationId="ActivityLocationInput" SemanticProperties.Description="Meeting location" ReturnType="Done" />
+                    <Picker Title="Choose a known Aarhus place (optional)" ItemsSource="{Binding KnownPlaces}" ItemDisplayBinding="{Binding Name, x:DataType=models:Place}"
+                            SelectedItem="{Binding SelectedPlace, Mode=TwoWay}" AutomationId="ActivityPlacePicker" />
+                    <Button Text="Use a custom location" Clicked="OnCustomLocation" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
+                    <Entry x:Name="LocationEntry" Text="{Binding Location}" IsEnabled="{Binding IsCustomLocation}" Placeholder="A place or address to meet" MaxLength="200" AutomationId="ActivityLocationInput" SemanticProperties.Description="Meeting location" ReturnType="Done" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="4" IsVisible="{Binding IsCustomLocation}">
+                    <Label Text="Map position (optional)" FontFamily="JakartaSemibold" />
+                    <Label Text="Enter verified decimal coordinates with a dot. Leave both empty to keep your plan in lists without a map pin." Style="{StaticResource Secondary}" FontSize="12" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Entry Text="{Binding LatitudeText}" Placeholder="Latitude, e.g. 56.153" AutomationId="ActivityLatitudeInput" SemanticProperties.Description="Latitude in decimal degrees" />
+                        <Entry Grid.Column="1" Text="{Binding LongitudeText}" Placeholder="Longitude, e.g. 10.204" AutomationId="ActivityLongitudeInput" SemanticProperties.Description="Longitude in decimal degrees" />
+                    </Grid>
                 </VerticalStackLayout>
             </VerticalStackLayout>
             <Label Text="Date and time are saved as entered." IsVisible="{Binding ShowForm}" Style="{StaticResource Secondary}" />

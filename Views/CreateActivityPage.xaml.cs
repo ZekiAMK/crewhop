@@ -22,6 +22,8 @@ public partial class CreateActivityPage : ContentPage
 
     private void OnNameCompleted(object? sender, EventArgs e) => LocationEntry.Focus();
 
+    private void OnCustomLocation(object? sender, EventArgs e) => viewModel.SelectedPlace = null;
+
     private async void OnSaveClicked(object? sender, EventArgs e)
     {
         await NameEntry.HideSoftInputAsync(CancellationToken.None);

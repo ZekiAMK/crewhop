@@ -7,20 +7,22 @@
             <controls:BrandHeader />
             <VerticalStackLayout Spacing="2">
                 <Label Text="City discovery" Style="{StaticResource Title}" />
-                <Label Text="{Binding City, StringFormat='{0} · demo city'}" Style="{StaticResource InfoLabel}" />
+                <Label Text="{Binding City}" Style="{StaticResource InfoLabel}" />
             </VerticalStackLayout>
+            <controls:CityMapLink Category="{Binding SelectedCategory}" />
+            <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
 
             <VerticalStackLayout Spacing="4">
                 <Label Text="Browse by category" Style="{StaticResource SectionTitle}" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                     <Border Style="{StaticResource Card}" Padding="12,0">
                         <Picker Title="Category" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
-                                SemanticProperties.Description="Filter sample places by category" />
+                                SemanticProperties.Description="Filter places and activities by category" />
                     </Border>
                     <Button Grid.Column="1" Text="Search" Clicked="OnSearchClicked" Style="{StaticResource SecondaryButton}" />
                 </Grid>
                 <Label Text="{Binding ResultsSummary}" Style="{StaticResource Secondary}" />
-                <Label Text="No sample places in this category. Choose another category." IsVisible="{Binding IsEmpty}" />
+                <Label Text="No results in this category. Choose another category." IsVisible="{Binding IsEmpty}" />
             </VerticalStackLayout>
 
             <VerticalStackLayout IsVisible="{Binding HasFeaturedPlaces}" Spacing="6">
@@ -41,13 +43,19 @@
                 </VerticalStackLayout>
             </VerticalStackLayout>
 
-            <controls:CityMapLink />
-
             <VerticalStackLayout IsVisible="{Binding HasOtherPlaces}" Spacing="6">
-                <Label Text="Sample places" Style="{StaticResource SectionTitle}" />
+                <Label Text="More places" Style="{StaticResource SectionTitle}" />
                 <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding OtherPlaces}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding HasActivities}" Spacing="6">
+                <Label Text="Activities" Style="{StaticResource SectionTitle}" />
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Activities}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
             </VerticalStackLayout>

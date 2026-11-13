@@ -9,6 +9,7 @@ public partial class AppShell : Shell
 		this.participation = participation;
         // These routes open pages above the current tab so Back can return to it.
         Routing.RegisterRoute("search", typeof(Views.SearchPage));
+        Routing.RegisterRoute("city-map", typeof(Views.MapPage));
         Routing.RegisterRoute("place-details", typeof(Views.PlaceDetailPage));
         Routing.RegisterRoute("activity-details", typeof(Views.ActivityDetailPage));
         Routing.RegisterRoute("my-activities", typeof(Views.MyActivitiesPage));

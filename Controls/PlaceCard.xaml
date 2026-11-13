@@ -14,9 +14,13 @@
                 </VerticalStackLayout>
             </Grid>
             <Label Text="{Binding Description}" />
-            <Label Text="{Binding Area, StringFormat='{0} · fictional place'}" Style="{StaticResource InfoLabel}" />
+            <Label Text="{Binding Area}" Style="{StaticResource InfoLabel}" />
+            <Label Text="{Binding ContentNotice}" Style="{StaticResource Secondary}" FontSize="12" />
+            <HorizontalStackLayout Spacing="8">
             <Button Text="View place" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
                     SemanticProperties.Description="{Binding Name, StringFormat='View place details for {0}'}" />
+                <Button Text="Show on map" Clicked="OnShowMap" IsVisible="{Binding HasCoordinates}" Style="{StaticResource SecondaryButton}" />
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </Border>
 </ContentView>
