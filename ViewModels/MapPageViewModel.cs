@@ -23,6 +23,7 @@ public sealed class MapResult
     public double? Latitude => Activity is not null ? Activity.Latitude : Place!.Latitude;
     public double? Longitude => Activity is not null ? Activity.Longitude : Place!.Longitude;
     public bool HasCoordinates => Activity?.HasCoordinates ?? Place!.HasCoordinates;
+    public bool IsUnmapped => !HasCoordinates;
     public string Route => (IsActivity ? "activity-details" : "place-details") + "?id=" + Uri.EscapeDataString(Id);
 }
 
@@ -34,17 +35,35 @@ public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search
     private MapResult? selected;
     public string City => catalog.City;
     public IReadOnlyList<string> Categories => catalog.Categories;
-    public string Query { get => query; set { if (query == value) return; query = value ?? ""; Refresh(); } }
+    public string Query
+    {
+        get => query;
+        set
+        {
+            var next = value ?? "";
+            if (query == next) return;
+            query = next;
+            Refresh();
+            FiltersChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
     public string SelectedCategory
     {
         get => category;
-        set { if (category == value || !Categories.Contains(value)) return; category = value; Refresh(); }
+        set
+        {
+            if (category == value || !Categories.Contains(value)) return;
+            category = value;
+            Refresh();
+            FiltersChanged?.Invoke(this, EventArgs.Empty);
+        }
     }
     public bool IsMap { get => isMap; set { isMap = value; Notify(nameof(IsMap), nameof(IsList), nameof(HasSelection)); } }
     public bool IsList => !IsMap;
     public IReadOnlyList<MapResult> Results { get; private set; } = [];
     public IReadOnlyList<MapResult> SelectionGroup { get; private set; } = [];
     public bool HasMultipleAtLocation => SelectionGroup.Count > 1;
+    public string SelectionSummary => HasMultipleAtLocation ? $"{SelectionGroup.Count} at this location" : "Selected location";
     public MapResult? Selected
     {
         get => selected;
@@ -53,7 +72,8 @@ public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search
     public bool HasSelection => IsMap && Selected is not null;
     public bool IsEmpty => Results.Count == 0;
     public int PinCount => Results.Count(r => r.HasCoordinates);
-    public string Summary => $"{Results.Count} results · {PinCount} with map positions";
+    public int MappedLocationCount => Results.Where(r => r.HasCoordinates).Select(r => (r.Latitude, r.Longitude)).Distinct().Count();
+    public string Summary => $"{Results.Count} {(Results.Count == 1 ? "result" : "results")} · {PinCount} mapped · {MappedLocationCount} {(MappedLocationCount == 1 ? "location" : "locations")}";
     public bool HasUnmapped => Results.Any(r => !r.HasCoordinates);
     public string UnmappedNotice => "Plans without coordinates are available in List view.";
 
@@ -66,7 +86,7 @@ public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search
         selected = null;
         SelectionGroup = [];
         Notify(nameof(Query), nameof(SelectedCategory), nameof(Results), nameof(Summary), nameof(IsEmpty),
-            nameof(HasUnmapped), nameof(Selected), nameof(SelectionGroup), nameof(HasMultipleAtLocation), nameof(HasSelection));
+            nameof(HasUnmapped), nameof(Selected), nameof(SelectionGroup), nameof(HasMultipleAtLocation), nameof(SelectionSummary), nameof(HasSelection));
     }
 
     public void Select(string key)
@@ -75,7 +95,7 @@ public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search
         if (item is null) return;
         // A real venue and a demo activity can share a position. Let the user select either record.
         SelectionGroup = Results.Where(r => r.HasCoordinates && r.Latitude == item.Latitude && r.Longitude == item.Longitude).ToArray();
-        Notify(nameof(SelectionGroup), nameof(HasMultipleAtLocation));
+        Notify(nameof(SelectionGroup), nameof(HasMultipleAtLocation), nameof(SelectionSummary));
         // Update Picker.ItemsSource before selecting, otherwise Android can coerce the new item to null.
         Selected = item;
     }
@@ -87,4 +107,6 @@ public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search
         foreach (var name in names) PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
     public event PropertyChangedEventHandler? PropertyChanged;
+    // User filter changes request framing; a data refresh or view switch must not undo manual exploration.
+    public event EventHandler? FiltersChanged;
 }

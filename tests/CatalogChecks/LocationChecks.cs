@@ -23,14 +23,25 @@ static class LocationChecks
         check(search.Search("", "Events & Activities").Places.Count == 0 && search.Search("", "Events & Activities").Activities.Count == 4, "Activity category excludes place markers");
         check(search.Search("Borggade 9").Places.Single().Id == "sample-barber", "Verified addresses participate in search");
         var map = new MapPageViewModel(catalog, search);
+        var fitRequests = 0;
+        map.FiltersChanged += (_, _) => fitRequests++;
         map.Refresh();
+        check(fitRequests == 0, "Refreshing map data does not request a camera reset");
         check(map.Results.Count == catalog.Places.Count + catalog.Activities.Count && map.PinCount == map.Results.Count, "Map and list share all located catalog results");
+        check(map.MappedLocationCount == 5, "Nine mapped records share five distinct catalog locations");
         map.Select("place:sample-kitchen");
         check(map.SelectionGroup.Count == 2 && map.SelectionGroup.Any(r => r.Key == "activity:coffee-conversation"), "Coincident place and activity remain individually selectable");
         map.SelectedCategory = "Barbershops";
         check(map.Selected is null && map.Results.Single().Id == "sample-barber", "Changing filters clears stale marker selection");
         map.Query = "Borggade";
         check(map.Results.Count == search.Search("Borggade", "Barbershops").Places.Count, "Map results apply the same query and category search");
+        check(fitRequests == 2, "Each category or query change requests framing once");
+        map.Query = "Borggade";
+        map.SelectedCategory = "Barbershops";
+        map.IsMap = false;
+        map.IsMap = true;
+        map.Refresh();
+        check(fitRequests == 2, "Same filters, Map/List switching and refresh preserve the user's camera");
         check(!GeoCoordinates.IsValid(double.NaN, 10) && !GeoCoordinates.IsValid(56, double.PositiveInfinity) && !GeoCoordinates.IsOptionalPairValid(56, null) && !GeoCoordinates.IsValid(90, 10) && !GeoCoordinates.IsValid(-90, 10), "Invalid, nonfinite, polar and partial coordinates are rejected");
         var directory = Path.Combine(Path.GetTempPath(), "crewhop-location-checks-" + Guid.NewGuid());
         try
@@ -47,6 +58,8 @@ static class LocationChecks
             map.Query = "";
             map.SelectedCategory = "Events & Activities";
             check(map.HasUnmapped && map.Results.Count == 5 && map.PinCount == 4, "Unmapped legacy activity remains in shared results without an invented pin");
+            check(map.Results.Single(r => r.Activity?.IsCreatedByYou == true).IsUnmapped && map.MappedLocationCount == 2,
+                "Legacy plan has a per-item unmapped state while four demo activities share two locations");
             var form = new CreateActivityViewModel(created) { Name = "Museum plan", SelectedPlace = catalog.FindPlace("aros"), Date = new DateTime(2030, 5, 2), Time = new TimeSpan(18, 0, 0) };
             check(await form.SaveAsync(new DateTime(2030, 5, 1)), "Known-place activity saves without manual coordinates");
             var saved = catalog.Created.Single(a => a.Name == "Museum plan");

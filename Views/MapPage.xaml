@@ -44,6 +44,7 @@
                             <Label Text="{Binding Location}" FontSize="14" />
                             <Label Text="{Binding Description}" FontSize="13" />
                             <Label Text="{Binding Notice}" FontSize="12" Style="{StaticResource InfoLabel}" />
+                            <Label Text="No map position · list only" IsVisible="{Binding IsUnmapped}" FontSize="12" Style="{StaticResource Secondary}" />
                             <HorizontalStackLayout Spacing="8">
                                 <Button Text="Details" Clicked="OnResultDetails" Style="{StaticResource SecondaryButton}" />
                                 <Button Text="Show on map" IsVisible="{Binding HasCoordinates}" Clicked="OnResultMap" Style="{StaticResource SecondaryButton}" />
@@ -59,7 +60,7 @@
             <ScrollView MaximumHeightRequest="210">
             <VerticalStackLayout Spacing="3">
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Selected location" Style="{StaticResource Secondary}" FontSize="12" VerticalOptions="Center" />
+                    <Label Text="{Binding SelectionSummary}" Style="{StaticResource Secondary}" FontSize="12" VerticalOptions="Center" />
                     <Button Grid.Column="1" Text="Close" Clicked="OnCloseSelection" Style="{StaticResource SecondaryButton}" Padding="8,0" HeightRequest="36" MinimumHeightRequest="36" />
                 </Grid>
                 <Picker Title="At this location" ItemsSource="{Binding SelectionGroup}" ItemDisplayBinding="{Binding Name, x:DataType=vm:MapResult}"

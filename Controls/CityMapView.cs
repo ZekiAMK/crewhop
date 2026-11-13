@@ -23,6 +23,7 @@ public sealed class CityMapView : ContentView
     private string? _selectedId;
     private bool _hasTileError;
     private bool _active = true;
+    private bool _fitPending;
     private readonly Label _statusLabel;
     private readonly ActivityIndicator _spinner;
     private readonly Button _retryButton;
@@ -43,6 +44,7 @@ public sealed class CityMapView : ContentView
         _markers.SortFeatures = features => features;
         _map = new Mapsui.Map();
         _map.Navigator.RotationLock = true;
+        _map.Navigator.ViewportChanged += (_, _) => ApplyPendingFit();
         _map.Layers.Add(_tiles);
         _map.Layers.Add(_markers);
         _map.Tapped += MapTapped;
@@ -104,6 +106,20 @@ public sealed class CityMapView : ContentView
 
     public void SetSelectedPin(string? id) { _selectedId = id; DrawPins(); }
 
+    public void FitPins()
+    {
+        _fitPending = true;
+        ApplyPendingFit();
+    }
+
+    private void ApplyPendingFit()
+    {
+        if (!_fitPending || !_active || _map.Navigator.Viewport.Width <= 0 || _map.Navigator.Viewport.Height <= 0) return;
+        // Clear before navigating: navigation itself raises ViewportChanged synchronously.
+        _fitPending = false;
+        MapViewport.Fit(_map.Navigator, _pins);
+    }
+
     public void Center(double latitude, double longitude, double resolution = 9.554628535647032)
     {
         if (!double.IsFinite(latitude) || Math.Abs(latitude) > 85.05112878 ||
@@ -117,6 +133,7 @@ public sealed class CityMapView : ContentView
     {
         var pin = _pins.FirstOrDefault(pin => pin.Id == id);
         if (pin is null) return;
+        _fitPending = false;
         SetSelectedPin(id);
         var point = SphericalMercator.FromLonLat(pin.Longitude, pin.Latitude);
         _map.Navigator.CenterOn(new MPoint(point.x, point.y));
@@ -130,7 +147,7 @@ public sealed class CityMapView : ContentView
         _map.Refresh();
     }
 
-    public void Activate() { _active = true; _tiles.Enabled = true; _map.Refresh(); }
+    public void Activate() { _active = true; _tiles.Enabled = true; ApplyPendingFit(); _map.Refresh(); }
     public void Deactivate() { _active = false; _tiles.Enabled = false; _map.AbortFetch(); }
 
     private void DrawPins()

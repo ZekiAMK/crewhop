@@ -16,6 +16,8 @@ public partial class MapPage : ContentPage, IQueryAttributable
     private bool appearing;
     private bool preparing;
     private bool navigating;
+    private bool refreshingResults;
+    private bool routeApplied;
 
     public MapPage(MapPageViewModel viewModel, CreatedActivities created, SampleCatalog catalog)
     {
@@ -25,13 +27,22 @@ public partial class MapPage : ContentPage, IQueryAttributable
         this.catalog = catalog;
         BindingContext = viewModel;
         viewModel.PropertyChanged += OnViewModelChanged;
+        viewModel.FiltersChanged += (_, _) => map?.FitPins();
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
+        // Shell replays this route's query on Back. Each map link creates a new page;
+        // apply its initial filters once so returning from details preserves exploration.
+        if (routeApplied) return;
+        routeApplied = true;
         if (query.TryGetValue("query", out var term) && term is string text) viewModel.Query = Uri.UnescapeDataString(text);
         if (query.TryGetValue("category", out var category) && category is string filter) viewModel.SelectedCategory = Uri.UnescapeDataString(filter);
-        if (query.TryGetValue("focus", out var focus) && focus is string key) focusKey = Uri.UnescapeDataString(key);
+        if (query.TryGetValue("focus", out var focus) && focus is string key)
+        {
+            var decoded = Uri.UnescapeDataString(key);
+            focusKey = string.IsNullOrWhiteSpace(decoded) ? null : decoded;
+        }
     }
 
     protected override async void OnAppearing()
@@ -58,8 +69,13 @@ public partial class MapPage : ContentPage, IQueryAttributable
         RetryLoad.IsEnabled = true;
         // Rebuild from current catalog objects after returning, retaining a selected record if it still exists.
         var selectedKey = viewModel.Selected?.Key;
-        viewModel.Refresh();
-        if (selectedKey is not null) viewModel.Select(selectedKey);
+        refreshingResults = true;
+        try
+        {
+            viewModel.Refresh();
+            if (selectedKey is not null) viewModel.Select(selectedKey);
+        }
+        finally { refreshingResults = false; }
     }
 
     private async Task PrepareMapAsync()
@@ -79,12 +95,17 @@ public partial class MapPage : ContentPage, IQueryAttributable
                 var city = catalog.CityConfiguration;
                 map.Center(city.Latitude, city.Longitude);
                 UpdatePins();
+                // Fit once on entry, unless a list/detail route explicitly asks for one located record.
+                if (!viewModel.Results.Any(r => r.Key == focusKey && r.HasCoordinates)) map.FitPins();
             }
             if (viewModel.IsMap) map.Activate(); else map.Deactivate();
             if (focusKey is not null)
             {
-                viewModel.Select(focusKey);
-                map.FocusPin(focusKey);
+                if (viewModel.Results.Any(r => r.Key == focusKey && r.HasCoordinates))
+                {
+                    viewModel.Select(focusKey);
+                    map.FocusPin(focusKey);
+                }
                 focusKey = null;
             }
         }
@@ -104,7 +125,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
         {
             map?.SetSelectedPin(viewModel.Selected?.Key);
             // Keep the selected point visible as its information panel changes the map's height.
-            if (viewModel.Selected is { HasCoordinates: true } selected) map?.FocusPin(selected.Key);
+            if (!refreshingResults && viewModel.Selected is { HasCoordinates: true } selected) map?.FocusPin(selected.Key);
         }
         if (e.PropertyName == nameof(MapPageViewModel.IsMap) && appearing)
         {
@@ -114,7 +135,13 @@ public partial class MapPage : ContentPage, IQueryAttributable
 
     private void UpdatePins() => map?.SetPins(viewModel.Results.Where(r => r.HasCoordinates)
         .Select(r => new CityMapPin(r.Key, r.Name, r.Latitude!.Value, r.Longitude!.Value, r.IsActivity)).ToArray());
-    private async void OnMapClicked(object? sender, EventArgs e) { viewModel.IsMap = true; await PrepareMapAsync(); }
+    private async void OnMapClicked(object? sender, EventArgs e)
+    {
+        // Android's keyboard can cover the canvas without changing the navigator's dimensions.
+        await MapSearch.HideSoftInputAsync(CancellationToken.None);
+        viewModel.IsMap = true;
+        await PrepareMapAsync();
+    }
     private void OnListClicked(object? sender, EventArgs e) => viewModel.IsMap = false;
     private void OnCloseSelection(object? sender, EventArgs e) => viewModel.Selected = null;
     private async void OnRetryLoad(object? sender, EventArgs e) => await LoadResultsAsync();
@@ -138,6 +165,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
     private async void OnResultMap(object? sender, EventArgs e)
     {
         if (sender is not BindableObject { BindingContext: MapResult result }) return;
+        await MapSearch.HideSoftInputAsync(CancellationToken.None);
         viewModel.IsMap = true;
         focusKey = result.Key;
         await PrepareMapAsync();
