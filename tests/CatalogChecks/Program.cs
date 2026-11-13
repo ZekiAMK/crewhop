@@ -16,12 +16,12 @@ void Check(bool condition, string description)
 foreach (var query in new string?[] { null, "", "  \t " })
 {
     var all = search.Search(query);
-    Check(all.Places.Count == 3 && all.Activities.Count == 4, "Empty search returns the full sample catalog");
+    Check(all.Places.Count == 5 && all.Activities.Count == 4, "Empty search returns the full sample catalog");
 }
-Check(search.Search("  KITCHEN  ").Places.Single().Id == "sample-kitchen", "Names ignore case and surrounding whitespace");
+Check(search.Search("  STREET  ").Places.Single().Id == "sample-kitchen", "Names ignore case and surrounding whitespace");
 Check(search.Search("restaurants").Places.Single().Id == "sample-kitchen", "Categories are searchable");
-Check(search.Search("lunch").Places.Single().Id == "sample-kitchen", "Place descriptions are searchable");
-Check(search.Search("demo shopping").Places.Single().Id == "sample-clothing", "Place areas are searchable");
+Check(search.Search("coffee break").Places.Single().Id == "sample-kitchen", "Place descriptions are searchable");
+Check(search.Search("Strøget").Places.Single().Id == "sample-clothing", "Place areas are searchable");
 Check(search.Search("coffee newcomers").Activities.Single().Id == "coffee-conversation", "Terms can match across name and description");
 Check(search.Search("quiet coursework").Activities.Single().Id == "study-company", "Activity descriptions are searchable");
 Check(search.Search("cafe").Activities.Single().Id == "coffee-conversation", "Unaccented cafe matches café");
@@ -30,7 +30,7 @@ var originalCulture = CultureInfo.CurrentCulture;
 try
 {
     CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
-    Check(search.Search("KITCHEN").Places.Single().Id == "sample-kitchen", "English sample search works under the phone's Turkish locale");
+    Check(search.Search("STREET").Places.Single().Id == "sample-kitchen", "English sample search works under the phone's Turkish locale");
 }
 finally { CultureInfo.CurrentCulture = originalCulture; }
 Check(search.Search("coffee barber").Activities.Count == 0 && search.Search("coffee barber").Places.Count == 0,
@@ -42,9 +42,9 @@ vm.PropertyChanged += (_, _) => notifications++;
 vm.Query = "zzzz-no-match";
 Check(vm.IsEmpty && !vm.HasPlaces && !vm.HasActivities && notifications == 1, "No matches updates the empty state");
 vm.Query = "coffee";
-Check(vm.HasActivities && !vm.HasPlaces && vm.ResultsSummary.Contains("1 activity"), "Groups and singular count update with results");
+Check(vm.HasActivities && vm.HasPlaces && vm.ResultsSummary.Contains("1 activity"), "Groups and singular count update with results");
 vm.Query = "";
-Check(vm.Places.Count == 3 && vm.Activities.Count == 4 && !vm.IsEmpty, "Clearing search restores both groups");
+Check(vm.Places.Count == 5 && vm.Activities.Count == 4 && !vm.IsEmpty, "Clearing search restores both groups");
 var previousNotifications = notifications;
 vm.Query = "";
 Check(notifications == previousNotifications, "An unchanged query does not refresh results");
@@ -76,7 +76,7 @@ Check(catalog.Places.Select(p => p.Id).Distinct().Count() == catalog.Places.Coun
 var discover = new DiscoverViewModel(catalog) { SelectedCategory = "Barbershops" };
 Check(discover.Places.Single().Id == "sample-barber", "Existing category filtering still works");
 discover.SelectedCategory = "All";
-Check(discover.Places.Count == 3, "Resetting the category still restores every place");
+Check(discover.Places.Count == 5, "Resetting the category still restores every place");
 Check(discover.FeaturedPlaces.Concat(discover.OtherPlaces).Select(p => p.Id).Order()
     .SequenceEqual(discover.Places.Select(p => p.Id).Order()), "Featured and other sections contain every place exactly once");
 var offer = discover.Promotions.Single();
@@ -101,4 +101,5 @@ Check(!placeDetail.HasPromotions && !activityDetail.HasPromotions, "Missing deta
 Console.WriteLine($"{checks} catalog checks passed.");
 await ParticipationChecks.Run(Check);
 await CreationChecks.Run(Check);
+await LocationChecks.Run(Check);
 Console.WriteLine($"{checks} total checks passed.");

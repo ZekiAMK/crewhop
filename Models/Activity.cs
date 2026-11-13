@@ -8,6 +8,10 @@ public class Activity : INotifyPropertyChanged
     public string Name { get; init; } = "";
     public string Category { get; init; } = "";
     public string Location { get; init; } = "";
+    public string? PlaceId { get; init; }
+    public double? Latitude { get; init; }
+    public double? Longitude { get; init; }
+    public bool HasCoordinates => GeoCoordinates.IsValid(Latitude, Longitude);
     public string Schedule { get; init; } = "";
     public int ParticipantCount { get; init; }
     public string Kind { get; init; } = "Social activity";

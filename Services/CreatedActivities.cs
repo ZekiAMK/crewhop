@@ -9,6 +9,7 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
     private readonly SemaphoreSlim gate = new(1, 1);
     private IReadOnlyList<CreatedActivity> records = [];
     public bool IsLoaded { get; private set; }
+    public IReadOnlyList<Place> KnownPlaces => catalog.Places;
 
     public async Task<string?> LoadAsync()
     {

@@ -6,6 +6,7 @@ namespace CrewHop.ViewModels;
 public class HomeViewModel
 {
     public string City { get; }
+    public string Introduction => $"Explore places and find activities in {City}.";
     public IReadOnlyList<Place> Places { get; }
     public IReadOnlyList<Activity> Activities { get; }
 

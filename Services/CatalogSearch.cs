@@ -6,13 +6,13 @@ namespace CrewHop.Services;
 
 public class CatalogSearch(SampleCatalog catalog)
 {
-    public (IReadOnlyList<Place> Places, IReadOnlyList<Activity> Activities) Search(string? query)
+    public (IReadOnlyList<Place> Places, IReadOnlyList<Activity> Activities) Search(string? query, string category = "All")
     {
         var terms = (query ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         return (
-            catalog.Places.Where(place => Matches(terms, place.Name, place.Category,
-                place.Description, place.Details, place.Area)).ToList(),
-            catalog.Activities.Where(activity => Matches(terms, activity.Name, activity.Category,
+            catalog.Places.Where(place => (category == "All" || place.Category == category) && Matches(terms, place.Name, place.Category,
+                place.Description, place.Details, place.Area, place.Address)).ToList(),
+            catalog.Activities.Where(activity => (category is "All" or "Events & Activities" || activity.Category == category || catalog.FindPlace(activity.PlaceId)?.Category == category) && Matches(terms, activity.Name, activity.Category,
                 activity.Description, activity.Location, activity.Schedule)).ToList());
     }
 

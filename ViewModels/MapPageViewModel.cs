@@ -1,0 +1,90 @@
+using System.ComponentModel;
+using CrewHop.Models;
+using CrewHop.Services;
+using Activity = CrewHop.Models.Activity;
+
+namespace CrewHop.ViewModels;
+
+// This is a view of catalog records, not a second database of map locations.
+public sealed class MapResult
+{
+    public Place? Place { get; init; }
+    public Activity? Activity { get; init; }
+    public string PromotionText { get; init; } = "";
+    public bool HasPromotion => PromotionText.Length > 0;
+    public bool IsActivity => Activity is not null;
+    public string Id => Activity?.Id ?? Place!.Id;
+    public string Key => (IsActivity ? "activity:" : "place:") + Id;
+    public string Name => Activity?.Name ?? Place!.Name;
+    public string Category => Activity?.Category ?? Place!.Category;
+    public string Location => Activity?.Location ?? Place!.Address;
+    public string Description => Activity?.Schedule ?? Place!.Description;
+    public string Notice => Activity?.ContentNotice ?? Place!.ContentNotice;
+    public double? Latitude => Activity is not null ? Activity.Latitude : Place!.Latitude;
+    public double? Longitude => Activity is not null ? Activity.Longitude : Place!.Longitude;
+    public bool HasCoordinates => Activity?.HasCoordinates ?? Place!.HasCoordinates;
+    public string Route => (IsActivity ? "activity-details" : "place-details") + "?id=" + Uri.EscapeDataString(Id);
+}
+
+public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search) : INotifyPropertyChanged
+{
+    private string query = "";
+    private string category = "All";
+    private bool isMap = true;
+    private MapResult? selected;
+    public string City => catalog.City;
+    public IReadOnlyList<string> Categories => catalog.Categories;
+    public string Query { get => query; set { if (query == value) return; query = value ?? ""; Refresh(); } }
+    public string SelectedCategory
+    {
+        get => category;
+        set { if (category == value || !Categories.Contains(value)) return; category = value; Refresh(); }
+    }
+    public bool IsMap { get => isMap; set { isMap = value; Notify(nameof(IsMap), nameof(IsList), nameof(HasSelection)); } }
+    public bool IsList => !IsMap;
+    public IReadOnlyList<MapResult> Results { get; private set; } = [];
+    public IReadOnlyList<MapResult> SelectionGroup { get; private set; } = [];
+    public bool HasMultipleAtLocation => SelectionGroup.Count > 1;
+    public MapResult? Selected
+    {
+        get => selected;
+        set { selected = value; Notify(nameof(Selected), nameof(HasSelection)); }
+    }
+    public bool HasSelection => IsMap && Selected is not null;
+    public bool IsEmpty => Results.Count == 0;
+    public int PinCount => Results.Count(r => r.HasCoordinates);
+    public string Summary => $"{Results.Count} results · {PinCount} with map positions";
+    public bool HasUnmapped => Results.Any(r => !r.HasCoordinates);
+    public string UnmappedNotice => "Plans without coordinates are available in List view.";
+
+    public void Refresh()
+    {
+        // Both views use exactly the same search and category result set. Only unlocated plans lack a pin.
+        var result = search.Search(Query, SelectedCategory);
+        Results = result.Places.Select(p => new MapResult { Place = p, PromotionText = Offers(catalog.PromotionsForPlace(p.Id)) })
+            .Concat(result.Activities.Select(a => new MapResult { Activity = a, PromotionText = Offers(catalog.PromotionsForActivity(a.Id)) })).ToArray();
+        selected = null;
+        SelectionGroup = [];
+        Notify(nameof(Query), nameof(SelectedCategory), nameof(Results), nameof(Summary), nameof(IsEmpty),
+            nameof(HasUnmapped), nameof(Selected), nameof(SelectionGroup), nameof(HasMultipleAtLocation), nameof(HasSelection));
+    }
+
+    public void Select(string key)
+    {
+        var item = Results.FirstOrDefault(r => r.Key == key);
+        if (item is null) return;
+        // A real venue and a demo activity can share a position. Let the user select either record.
+        SelectionGroup = Results.Where(r => r.HasCoordinates && r.Latitude == item.Latitude && r.Longitude == item.Longitude).ToArray();
+        Notify(nameof(SelectionGroup), nameof(HasMultipleAtLocation));
+        // Update Picker.ItemsSource before selecting, otherwise Android can coerce the new item to null.
+        Selected = item;
+    }
+
+    private static string Offers(IReadOnlyList<Promotion> promotions) =>
+        string.Join(" · ", promotions.Select(p => p.Title + " (demo, not redeemable)"));
+    private void Notify(params string[] names)
+    {
+        foreach (var name in names) PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    }
+    public event PropertyChangedEventHandler? PropertyChanged;
+}

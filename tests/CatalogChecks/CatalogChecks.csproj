@@ -17,6 +17,7 @@
     <Compile Include="../../ViewModels/MyActivitiesViewModel.cs" />
     <Compile Include="../../ViewModels/SearchViewModel.cs" />
     <Compile Include="../../ViewModels/DiscoverViewModel.cs" />
+    <Compile Include="../../ViewModels/MapPageViewModel.cs" />
     <Compile Include="../../ViewModels/*DetailViewModel.cs" />
   </ItemGroup>
 </Project>
