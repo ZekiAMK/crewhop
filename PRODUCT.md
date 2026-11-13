@@ -11,9 +11,9 @@ The Android prototype uses C#, .NET 10 MAUI, XAML and simple MVVM. Group agreeme
 Students, international students and newcomers need to discover places, find activities and meet people in a new city. This SDU Experts in Teams project combines city discovery and social discovery.
 
 ## Capabilities and constraints
-The four tabs support category filtering, local catalog search and details for fictional places and activities. The city map opens the demonstration city in an external maps app. Search and category state stay in place when returning from details. Discover shows a featured sample place selected for the demo. Category selection also filters the Student coffee break example offer, which links Sample kitchen and Coffee & conversation. The card labels the offer as fictional and non-redeemable.
+Aarhus is the default city. The four tabs support category filtering, local catalog search and details. Five real venues have verified addresses and coordinates; activities, attendance and the linked coffee offer remain fictional. Mapsui.Maui 5.1.0 displays an interactive OpenStreetMap street map inside CrewHop, with shared map/list search results and navigation to existing details. No venue partnership or redeemable offer is implied.
 
-Join or leave a sample activity from its details. Open My activities from Activities or Profile to see joined samples and personal plans. To make a plan, open Create activity from Activities or My activities. Enter a name, future date and time, and meeting location. Saving shows a confirmation with a link to My activities. Search and details also include personal plans.
+Join or leave a sample activity from its details. Open My activities from Activities or Profile to see joined samples and personal plans. To make a plan, open Create activity from Activities or My activities. Enter a name, future date/time and meeting location. A known-place selection reuses its position; optional custom coordinates use decimal points and valid Web Mercator bounds. Plans without coordinates remain in List view. Saving shows a confirmation with a link to My activities. Search and details also include personal plans.
 
 Joined sample IDs and created plans persist in separate app-private JSON files. Failed saves keep form entries and unreadable files are preserved for retry. Dates and times are stored as entered. Plans stay visible after their dates pass. Feature scope covers local browsing and saving. Accounts, backend, cross-device sync, editing or deleting plans, publishing, invitations, live events, bookings, verified deals and mood matching are outside this version. Android phones are the verification target.
 
@@ -21,6 +21,9 @@ Joined sample IDs and created plans persist in separate app-private JSON files. 
 CrewHop is the name chosen by the project owner on 23 October 2026. On 10 November 2026, the owner approved a new identity for version 0.5.0. It uses forest and blue-green accents, cream pages, white cards, sand notices and Plus Jakarta Sans. MAUI and native Android controls use light mode. Dark resources remain in the source. The app displays the supplied opaque logo at its original proportions in a compact white tile. The Android launcher and static splash also use the approved artwork. City discovery leads, with local social plans alongside it. Keep browsing clear, navigation native and the implementation understandable for students. See [design system](DESIGN.md) and [branding assets](docs/branding-assets.md).
 
 ## Evidence on hand
+
+Version 0.7.0/code 8 passes 118 domain/map-result checks, 15 tile-source checks and the ARM64 Android build with zero warnings/errors. On 13 November 2026, S22 tests covered embedded maps, filtering, marker/details navigation, creation/participation persistence and offline recovery. The final panel adjustment passed normal/130% text and navigation checks. Saved data and phone settings were preserved. See the [README](README.md) for exact test scope. No API key, billing account or GPS permission is required to browse Aarhus.
+
 Version 0.6.0/code 7 passed the ARM64 build with zero warnings/errors and 82 source-linked checks. On the S22 Ultra, category filtering, offer/detail links, search/Back, map handoff/return, join/leave and four-field creation survived their device checks and process restarts. Original JSON data and phone settings were preserved. Priority screens stayed light with Android in dark mode at 110% and 130% text. Raw 1440×3088 poster captures use the actual WQHD+ mode at standard text. See the [verification record](docs/verification.md) for scope and remaining limits.
 
 ### Historical verification
@@ -29,7 +32,7 @@ Version 0.5.0 (code 6) passed the ARM64 debug build with zero warnings or errors
 
 The independent finish review returned SHIP for the updated screens and tested S22 flows, with no material fixes outstanding. It covered the main screens in light mode at 110% text and dark mode at 130% text. Tablet layouts, formal accessibility and production readiness are outside that review. See [verification](docs/verification.md).
 
-The owner supplied the Phase 0 brief, Technical requirements .pdf and ETE - Group Assignment 1.pdf. These are project inputs, not verified market research. No real venues, offers, photographs or events were supplied. Sample content must be unmistakably fictional. Sønderborg is a demonstration city, not a detected location.
+The owner supplied the Phase 0 brief, Technical requirements .pdf and ETE - Group Assignment 1.pdf. These are project inputs, not verified market research. At that stage no real venues, offers, photographs or events were supplied, and Sønderborg was the demonstration city. Version 0.7.0 adds sourced Aarhus venues; its activities and promotions remain unmistakably fictional.
 
 On 23 October 2026, version 0.4.1 passed the 75 source-linked checks and ARM64 build. CrewHop displayed its new name on Home and Profile on the S22 Ultra. Both activity files were unchanged across that installation and relaunch.
 
@@ -38,4 +41,4 @@ Version 0.4.0 passed 75 source-linked checks: 31 catalog, 19 participation and 2
 Historical version 0.3.0 passed 31 catalog and 19 participation checks, and ARM64/x64 standalone debug builds with zero warnings/errors. The S22 Ultra in dark mode/110% text retained both joined and subsequently removed choices across restarts. Pixel 7 light/default and dark/130% text checks covered readable participation, saved-list and empty states. Its independent finish review inspected twelve native captures and returned ship with no material fixes; that verdict applies to 0.3.0.
 
 ## Open decisions
-Group stack approval, backend, data sourcing, moderation, any future embedded map provider and future platforms remain undecided. The current city-map link delegates to an installed maps app.
+Group stack approval, backend, live data sourcing, moderation and future platforms remain undecided. The tile provider is configurable; public OSM service has fair-use limits and no availability guarantee.

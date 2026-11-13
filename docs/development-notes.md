@@ -4,9 +4,9 @@
 
 `CreateActivityViewModel` validates a name (up to 100 characters), meeting location (up to 200), and a future date/time. Native MAUI date/time pickers bind nullable values; missing values are rejected. Defaults are tomorrow at 18:00. Text is trimmed only when saving. A stable draft ID and busy/saved guards prevent duplicate submissions; a failure preserves entries for retry.
 
-`CreatedActivities` serializes saves and loads through `ICreatedActivityStore`. `FileCreatedActivityStore` stores version 1 JSON in `created-activities.json`, separately from existing `joined-activities.json`, so no membership migration is needed. It flushes a temporary file before replacing the old file and refuses to overwrite unreadable or unsupported data. Each record stores an ID, name, `StartsAt` (an unspecified local wall-clock DateTime) and location. No time-zone conversion is performed. Past saved plans remain visible after their date passes.
+`CreatedActivities` serializes saves and loads through `ICreatedActivityStore`. `FileCreatedActivityStore` stores version 1 JSON in `created-activities.json`, separately from existing `joined-activities.json`, so no membership migration is needed. It flushes a temporary file before replacing the old file and refuses to overwrite unreadable or unsupported data. Each record stores an ID, name, `StartsAt` (an unspecified local wall-clock DateTime) and location, with optional `PlaceId`, `Latitude` and `Longitude`. Null location fields are omitted on write. Legacy version 1 records remain valid and loading never rewrites the file. No time-zone conversion is performed. Past saved plans remain visible after their date passes.
 
-`SampleCatalog` exposes the original samples separately from created plans. My activities combines own plans with joined samples; search loads created records before refreshing its results. Own details omit sample notices, attendance actions and the demo-city map link, because entered locations have not been geocoded. Editing, deletion, publishing and invitations remain future scope.
+`SampleCatalog` exposes the original samples separately from created plans. My activities combines own plans with joined samples; search loads created records before refreshing its results. Own details omit fictional attendance actions. Known-place selection reuses catalog coordinates; optional manual coordinates use decimal points, paired finite values, latitude ±85.05112878 and longitude ±180. There is no geocoding. Unlocated plans stay in map/List results without a pin. Editing, deletion, publishing and invitations remain future scope.
 
 Entry, DatePicker and TimePicker share the 16-unit Jakarta regular input style. Persistent field labels use semibold. Android owns the dialogs and keyboard. See [DatePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/datepicker?view=net-maui-10.0) and [TimePicker](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/timepicker?view=net-maui-10.0).
 
@@ -60,9 +60,11 @@ Search and details use registered relative Shell routes: `search`, `place-detail
 
 `CatalogSearch` is pure .NET logic: whitespace-separated terms must all match some field on the same record. Matching uses invariant comparison, ignoring case and accents, so the English sample catalog behaves consistently on non-English phones. `SearchViewModel` refreshes grouped results and their visibility/counts together. The tiny local catalog needs neither debounce nor asynchronous requests; revisit that when adding network or large data sources.
 
-`CityMapLink` uses MAUI's `Map.Default.TryOpenAsync` with the real demo city's placemark. Android's manifest declares the `geo` intent query. It requests no location permission, adds no venue coordinates, disables the button during launch and shows an inline retry explanation if launch fails. An embedded Android map would need a provider/API-key setup and real location data. See [opening a map app](https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/appmodel/maps?view=net-maui-10.0) and [MAUI map setup](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/map?view=net-maui-10.0).
+`MapPageViewModel` obtains a single result set from `CatalogSearch.Search(query, category)` for both Map and List. Pins retain typed record references and stable routes; coincident venues/activities remain separately selectable. Refresh clears stale selection and reloads personal plans when returning. `CityConfiguration.Default` supplies the Aarhus viewport independently of device location. `CityMapLink` routes into this embedded screen.
 
-Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 82 checks against actual application source: 38 catalog, 19 participation and 25 creation checks. The catalog checks include the featured/other partition, category-filtered offers, shared detail relationships and clearing stale offers. This dependency-free console test project is excluded from the Android app's compilation. It does not replace device navigation and keyboard tests.
+`CityMapView` uses Mapsui.Maui 5.1.0 and the configurable OSM tile source. `Resources/Raw/map-tiles.json` is the bundled configuration; a private `AppDataDirectory/map-tiles.json` can override it at runtime after validation. Linked attribution, identifying User-Agent, visible-viewport requests without prefetch and HTTP-aware disk caching implement the public provider’s usage requirements. CacheDirectory survives restarts but can be evicted by Android. No billing/API key, GPS permission or offline bulk download is involved. See [map configuration and provider limits](maps-and-splash-assessment.md).
+
+Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 118 source-linked domain/map-result checks, and `dotnet run --project tests/MapTileChecks/MapTileChecks.csproj` for 15 tile-source checks. Coverage includes shared filtering, coincident selection, stale selection clearing, valid/manual/known-place positions, unchanged legacy bytes and storage recovery. These console suites are excluded from Android compilation and do not replace device rendering/navigation tests. Version 0.7.0 also passed its Android build and S22 rendering, navigation, persistence and offline-recovery checks; see the [README](../README.md) for final-build coverage and limits.
 
 ## Add a screen
 
@@ -72,15 +74,15 @@ Run `dotnet run --project tests/CatalogChecks/CatalogChecks.csproj` for 82 check
 4. For a new top-level destination, update the Shell tab definitions deliberately. For a detail screen, register a route in Shell and navigate to it from an appropriate action.
 5. Give each binding the correct `x:DataType`, then build and exercise the new route.
 
-Keep four tabs for now; a future map does not automatically require a fifth tab.
+The embedded map is a routed discovery screen; four bottom tabs remain.
 
 ## Add sample content
 
 All records are in `Services/SampleCatalog.cs`. Add a place there, using a category from `Categories`. If adding a category, update `Categories` and optionally Home's shortcut buttons. Update the relevant wording and verification counts when the sample set changes.
 
-Add an activity to `Activities` with a stable unique ID, because saved choices refer to that ID. Its schedule is a display string on purpose: “Example Friday” cannot accidentally turn into a claimed real event date. Participant counts use fixed fictional bases plus the device's local joined choice. Do not add real contact details, offers, people or venues without agreeing how those records will be verified.
+Add an activity to `SampleActivities` with a stable unique ID, because saved choices refer to that ID. Its schedule is a display string on purpose: “Example Friday” cannot accidentally turn into a claimed real event date. Participant counts use fixed fictional bases plus the device's local joined choice. Verify new venue addresses and positions against official sources and retain their provenance URL. Keep activities and offers clearly fictional unless independently verified.
 
-The Home view model selects a small preview from the same catalog, so it cannot drift into a separate dataset. `BindableLayout` is sufficient for three places and four activities; switch to a virtualized `CollectionView` before displaying a large or paginated feed.
+The Home view model selects a small preview from the same catalog, so it cannot drift into a separate dataset. `BindableLayout` is sufficient for the small five-place/four-activity catalog; switch to a virtualized `CollectionView` before displaying a large or paginated feed.
 
 ## Connect a backend later
 
