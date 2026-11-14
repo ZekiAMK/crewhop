@@ -10,6 +10,50 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
     private IReadOnlyList<CreatedActivity> records = [];
     public bool IsLoaded { get; private set; }
     public IReadOnlyList<Place> KnownPlaces => catalog.Places;
+    public IReadOnlyList<Promotion> KnownPromotions => catalog.Promotions;
+
+    public async Task<CreatedActivity?> FindAsync(string id)
+    {
+        await gate.WaitAsync();
+        try
+        {
+            if (await LoadCoreAsync() is not null) return null;
+            return records.FirstOrDefault(a => a.Id == id);
+        }
+        finally { gate.Release(); }
+    }
+
+    // Editing details must not undo a cancellation saved while an older form was open.
+    public Task<string?> UpdateAsync(CreatedActivity activity) =>
+        ChangeAsync(activity.Id, current => activity with { IsCancelled = current.IsCancelled });
+    public Task<string?> DeleteAsync(string id) => ChangeAsync(id, _ => null);
+    public Task<string?> SetCancelledAsync(string id, bool cancelled) => ChangeAsync(id, current => current with { IsCancelled = cancelled });
+
+    private async Task<string?> ChangeAsync(string id, Func<CreatedActivity, CreatedActivity?> change)
+    {
+        await gate.WaitAsync();
+        try
+        {
+            var error = await LoadCoreAsync();
+            if (error is not null) return error;
+            var current = records.FirstOrDefault(a => a.Id == id);
+            if (current is null) return "This activity is no longer available. Only your own saved activities can be changed.";
+            var replacement = change(current);
+            if (replacement is not null && (!replacement.IsValid || replacement.Id != current.Id))
+                return "Check the activity details and capacity, then try again.";
+            var next = replacement is null ? records.Where(a => a.Id != id).ToArray()
+                : records.Select(a => a.Id == id ? replacement : a).ToArray();
+            try { await store.WriteAsync(next); }
+            catch (Exception ex) when (IsStorageError(ex))
+            {
+                return "Your change couldn't be saved. Your previous activity is unchanged. Try again.";
+            }
+            records = next;
+            catalog.SetCreatedActivities(records);
+            return null;
+        }
+        finally { gate.Release(); }
+    }
 
     public async Task<string?> LoadAsync()
     {

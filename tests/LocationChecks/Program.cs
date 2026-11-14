@@ -40,15 +40,25 @@ discover.AttachNearby();
 discovery.Radius = "Any distance";
 discovery.Sort = "Nearest first";
 map.Refresh();
-Check(map.Results.Count == catalog.Places.Count + catalog.Activities.Count, "Location marker never enters catalog results");
+var expectedKeys = catalog.Places.Select(p => "place:" + p.Id).Concat(catalog.Activities.Select(a => "activity:" + a.Id)).Order().ToArray();
+Check(map.Results.Select(r => r.Key).Order().SequenceEqual(expectedKeys), "Every catalog ID appears exactly once with no invented user record");
+var expectedOrder = catalog.Places.Select(p => (Key: "place:" + p.Id, Distance: OracleDistance(p.Latitude!.Value, p.Longitude!.Value)))
+    .Concat(catalog.Activities.Select(a => (Key: "activity:" + a.Id, Distance: OracleDistance(a.Latitude!.Value,a.Longitude!.Value))))
+    .OrderBy(x => x.Distance).Select(x => x.Key).ToArray();
+Check(map.Results.Select(r => r.Key).SequenceEqual(expectedOrder), "All venue and activity IDs follow independently calculated geodesic order");
+Check(catalog.Places.All(p => Math.Abs(discovery.Distance(p.Latitude,p.Longitude)!.Value - OracleDistance(p.Latitude!.Value,p.Longitude!.Value)) < 0.00001), "Every catalog distance matches independent spherical cosine oracle");
 Check(map.Results.Select(r => r.DistanceKm ?? double.MaxValue).SequenceEqual(map.Results.Select(r => r.DistanceKm ?? double.MaxValue).Order()), "Map/list use ascending real distances");
 var keys = map.Results.Select(r => r.Key).ToArray();
 map.IsMap = false;
 Check(map.Results.Select(r => r.Key).SequenceEqual(keys), "Map/list retain identical sorted results");
 discovery.Radius = "Within 1 km";
-Check(map.Results.All(r => r.DistanceKm <= 1), "Radius applied to map/list results");
-Check(discover.Places.All(p => discovery.Distance(p.Latitude,p.Longitude) <= 1), "Discover applies shared radius");
+var expectedNearby = catalog.Places.Where(p => OracleDistance(p.Latitude!.Value,p.Longitude!.Value) <= 1).Select(p => "place:" + p.Id)
+    .Concat(catalog.Activities.Where(a => OracleDistance(a.Latitude!.Value,a.Longitude!.Value) <= 1).Select(a => "activity:" + a.Id)).Order().ToArray();
+Check(map.Results.Select(r => r.Key).Order().SequenceEqual(expectedNearby), "Radius returns exactly every venue/activity within independently calculated kilometre");
+Check(discover.Places.Select(p => "place:" + p.Id).Order().SequenceEqual(expectedNearby.Where(key => key.StartsWith("place:"))), "Discover returns exact same nearby venues as map/list");
 Check(discover.OtherPlaces.SequenceEqual(discover.Places), "Nearest discovery does not put featured venues before nearer ones");
+Check(discover.OtherPlaceResults.Select(r => r.Place).SequenceEqual(discover.Places) && discover.FeaturedPlaceResults.Count == 0, "Virtual nearest rows retain all venue objects without featured duplicates");
+Check(discover.OtherPlaceResults.All(r => r.DistanceText.Contains("straight-line") && Math.Abs(r.DistanceKm!.Value - OracleDistance(r.Latitude!.Value,r.Longitude!.Value)) < 0.00001), "Every virtual discovery row presents its reference-dependent straight-line distance");
 Check(catalog.CityConfiguration.Name == "Aarhus", "Discovery city remains Aarhus");
 map.Select(map.Results.First().Key);
 var selected = map.Selected;
@@ -75,6 +85,14 @@ fake.Result = new(LocationStatus.Timeout);
 await discovery.LocateAsync();
 Check(fits == 1, "Busy and failure notices never request camera fit");
 Console.WriteLine($"{checks} location checks passed.");
+// Spherical cosine form gives an independent oracle for the production haversine calculation.
+double OracleDistance(double latitude, double longitude)
+{
+    var lat = latitude * Math.PI / 180;
+    var origin = LocationDiscovery.AarhusCenter.Latitude * Math.PI / 180;
+    var delta = (longitude - LocationDiscovery.AarhusCenter.Longitude) * Math.PI / 180;
+    return 6371.0088 * Math.Acos(Math.Clamp(Math.Sin(origin) * Math.Sin(lat) + Math.Cos(origin) * Math.Cos(lat) * Math.Cos(delta), -1, 1));
+}
 sealed class FakeProvider : ILocationProvider
 {
     public int Calls;

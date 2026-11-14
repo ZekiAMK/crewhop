@@ -16,7 +16,12 @@
                 <Button Text="Search" Clicked="OnSearchClicked" Style="{StaticResource SecondaryButton}" Margin="0,0,0,4" />
             </FlexLayout>
 
-            <Label Text="Sample activities" Style="{StaticResource SectionTitle}" Margin="0" />
+            <Picker Title="Activity category" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" AutomationId="ActivitiesCategoryPicker" />
+            <Label Text="{Binding Summary}" Style="{StaticResource Secondary}" />
+            <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
+            <Button x:Name="RetryLoad" IsVisible="False" Text="Try loading again" Clicked="OnRetryLoad" Style="{StaticResource SecondaryButton}" />
+            <Label Text="No activities in this category yet." IsVisible="{Binding IsEmpty}" />
+            <Label Text="Your plans &amp; demo activities" Style="{StaticResource SectionTitle}" Margin="0" />
             <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate>

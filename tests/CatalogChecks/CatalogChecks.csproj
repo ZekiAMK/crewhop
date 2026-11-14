@@ -21,4 +21,9 @@
     <Compile Include="../../ViewModels/MapPageViewModel.cs" />
     <Compile Include="../../ViewModels/*DetailViewModel.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Services/PreloadedPlaces.cs" />
+    <Compile Include="../../Services/DemoCatalog.cs" />
+    <EmbeddedResource Include="../../Resources/Data/aarhus-places.json" LogicalName="CrewHop.aarhus-places.json" />
+  </ItemGroup>
 </Project>

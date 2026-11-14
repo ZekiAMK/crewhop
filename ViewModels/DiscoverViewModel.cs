@@ -39,6 +39,11 @@ public class DiscoverViewModel : INotifyPropertyChanged
     public bool HasActivities => Activities.Count > 0;
     public IReadOnlyList<Place> FeaturedPlaces => Nearby?.Sort == "Nearest first" ? [] : Places.Where(place => place.IsFeatured).ToList();
     public IReadOnlyList<Place> OtherPlaces => Nearby?.Sort == "Nearest first" ? Places : Places.Where(place => !place.IsFeatured).ToList();
+    // Distance belongs to this reference-dependent view, never to the shared venue record.
+    public IReadOnlyList<MapResult> FeaturedPlaceResults => FeaturedPlaces.Select(ToResult).ToArray();
+    public IReadOnlyList<MapResult> OtherPlaceResults => OtherPlaces.Select(ToResult).ToArray();
+    public string PlacesHeading => Nearby?.Sort == "Nearest first" ? "Nearest places" : "More places";
+    private MapResult ToResult(Place place) => new() { Place = place, DistanceKm = Nearby?.Distance(place.Latitude, place.Longitude) };
     public bool HasFeaturedPlaces => FeaturedPlaces.Count > 0;
     public bool HasOtherPlaces => OtherPlaces.Count > 0;
     // The same category selection controls every section, including the illustrative offers.

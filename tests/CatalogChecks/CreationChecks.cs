@@ -41,7 +41,7 @@ static class CreationChecks
             var freshCatalog = new SampleCatalog();
             var restarted = new CreatedActivities(freshCatalog, new FileCreatedActivityStore(directory));
             await restarted.LoadAsync();
-            check(freshCatalog.Created.Single().Id == record.Id && freshCatalog.Activities.Count == 5, "Fresh startup restores own activities alongside samples");
+            check(freshCatalog.Created.Single().Id == record.Id && freshCatalog.Activities.Select(a => a.Id).Order().SequenceEqual(freshCatalog.SampleActivities.Select(a => a.Id).Append(record.Id).Order()), "Fresh startup restores own activities alongside samples");
             check(new CatalogSearch(freshCatalog).Search("kaffe harbour").Activities.Single().Id == record.Id, "Created name and location are searchable after restart");
             var participation = new ActivityParticipation(freshCatalog, new TestStore());
             await participation.SetJoinedAsync("coffee-conversation", true);

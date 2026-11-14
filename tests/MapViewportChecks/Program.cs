@@ -64,6 +64,7 @@ var pinSets = new IReadOnlyList<CityMapPin>[]
 {
     activities,
     restaurants,
+    catalog.Places.Select(p => new CityMapPin(p.Id, p.Name, p.Latitude!.Value, p.Longitude!.Value, false)).ToArray(),
     activities.Take(1).ToArray(),
     activities.Where(pin => pin.Latitude == activities[1].Latitude).ToArray(),
     [activities[0], activities[0] with { Id = "horizontal", Longitude = activities[0].Longitude + 0.01 }],

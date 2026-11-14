@@ -2,12 +2,16 @@ using CrewHop.ViewModels;
 
 namespace CrewHop.Views;
 
-public partial class CreateActivityPage : ContentPage
+public partial class CreateActivityPage : ContentPage, IQueryAttributable
 {
     private readonly CreateActivityViewModel viewModel;
     private bool navigating;
+    private readonly Services.SampleCatalog catalog;
+    private bool initialized;
+    private string? editId;
+    private string? promotionId;
 
-    public CreateActivityPage(CreateActivityViewModel viewModel)
+    public CreateActivityPage(CreateActivityViewModel viewModel, Services.SampleCatalog catalog)
     {
         InitializeComponent();
         // MAUI formats picker dates with the current calendar, whose range can be narrower than 1900–2100.
@@ -17,12 +21,32 @@ public partial class CreateActivityPage : ContentPage
         if (ActivityDatePicker.MaximumDate > calendar.MaxSupportedDateTime.Date)
             ActivityDatePicker.MaximumDate = calendar.MaxSupportedDateTime.Date;
         this.viewModel = viewModel;
+        this.catalog = catalog;
         BindingContext = viewModel;
+    }
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (initialized) return;
+        editId = query.TryGetValue("editId", out var edit) ? edit as string : null;
+        promotionId = query.TryGetValue("promotionId", out var offer) ? offer as string : null;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (initialized) return;
+        initialized = true;
+        // A fresh route seeds the form once; returning from another page must retain the draft.
+        if (editId is not null) await viewModel.LoadForEditAsync(editId);
+        else if (catalog.FindPromotion(promotionId) is { } promotion) viewModel.ApplyPromotion(promotion);
+        Title = viewModel.IsEditing ? "Edit activity" : "Create activity";
     }
 
     private void OnNameCompleted(object? sender, EventArgs e) => LocationEntry.Focus();
 
     private void OnCustomLocation(object? sender, EventArgs e) => viewModel.SelectedPlace = null;
+    private void OnRemovePromotion(object? sender, EventArgs e) => viewModel.RemovePromotion();
 
     private async void OnSaveClicked(object? sender, EventArgs e)
     {

@@ -12,4 +12,9 @@
     <Compile Include="../../Services/Mapping/CityMapPin.cs" />
     <Compile Include="../../Services/Mapping/MapViewport.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Services/PreloadedPlaces.cs" />
+    <Compile Include="../../Services/DemoCatalog.cs" />
+    <EmbeddedResource Include="../../Resources/Data/aarhus-places.json" LogicalName="CrewHop.aarhus-places.json" />
+  </ItemGroup>
 </Project>

@@ -14,6 +14,13 @@ public class Activity : INotifyPropertyChanged
     public bool HasCoordinates => GeoCoordinates.IsValid(Latitude, Longitude);
     public string Schedule { get; init; } = "";
     public int ParticipantCount { get; init; }
+    public DateTime? StartsAt { get; init; }
+    public int? Capacity { get; init; }
+    public bool IsCancelled { get; init; }
+    public string? PromotionId { get; init; }
+    public bool CanJoin => IsSample && !IsCancelled && (Capacity is null || DisplayParticipantCount < Capacity);
+    public string StateLabel => IsCancelled ? "Cancelled" : "Available";
+    public string CapacityLabel => Capacity is null ? "No capacity limit" : $"{DisplayParticipantCount} / {Capacity} places";
     public string Kind { get; init; } = "Social activity";
     public string Description { get; init; } = "";
     public bool IsCreatedByYou { get; init; }
@@ -22,7 +29,7 @@ public class Activity : INotifyPropertyChanged
     public bool IsJoined { get; private set; }
     public bool ParticipationLoaded { get; private set; }
     public int DisplayParticipantCount => ParticipantCount + (IsJoined ? 1 : 0);
-    public string AttendanceLabel => IsCreatedByYou ? "Your plan · no other attendees connected" : IsJoined
+    public string AttendanceLabel => IsCreatedByYou ? "You are the organiser · no other attendees connected" : IsJoined
         ? $"{DisplayParticipantCount} demo participants · includes you locally"
         : $"{ParticipantCount} sample participants · not real attendance";
     public string ParticipationLabel => IsCreatedByYou ? "Created by you" : !ParticipationLoaded ? "Saved status not loaded"
@@ -30,6 +37,8 @@ public class Activity : INotifyPropertyChanged
 
     internal void SetParticipation(bool joined)
     {
+        // The local organiser is already counted once; a stale joined ID cannot count them twice.
+        joined = joined && IsSample;
         if (ParticipationLoaded && IsJoined == joined)
             return;
         IsJoined = joined;

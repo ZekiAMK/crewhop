@@ -17,6 +17,8 @@
                 <Label Text="{Binding ParticipationLabel}" Style="{StaticResource Secondary}" />
             </VerticalStackLayout>
             <Label Text="{Binding ContentNotice}" IsVisible="{Binding IsCreatedByYou}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding CapacityLabel}" Style="{StaticResource Secondary}" FontSize="12" />
+            <Label Text="Cancelled" IsVisible="{Binding IsCancelled}" Style="{StaticResource ErrorLabel}" />
             <HorizontalStackLayout Spacing="8">
             <Button Text="View details" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
                     SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />

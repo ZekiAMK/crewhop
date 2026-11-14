@@ -32,6 +32,11 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
                 return loadError;
             if (joinedIds.Contains(id) == joined)
                 return null;
+            // Check under the same gate as the write; leaving remains possible after cancellation/full capacity.
+            if (catalog.FindActivity(id) is not { IsSample: true } activity)
+                return "This activity is no longer available. Go back and choose another one.";
+            if (joined && !activity.CanJoin)
+                return activity.IsCancelled ? "This activity has been cancelled." : "This activity has reached its capacity.";
 
             var next = new HashSet<string>(joinedIds, StringComparer.Ordinal);
             if (joined) next.Add(id);

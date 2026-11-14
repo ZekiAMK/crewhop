@@ -20,14 +20,23 @@
                         <Label Text="{Binding Activity.Schedule}" FontFamily="JakartaSemibold" />
                         <Label Text="{Binding Activity.Location}" />
                         <Label Text="{Binding Activity.AttendanceLabel}" IsVisible="{Binding Activity.IsSample}" Style="{StaticResource InfoLabel}" />
+                        <Label Text="{Binding Activity.CapacityLabel}" Style="{StaticResource Secondary}" />
+                        <Label Text="Cancelled" IsVisible="{Binding Activity.IsCancelled}" Style="{StaticResource ErrorLabel}" />
                     </VerticalStackLayout>
                 </Border>
                 <VerticalStackLayout Spacing="6" IsVisible="{Binding Activity.IsSample}">
                     <Button Text="{Binding ActionText}" IsEnabled="{Binding CanChangeParticipation}" Clicked="OnParticipationClicked" AutomationId="ParticipationButton" />
                     <Label Text="{Binding ParticipationMessage}" IsVisible="{Binding HasParticipationMessage}" Style="{StaticResource Secondary}" />
-                    <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
                     <Button Text="Try loading again" IsVisible="{Binding NeedsLoadRetry}" Clicked="OnRetryClicked" Style="{StaticResource SecondaryButton}" />
                 </VerticalStackLayout>
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
+                <FlexLayout Wrap="Wrap" IsVisible="{Binding Activity.IsCreatedByYou}">
+                    <Button Text="Edit activity" IsEnabled="{Binding CanManage}" Clicked="OnEdit" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" AutomationId="EditActivityButton" />
+                    <Button Text="Cancel activity" IsEnabled="{Binding CanCancel}" Clicked="OnCancel" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" AutomationId="CancelActivityButton" />
+                    <Button Text="Delete activity" IsEnabled="{Binding CanManage}" Clicked="OnDelete" Style="{StaticResource SecondaryButton}" Margin="0,0,0,6" AutomationId="DeleteActivityButton" />
+                </FlexLayout>
+                <Button Text="View venue" Clicked="OnVenue" IsVisible="{Binding HasVenue}" Style="{StaticResource SecondaryButton}" />
+                <Label Text="{Binding PromotionScheduleNotice}" IsVisible="{Binding HasPromotionScheduleNotice}" Style="{StaticResource InfoLabel}" />
                 <VerticalStackLayout IsVisible="{Binding HasPromotions}" Spacing="6">
                     <Label Text="Related student deal" Style="{StaticResource SectionTitle}" />
                     <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Promotions}">

@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup><Compile Include="../../Services/Location/LocationDiscovery.cs" /><Compile Include="../../Models/*.cs" /><Compile Include="../../Services/SampleCatalog.cs" /><Compile Include="../../Services/CatalogSearch.cs" /><Compile Include="../../ViewModels/MapPageViewModel.cs" /><Compile Include="../../ViewModels/DiscoverViewModel.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Services/PreloadedPlaces.cs" />
+    <Compile Include="../../Services/DemoCatalog.cs" />
+    <EmbeddedResource Include="../../Resources/Data/aarhus-places.json" LogicalName="CrewHop.aarhus-places.json" />
+  </ItemGroup>
 </Project>

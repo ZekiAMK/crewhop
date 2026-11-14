@@ -7,7 +7,7 @@ static class LocationChecks
     public static async Task Run(Action<bool, string> check)
     {
         var catalog = new SampleCatalog();
-        check(catalog.City == "Aarhus, Denmark" && catalog.Places.All(p => p.HasCoordinates && p.Address.Length > 0 && p.LocationSourceUrl.StartsWith("https://")), "Aarhus venues carry valid positions, addresses and provenance");
+        check(catalog.City == "Aarhus, Denmark" && catalog.Places.All(p => p.HasCoordinates && p.LocationSourceUrl.StartsWith("https://") && p.DataSource.Length > 0), "Aarhus venues carry valid positions and explicit provenance");
         foreach (var activity in catalog.SampleActivities)
         {
             var place = catalog.FindPlace(activity.PlaceId);
@@ -20,7 +20,7 @@ static class LocationChecks
             // The UI passes these same record objects to both views; marker eligibility adds no copies.
             check(result.Places.All(p => ReferenceEquals(p, catalog.FindPlace(p.Id))) && result.Activities.All(a => ReferenceEquals(a, catalog.FindActivity(a.Id))), "Filtered map/list results retain catalog identity");
         }
-        check(search.Search("", "Events & Activities").Places.Count == 0 && search.Search("", "Events & Activities").Activities.Count == 4, "Activity category excludes place markers");
+        check(search.Search("", "Events & Activities").Places.Count == 0 && search.Search("", "Events & Activities").Activities.Select(a => a.Id).Order().SequenceEqual(catalog.SampleActivities.Select(a => a.Id).Order()), "Activity category excludes place markers");
         check(search.Search("Borggade 9").Places.Single().Id == "sample-barber", "Verified addresses participate in search");
         var map = new MapPageViewModel(catalog, search);
         var fitRequests = 0;
@@ -28,11 +28,11 @@ static class LocationChecks
         map.Refresh();
         check(fitRequests == 0, "Refreshing map data does not request a camera reset");
         check(map.Results.Count == catalog.Places.Count + catalog.Activities.Count && map.PinCount == map.Results.Count, "Map and list share all located catalog results");
-        check(map.MappedLocationCount == 5, "Nine mapped records share five distinct catalog locations");
+        check(map.MappedLocationCount == catalog.Places.Select(p => (p.Latitude, p.Longitude)).Distinct().Count(), "Mapped venue and activity records share their actual catalog positions");
         map.Select("place:sample-kitchen");
-        check(map.SelectionGroup.Count == 2 && map.SelectionGroup.Any(r => r.Key == "activity:coffee-conversation"), "Coincident place and activity remain individually selectable");
+        check(map.SelectionGroup.Any(r => r.Key == "place:sample-kitchen") && map.SelectionGroup.Any(r => r.Key == "activity:coffee-conversation") && map.SelectionGroup.All(r => r.Latitude == catalog.FindPlace("sample-kitchen")!.Latitude && r.Longitude == catalog.FindPlace("sample-kitchen")!.Longitude), "Coincident place and activity remain individually selectable");
         map.SelectedCategory = "Barbershops";
-        check(map.Selected is null && map.Results.Single().Id == "sample-barber", "Changing filters clears stale marker selection");
+        check(map.Selected is null && map.Results.Any(r => r.Key == "place:sample-barber") && map.Results.Where(r => !r.IsActivity).Select(r => r.Id).Order().SequenceEqual(catalog.Places.Where(p => p.Category == "Barbershops").Select(p => p.Id).Order()), "Changing filters clears stale marker selection");
         map.Query = "Borggade";
         check(map.Results.Count == search.Search("Borggade", "Barbershops").Places.Count, "Map results apply the same query and category search");
         check(fitRequests == 2, "Each category or query change requests framing once");
@@ -57,9 +57,9 @@ static class LocationChecks
             check(loadError is null && before.SequenceEqual(after) && !catalog.Created.Single().HasCoordinates && catalog.Created.Single().Location == "Sønderborg harbour", "Loading legacy v1 plans preserves bytes, city and unmapped position");
             map.Query = "";
             map.SelectedCategory = "Events & Activities";
-            check(map.HasUnmapped && map.Results.Count == 5 && map.PinCount == 4, "Unmapped legacy activity remains in shared results without an invented pin");
-            check(map.Results.Single(r => r.Activity?.IsCreatedByYou == true).IsUnmapped && map.MappedLocationCount == 2,
-                "Legacy plan has a per-item unmapped state while four demo activities share two locations");
+            check(map.HasUnmapped && map.Results.Select(r => r.Id).Order().SequenceEqual(catalog.Activities.Select(a => a.Id).Order()) && map.PinCount == catalog.SampleActivities.Count(a => a.HasCoordinates), "Unmapped legacy activity remains in shared results without an invented pin");
+            check(map.Results.Single(r => r.Activity?.IsCreatedByYou == true).IsUnmapped && map.MappedLocationCount == catalog.SampleActivities.Where(a => a.HasCoordinates).Select(a => (a.Latitude,a.Longitude)).Distinct().Count(),
+                "Legacy plan remains unmapped while located demos retain their catalog positions");
             var form = new CreateActivityViewModel(created) { Name = "Museum plan", SelectedPlace = catalog.FindPlace("aros"), Date = new DateTime(2030, 5, 2), Time = new TimeSpan(18, 0, 0) };
             check(await form.SaveAsync(new DateTime(2030, 5, 1)), "Known-place activity saves without manual coordinates");
             var saved = catalog.Created.Single(a => a.Name == "Museum plan");

@@ -12,6 +12,20 @@
                     <Entry x:Name="NameEntry" Text="{Binding Name}" Placeholder="For example, an evening walk" MaxLength="100" AutomationId="ActivityNameInput" SemanticProperties.Description="Activity name" ReturnType="Next" Completed="OnNameCompleted" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4">
+                    <Label Text="Description" FontFamily="JakartaSemibold" />
+                    <Editor Text="{Binding Description}" Placeholder="What is the plan?" MaxLength="2000" AutoSize="TextChanges" MinimumHeightRequest="80" AutomationId="ActivityDescriptionInput" />
+                    <Label Text="Activity category" FontFamily="JakartaSemibold" />
+                    <Picker Title="Choose a category" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category, Mode=TwoWay}" AutomationId="ActivityCategoryPicker" />
+                    <Label Text="Maximum participants (optional)" FontFamily="JakartaSemibold" />
+                    <Entry Text="{Binding CapacityText}" Keyboard="Numeric" Placeholder="Including you; leave blank for no limit" AutomationId="ActivityCapacityInput" />
+                    <Label Text="A personal plan has only you connected locally. It is not shared with other users." Style="{StaticResource Secondary}" FontSize="12" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding HasPromotion}" Spacing="6">
+                    <Label Text="Related demo offer" FontFamily="JakartaSemibold" />
+                    <Label Text="{Binding PromotionNotice}" Style="{StaticResource InfoLabel}" />
+                    <Button Text="Remove offer association" Clicked="OnRemovePromotion" Style="{StaticResource SecondaryButton}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="4">
                     <Label Text="Date" FontFamily="JakartaSemibold" />
                     <DatePicker x:Name="ActivityDatePicker" Date="{Binding Date}" Format="ddd, d MMM yyyy" AutomationId="ActivityDateInput" SemanticProperties.Description="Activity date" />
                 </VerticalStackLayout>
@@ -25,6 +39,7 @@
                             SelectedItem="{Binding SelectedPlace, Mode=TwoWay}" AutomationId="ActivityPlacePicker" />
                     <Button Text="Use a custom location" Clicked="OnCustomLocation" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
                     <Entry x:Name="LocationEntry" Text="{Binding Location}" IsEnabled="{Binding IsCustomLocation}" Placeholder="A place or address to meet" MaxLength="200" AutomationId="ActivityLocationInput" SemanticProperties.Description="Meeting location" ReturnType="Done" />
+                    <Label Text="{Binding SelectedPlace.Address}" IsVisible="{Binding SelectedPlace.HasAddress}" FontSize="12" Style="{StaticResource Secondary}" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4" IsVisible="{Binding IsCustomLocation}">
                     <Label Text="Map position (optional)" FontFamily="JakartaSemibold" />

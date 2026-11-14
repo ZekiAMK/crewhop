@@ -6,6 +6,10 @@ public class Promotion
     public string Id { get; init; } = "";
     public string Title { get; init; } = "";
     public string Description { get; init; } = "";
+    public string Conditions { get; init; } = "";
+    public DateOnly ValidFrom { get; init; } = new(2026, 11, 1);
+    public DateOnly ValidUntil { get; init; } = new(2027, 12, 31);
+    public string SuggestedCategory { get; init; } = "Casual meetup";
     public required Place Place { get; init; }
     public Activity? RelatedActivity { get; init; }
     public string PlaceId => Place.Id;
@@ -14,4 +18,8 @@ public class Promotion
     public string ActivityName => RelatedActivity?.Name ?? "";
     public bool HasRelatedActivity => RelatedActivity is not null;
     public string Disclosure => "Demo offer · not redeemable";
+    public string Availability => AvailabilityOn(DateOnly.FromDateTime(DateTime.Today));
+    public bool AppliesOn(DateTime startsAt) => DateOnly.FromDateTime(startsAt) >= ValidFrom && DateOnly.FromDateTime(startsAt) <= ValidUntil;
+    public string AvailabilityOn(DateOnly today) => today > ValidUntil ? "Demo period ended" : today < ValidFrom
+        ? $"Demo period starts {ValidFrom:dd MMM yyyy}" : $"Demo period: {ValidFrom:dd MMM yyyy} – {ValidUntil:dd MMM yyyy}";
 }

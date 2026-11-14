@@ -5,6 +5,12 @@ using Activity = CrewHop.Models.Activity;
 
 namespace CrewHop.ViewModels;
 
+// Each group retains the original catalog objects used by its existing card template.
+public sealed class SearchResultGroup(string name, IEnumerable<object> results) : List<object>(results)
+{
+    public string Name { get; } = name;
+}
+
 public class SearchViewModel : INotifyPropertyChanged
 {
     private readonly CatalogSearch search;
@@ -25,6 +31,7 @@ public class SearchViewModel : INotifyPropertyChanged
 
     public IReadOnlyList<Place> Places { get; private set; } = [];
     public IReadOnlyList<Activity> Activities { get; private set; } = [];
+    public IReadOnlyList<SearchResultGroup> Groups { get; private set; } = [];
     public bool HasPlaces => Places.Count > 0;
     public bool HasActivities => Activities.Count > 0;
     public bool IsEmpty => !HasPlaces && !HasActivities;
@@ -41,6 +48,10 @@ public class SearchViewModel : INotifyPropertyChanged
     {
         // Re-run the same query after personal plans load as well as when the search text changes.
         (Places, Activities) = search.Search(query);
+        var groups = new List<SearchResultGroup>();
+        if (HasPlaces) groups.Add(new("Places", Places));
+        if (HasActivities) groups.Add(new("Activities", Activities));
+        Groups = groups;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }
 
