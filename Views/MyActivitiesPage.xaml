@@ -1,21 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
-             x:Class="CrewHop.Views.MyActivitiesPage" x:DataType="vm:MyActivitiesViewModel" Title="My activities" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+             x:Class="CrewHop.Views.MyActivitiesPage" x:DataType="vm:MyActivitiesViewModel" Title="My activities" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False" SafeAreaEdges="All">
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
             <Label Text="Your plans" Style="{StaticResource Title}" />
             <Label Text="Your plans and joined samples are saved on this device." Style="{StaticResource Secondary}" />
             <Button Text="Create activity" Clicked="OnCreateClicked" />
+            <controls:ReminderSettingsView x:Name="ReminderSettings" />
             <Label Text="Loading your activities…" IsVisible="{Binding IsBusy}" />
             <VerticalStackLayout IsVisible="{Binding HasError}" Spacing="12">
                 <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
                 <Button Text="Try again" Clicked="OnRetryClicked" />
             </VerticalStackLayout>
             <VerticalStackLayout IsVisible="{Binding ShowResults}" Spacing="12">
+                <Label Text="Show activities" FontFamily="JakartaSemibold" />
+                <Picker Title="Activity section" ItemsSource="{Binding Sections}" SelectedItem="{Binding Section}" AutomationId="HistorySectionPicker" />
+                <Picker Title="Participation filter" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" AutomationId="HistoryFilterPicker" />
+                <Label Text="{Binding SectionNotice}" Style="{StaticResource Secondary}" />
                 <Label Text="{Binding Summary}" Style="{StaticResource SectionTitle}" />
                 <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12">
-                    <Label Text="No saved activities yet" Style="{StaticResource CardTitle}" />
+                    <Label Text="{Binding EmptyMessage}" Style="{StaticResource CardTitle}" />
                     <Label Text="Create your own plan above, or explore and join a sample activity." />
                     <Button Text="Explore activities" Clicked="OnExploreClicked" />
                 </VerticalStackLayout>

@@ -43,18 +43,20 @@ static class CreationChecks
             await restarted.LoadAsync();
             check(freshCatalog.Created.Single().Id == record.Id && freshCatalog.Activities.Select(a => a.Id).Order().SequenceEqual(freshCatalog.SampleActivities.Select(a => a.Id).Append(record.Id).Order()), "Fresh startup restores own activities alongside samples");
             check(new CatalogSearch(freshCatalog).Search("kaffe harbour").Activities.Single().Id == record.Id, "Created name and location are searchable after restart");
-            var participation = new ActivityParticipation(freshCatalog, new TestStore());
+            var participation = new ActivityParticipation(freshCatalog, new TestStore(), localNow: () => new DateTime(2026, 11, 14, 12, 0, 0));
             await participation.SetJoinedAsync("coffee-conversation", true);
             var mine = new MyActivitiesViewModel(participation, restarted, freshCatalog);
             await mine.RefreshAsync();
-            check(mine.Activities.Count == 2 && mine.Activities[0].IsCreatedByYou, "My activities combines own plans with joined samples");
-            var detail = new ActivityDetailViewModel(freshCatalog, participation);
+            mine.Reclassify(new DateTime(2026, 11, 14, 12, 0, 0));
+            check(mine.Activities.Count == 2 && mine.Activities[1].IsCreatedByYou, "My activities combines own plans with joined samples");
+            var detail = new ActivityDetailViewModel(freshCatalog, participation, localNow: () => new DateTime(2026, 11, 14, 12, 0, 0));
             detail.Load(record.Id);
             check(detail.IsAvailable && !detail.CanChangeParticipation && detail.Activity.IsCreatedByYou && !detail.HasParticipationMessage,
                 "Own detail shows ownership without demo participation controls or messages");
             check(await participation.SetJoinedAsync(record.Id, true) is not null, "Created plans cannot acquire demo membership");
             await participation.SetJoinedAsync("coffee-conversation", false);
             await mine.RefreshAsync();
+            mine.Reclassify(new DateTime(2026, 11, 14, 12, 0, 0));
             check(mine.Activities.Single().Id == record.Id, "Leaving a sample preserves the user's own plan");
 
             var second = record with { Id = "local-" + Guid.NewGuid().ToString("N"), Name = "Another plan" };
@@ -112,7 +114,7 @@ static class CreationChecks
             var restarted = new CreatedActivities(catalog, store);
             check(await restarted.LoadAsync() is null, "A plan outside the active calendar range still loads");
             var result = new CatalogSearch(catalog).Search("future pier").Activities.Single();
-            var detail = new ActivityDetailViewModel(catalog, new ActivityParticipation(catalog, new TestStore()));
+            var detail = new ActivityDetailViewModel(catalog, new ActivityParticipation(catalog, new TestStore(), localNow: () => new DateTime(2026, 11, 14, 12, 0, 0)), localNow: () => new DateTime(2026, 11, 14, 12, 0, 0));
             detail.Load(result.Id);
             var after = await File.ReadAllBytesAsync(path);
             check(detail.IsAvailable && detail.Activity.Schedule == "Tue, 2 May 2090 · 18:30" &&

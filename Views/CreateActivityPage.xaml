@@ -21,6 +21,7 @@
                     <Entry Text="{Binding CapacityText}" Keyboard="Numeric" Placeholder="Including you; leave blank for no limit" AutomationId="ActivityCapacityInput" />
                     <Label Text="A personal plan has only you connected locally. It is not shared with other users." Style="{StaticResource Secondary}" FontSize="12" />
                 </VerticalStackLayout>
+                <Label Text="{Binding SimilarNotice}" IsVisible="{Binding HasSimilarNotice}" Style="{StaticResource InfoLabel}" />
                 <VerticalStackLayout IsVisible="{Binding HasPromotion}" Spacing="6">
                     <Label Text="Related demo offer" FontFamily="JakartaSemibold" />
                     <Label Text="{Binding PromotionNotice}" Style="{StaticResource InfoLabel}" />

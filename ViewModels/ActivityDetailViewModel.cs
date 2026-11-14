@@ -4,8 +4,9 @@ using Activity = CrewHop.Models.Activity;
 
 namespace CrewHop.ViewModels;
 
-public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipation participation, CreatedActivities? created = null) : INotifyPropertyChanged
+public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipation participation, CreatedActivities? created = null, Func<DateTime>? localNow = null) : INotifyPropertyChanged
 {
+    private DateTime LocalNow => localNow?.Invoke() ?? DateTime.Now;
     private string? activityId;
     public Activity Activity { get; private set; } = new();
     public bool IsAvailable { get; private set; }
@@ -18,10 +19,11 @@ public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipatio
     public bool HasError => ErrorMessage.Length > 0;
     public bool NeedsLoadRetry => HasError && !participation.IsLoaded;
     public bool CanManage => IsAvailable && Activity.IsCreatedByYou && created is not null && !IsBusy;
+    public bool CanCreateSimilar => IsAvailable && !IsBusy && (Activity.IsCreatedByYou || Activity.IsJoined);
     public bool CanCancel => CanManage && !Activity.IsCancelled;
     // Leaving remains possible when a sample is full or cancelled.
-    public bool CanChangeParticipation => IsAvailable && Activity.IsSample && participation.IsLoaded && !IsBusy && (Activity.IsJoined || Activity.CanJoin);
-    public string ActionText => IsBusy ? "Please wait…" : Activity.IsJoined ? "Leave activity" : Activity.IsCancelled ? "Cancelled" : !Activity.CanJoin ? "Activity full" : "Join activity";
+    public bool CanChangeParticipation => IsAvailable && Activity.IsSample && participation.IsLoaded && !IsBusy && (Activity.IsJoined || Activity.CanJoinAt(LocalNow));
+    public string ActionText => IsBusy ? "Please wait…" : Activity.IsJoined ? "Leave activity" : Activity.IsCancelled ? "Cancelled" : Activity.StartsAt <= LocalNow ? "Past activity" : !Activity.CanJoinAt(LocalNow) ? "Activity full" : "Join activity";
     public bool HasParticipationMessage => Activity.IsSample && Activity.ParticipationLoaded;
     public string ParticipationMessage => !HasParticipationMessage ? "" : Activity.IsJoined
         ? "You're in. Your choice is saved on this device."

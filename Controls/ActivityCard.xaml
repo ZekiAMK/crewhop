@@ -6,7 +6,7 @@
         <VerticalStackLayout Spacing="6">
             <VerticalStackLayout Spacing="2">
                 <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-                <Label Text="{Binding Category, StringFormat='Sample · {0}'}" IsVisible="{Binding IsSample}" Style="{StaticResource Secondary}" />
+                <Label Text="{Binding Category, StringFormat='Sample · {0}'}" Style="{StaticResource Secondary}" />
             </VerticalStackLayout>
             <VerticalStackLayout Spacing="2">
                 <Label Text="{Binding Schedule}" FontFamily="JakartaSemibold" />
@@ -17,6 +17,7 @@
                 <Label Text="{Binding ParticipationLabel}" Style="{StaticResource Secondary}" />
             </VerticalStackLayout>
             <Label Text="{Binding ContentNotice}" IsVisible="{Binding IsCreatedByYou}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding PromotionLabel, StringFormat='Demo offer · {0}'}" IsVisible="{Binding HasPromotionLabel}" Style="{StaticResource InfoLabel}" />
             <Label Text="{Binding CapacityLabel}" Style="{StaticResource Secondary}" FontSize="12" />
             <Label Text="Cancelled" IsVisible="{Binding IsCancelled}" Style="{StaticResource ErrorLabel}" />
             <HorizontalStackLayout Spacing="8">

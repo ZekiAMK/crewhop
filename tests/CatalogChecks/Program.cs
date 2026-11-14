@@ -25,7 +25,7 @@ Check(search.Search("Salling Strøget").Places.Single().Id == "sample-clothing",
 Check(search.Search("coffee newcomers").Activities.Single().Id == "coffee-conversation", "Terms can match across name and description");
 Check(search.Search("quiet coursework").Activities.Single().Id == "study-company", "Activity descriptions are searchable");
 Check(search.Search("cafe newcomers").Activities.Single().Id == "coffee-conversation", "Unaccented cafe matches café");
-Check(search.Search("football saturday").Activities.Single().Id == "friendly-kickabout", "Category and schedule can be combined");
+Check(search.Search("football 21").Activities.Single().Id == "friendly-kickabout", "Category and dated schedule can be combined");
 var originalCulture = CultureInfo.CurrentCulture;
 try
 {
@@ -55,7 +55,7 @@ vm.Query = "";
 Check(notifications == previousNotifications, "An unchanged query does not refresh results");
 
 var placeDetail = new PlaceDetailViewModel(catalog);
-var activityDetail = new ActivityDetailViewModel(catalog, new ActivityParticipation(catalog, new TestStore()));
+var activityDetail = new ActivityDetailViewModel(catalog, new ActivityParticipation(catalog, new TestStore(), localNow: () => new DateTime(2026, 11, 14, 12, 0, 0)), localNow: () => new DateTime(2026, 11, 14, 12, 0, 0));
 foreach (var place in catalog.Places)
 {
     placeDetail.Load(place.Id);
@@ -110,4 +110,6 @@ await CreationChecks.Run(Check);
 await ActivityManagementChecks.Run(Check);
 await PromotionChecks.Run(Check);
 await LocationChecks.Run(Check);
+await HistoryChecks.Run(Check);
+await ReminderHookChecks.Run(Check);
 Console.WriteLine($"{checks} total checks passed.");

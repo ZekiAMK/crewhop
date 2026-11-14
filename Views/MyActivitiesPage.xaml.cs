@@ -5,6 +5,8 @@ namespace CrewHop.Views;
 public partial class MyActivitiesPage : ContentPage
 {
     private readonly MyActivitiesViewModel viewModel;
+    private IDispatcherTimer? historyTimer;
+    private bool appearing;
 
     public MyActivitiesPage(MyActivitiesViewModel viewModel)
     {
@@ -16,10 +18,26 @@ public partial class MyActivitiesPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        appearing = true;
         // Rebuild the saved list when returning from a detail or creation page.
         await viewModel.RefreshAsync();
+        await ReminderSettings.RefreshAsync();
+        if (!appearing) return;
+        historyTimer ??= Dispatcher.CreateTimer();
+        historyTimer.Interval = TimeSpan.FromSeconds(15);
+        historyTimer.Tick -= OnHistoryTick;
+        historyTimer.Tick += OnHistoryTick;
+        historyTimer.Start();
     }
 
+    protected override void OnDisappearing()
+    {
+        appearing = false;
+        historyTimer?.Stop();
+        base.OnDisappearing();
+    }
+
+    private void OnHistoryTick(object? sender, EventArgs e) => viewModel.Reclassify(DateTime.Now);
     private async void OnRetryClicked(object? sender, EventArgs e) => await viewModel.RefreshAsync();
     private async void OnExploreClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("//activities");
     private async void OnCreateClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("create-activity");

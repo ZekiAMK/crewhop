@@ -17,8 +17,11 @@ public class Activity : INotifyPropertyChanged
     public DateTime? StartsAt { get; init; }
     public int? Capacity { get; init; }
     public bool IsCancelled { get; init; }
+    public string PromotionLabel { get; internal set; } = "";
+    public bool HasPromotionLabel => PromotionLabel.Length > 0;
     public string? PromotionId { get; init; }
-    public bool CanJoin => IsSample && !IsCancelled && (Capacity is null || DisplayParticipantCount < Capacity);
+    public bool CanJoinAt(DateTime now) => IsSample && !IsCancelled && (StartsAt is null || StartsAt > now) && (Capacity is null || DisplayParticipantCount < Capacity);
+    public bool CanJoin => CanJoinAt(DateTime.Now);
     public string StateLabel => IsCancelled ? "Cancelled" : "Available";
     public string CapacityLabel => Capacity is null ? "No capacity limit" : $"{DisplayParticipantCount} / {Capacity} places";
     public string Kind { get; init; } = "Social activity";

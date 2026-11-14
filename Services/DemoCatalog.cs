@@ -7,12 +7,23 @@ public static class DemoCatalog
 {
     public static IReadOnlyList<Activity> Activities(IReadOnlyList<Place> places)
     {
+        // Fixed fictional local dates deliberately do not advance when the app restarts.
+        var dates = new Dictionary<string, DateTime> {
+            ["coffee-conversation"] = new(2026, 11, 20, 16, 0, 0), ["friendly-kickabout"] = new(2026, 11, 21, 14, 0, 0),
+            ["bowling-together"] = new(2026, 11, 21, 18, 0, 0), ["study-company"] = new(2026, 11, 16, 10, 0, 0),
+            ["dinner-company"] = new(2026, 11, 19, 18, 30, 0), ["language-table"] = new(2026, 11, 17, 17, 0, 0),
+            ["board-games"] = new(2026, 11, 8, 14, 0, 0), ["harbour-hello"] = new(2026, 11, 18, 16, 30, 0),
+            ["basketball-plan"] = new(2026, 11, 15, 11, 0, 0), ["easy-run"] = new(2026, 11, 21, 9, 0, 0),
+            ["gym-company"] = new(2026, 11, 16, 17, 30, 0), ["cinema-company"] = new(2026, 11, 20, 19, 0, 0),
+            ["escape-team"] = new(2026, 11, 21, 16, 0, 0), ["gaming-evening"] = new(2026, 11, 19, 17, 0, 0),
+            ["university-welcome"] = new(2026, 11, 11, 12, 0, 0), ["international-hello"] = new(2026, 11, 18, 15, 0, 0)
+        };
         Activity Plan(string id, string name, string category, string venueId, string schedule, int count, int capacity, string description, bool cancelled = false)
         {
             var venue = places.Single(p => p.Id == venueId);
             return new Activity { Id = id, Name = name, Category = category, PlaceId = venue.Id,
                 Location = venue.Name, Latitude = venue.Latitude, Longitude = venue.Longitude,
-                Schedule = schedule, ParticipantCount = count, Capacity = capacity, IsCancelled = cancelled,
+                StartsAt = dates[id], Schedule = "Demo · " + CreatedActivity.FormatSchedule(dates[id]), ParticipantCount = count, Capacity = capacity, IsCancelled = cancelled,
                 Description = description + " Fictional demo only: no host, reservation or confirmed gathering. The venue has not organised this activity." };
         }
         return new[]

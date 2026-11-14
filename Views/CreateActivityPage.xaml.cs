@@ -9,6 +9,7 @@ public partial class CreateActivityPage : ContentPage, IQueryAttributable
     private readonly Services.SampleCatalog catalog;
     private bool initialized;
     private string? editId;
+    private string? similarId;
     private string? promotionId;
 
     public CreateActivityPage(CreateActivityViewModel viewModel, Services.SampleCatalog catalog)
@@ -29,6 +30,7 @@ public partial class CreateActivityPage : ContentPage, IQueryAttributable
     {
         if (initialized) return;
         editId = query.TryGetValue("editId", out var edit) ? edit as string : null;
+        similarId = query.TryGetValue("similarId", out var similar) ? similar as string : null;
         promotionId = query.TryGetValue("promotionId", out var offer) ? offer as string : null;
     }
 
@@ -39,6 +41,15 @@ public partial class CreateActivityPage : ContentPage, IQueryAttributable
         initialized = true;
         // A fresh route seeds the form once; returning from another page must retain the draft.
         if (editId is not null) await viewModel.LoadForEditAsync(editId);
+        else if (similarId is not null)
+        {
+            // Resolve the saved source after stores load, including owned records after a restart.
+            var error = await viewModel.LoadSourceAsync();
+            if (error is not null) viewModel.ReportMissingSource(error);
+            else if (catalog.FindActivity(similarId) is { } source && (source.IsCreatedByYou || source.IsJoined))
+                viewModel.ApplySimilar(source, catalog.PromotionsForActivity(source.Id).FirstOrDefault(), DateTime.Now);
+            else viewModel.ReportMissingSource();
+        }
         else if (catalog.FindPromotion(promotionId) is { } promotion) viewModel.ApplyPromotion(promotion);
         Title = viewModel.IsEditing ? "Edit activity" : "Create activity";
     }

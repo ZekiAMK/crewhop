@@ -3,6 +3,7 @@ using CrewHop.ViewModels;
 using CrewHop.Views;
 using Microsoft.Extensions.Logging;
 using SkiaSharp.Views.Maui.Controls.Hosting;
+using CrewHop.Services.Reminders;
 
 namespace CrewHop;
 
@@ -11,6 +12,8 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
+        ActivityReminders.Initialize(FileSystem.Current.AppDataDirectory,
+            new AndroidReminderPlatform(global::Android.App.Application.Context));
         builder.UseMauiApp<App>().UseSkiaSharp().ConfigureFonts(fonts =>
         {
             // Static instances keep the approved weights predictable in Android native controls.
@@ -25,9 +28,11 @@ public static class MauiProgram
         builder.Services.AddSingleton<CrewHop.Services.Location.ILocationProvider, CrewHop.Services.Location.MauiLocationProvider>();
         builder.Services.AddSingleton<CrewHop.Services.Location.LocationDiscovery>();
         builder.Services.AddSingleton<IJoinedActivityStore>(_ => new FileJoinedActivityStore(FileSystem.Current.AppDataDirectory));
-        builder.Services.AddSingleton<ActivityParticipation>();
+        builder.Services.AddSingleton(sp => new ActivityParticipation(sp.GetRequiredService<SampleCatalog>(),
+            sp.GetRequiredService<IJoinedActivityStore>(), async () => { await ActivityReminders.ReconcileAsync(); }));
         builder.Services.AddSingleton<ICreatedActivityStore>(_ => new FileCreatedActivityStore(FileSystem.Current.AppDataDirectory));
-        builder.Services.AddSingleton<CreatedActivities>();
+        builder.Services.AddSingleton(sp => new CreatedActivities(sp.GetRequiredService<SampleCatalog>(),
+            sp.GetRequiredService<ICreatedActivityStore>(), async () => { await ActivityReminders.ReconcileAsync(); }));
         // Pushed routes get fresh screen state; Shell itself retains tabs that are already open.
         builder.Services.AddTransient<CreateActivityViewModel>();
         builder.Services.AddTransient<CreateActivityPage>();

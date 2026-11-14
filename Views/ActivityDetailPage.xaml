@@ -35,6 +35,7 @@
                     <Button Text="Cancel activity" IsEnabled="{Binding CanCancel}" Clicked="OnCancel" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6" AutomationId="CancelActivityButton" />
                     <Button Text="Delete activity" IsEnabled="{Binding CanManage}" Clicked="OnDelete" Style="{StaticResource SecondaryButton}" Margin="0,0,0,6" AutomationId="DeleteActivityButton" />
                 </FlexLayout>
+                <Button Text="Create similar activity" Clicked="OnCreateSimilar" IsVisible="{Binding CanCreateSimilar}" Style="{StaticResource SecondaryButton}" AutomationId="CreateSimilarButton" />
                 <Button Text="View venue" Clicked="OnVenue" IsVisible="{Binding HasVenue}" Style="{StaticResource SecondaryButton}" />
                 <Label Text="{Binding PromotionScheduleNotice}" IsVisible="{Binding HasPromotionScheduleNotice}" Style="{StaticResource InfoLabel}" />
                 <VerticalStackLayout IsVisible="{Binding HasPromotions}" Spacing="6">

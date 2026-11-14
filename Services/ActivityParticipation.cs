@@ -3,7 +3,7 @@ using Activity = CrewHop.Models.Activity;
 
 namespace CrewHop.Services;
 
-public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivityStore store)
+public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivityStore store, Func<Task>? remindersChanged = null, Func<DateTime>? localNow = null)
 {
     // Serialize the read, write and catalog update so simultaneous taps cannot lose a choice.
     private readonly SemaphoreSlim gate = new(1, 1);
@@ -35,8 +35,11 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
             // Check under the same gate as the write; leaving remains possible after cancellation/full capacity.
             if (catalog.FindActivity(id) is not { IsSample: true } activity)
                 return "This activity is no longer available. Go back and choose another one.";
-            if (joined && !activity.CanJoin)
-                return activity.IsCancelled ? "This activity has been cancelled." : "This activity has reached its capacity.";
+            var now = localNow?.Invoke() ?? DateTime.Now;
+            if (joined && !activity.CanJoinAt(now))
+                return activity.IsCancelled ? "This activity has been cancelled."
+                    : activity.StartsAt <= now ? "This activity is in the past. You can create a similar plan with a new date."
+                    : "This activity has reached its capacity.";
 
             var next = new HashSet<string>(joinedIds, StringComparer.Ordinal);
             if (joined) next.Add(id);
@@ -50,6 +53,12 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
             // Publish the choice to other screens only after the file replacement succeeds.
             joinedIds = next;
             ApplyToCatalog();
+            // Participation is already saved; reminder failures are reported separately by the reminder service.
+            if (remindersChanged is not null)
+            {
+                try { await remindersChanged(); }
+                catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Reminder update failed: {ex.GetType().Name}"); }
+            }
             return null;
         }
         finally { gate.Release(); }

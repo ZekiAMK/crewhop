@@ -3,7 +3,7 @@ using CrewHop.Models;
 
 namespace CrewHop.Services;
 
-public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivityStore store)
+public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivityStore store, Func<Task>? remindersChanged = null)
 {
     // Each save appends to the full snapshot, so it must wait for any earlier write.
     private readonly SemaphoreSlim gate = new(1, 1);
@@ -50,6 +50,7 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
             }
             records = next;
             catalog.SetCreatedActivities(records);
+            await UpdateRemindersAsync();
             return null;
         }
         finally { gate.Release(); }
@@ -81,6 +82,7 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
             // Search and My activities only see a new plan after it is saved.
             records = next;
             catalog.SetCreatedActivities(records);
+            await UpdateRemindersAsync();
             return null;
         }
         finally { gate.Release(); }
@@ -100,6 +102,14 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
         {
             return "Your created activities couldn't be loaded. Try again. Your saved file has not been changed.";
         }
+    }
+
+    private async Task UpdateRemindersAsync()
+    {
+        // The activity is already durable. Reminder failure must not turn a successful save into a retry.
+        if (remindersChanged is null) return;
+        try { await remindersChanged(); }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Reminder update failed: {ex.GetType().Name}"); }
     }
 
     private static bool IsStorageError(Exception ex) =>

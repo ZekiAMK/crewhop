@@ -90,7 +90,7 @@ static class ActivityManagementChecks
             check(!full.CanJoin && !cancelled.CanJoin && new Activity { Capacity = 1 }.CanJoin, "Capacity and cancellation affect join availability");
             var joinCatalog = new SampleCatalog();
             var joinStore = new TestStore();
-            var participation = new ActivityParticipation(joinCatalog, joinStore);
+            var participation = new ActivityParticipation(joinCatalog, joinStore, localNow: () => new DateTime(2026, 11, 14, 12, 0, 0));
             check(await participation.SetJoinedAsync("board-games", true) is not null && !joinCatalog.FindActivity("board-games")!.IsJoined,
                 "Full demo activity cannot be joined through the service");
             check(await participation.SetJoinedAsync("university-welcome", true) is not null,
@@ -107,7 +107,7 @@ static class ActivityManagementChecks
             check(await participation.SetJoinedAsync("gaming-evening", false) is null && joinCatalog.FindActivity("gaming-evening")!.DisplayParticipantCount == 0,
                 "A locally joined full activity can always be left");
             await joinStore.WriteAsync(["university-welcome"]);
-            var previouslyJoinedCancelled = new ActivityParticipation(new SampleCatalog(), joinStore);
+            var previouslyJoinedCancelled = new ActivityParticipation(new SampleCatalog(), joinStore, localNow: () => new DateTime(2026, 11, 14, 12, 0, 0));
             check(await previouslyJoinedCancelled.SetJoinedAsync("university-welcome", false) is null && previouslyJoinedCancelled.JoinedActivities.Count == 0,
                 "A previously joined cancelled activity can always be left");
             check(ActivityCategories.All.Count == 18 && ActivityCategories.All.Distinct().Count() == 18, "Reusable activity categories are flat and unique");

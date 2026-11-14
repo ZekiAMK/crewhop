@@ -12,12 +12,16 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
     private CreatedActivity? original;
     private Promotion? promotion;
     private string? preservedPlaceId;
+    private string? copiedCategory;
+    private bool isSimilar;
+    public string SimilarNotice { get; private set; } = "";
+    public bool HasSimilarNotice => SimilarNotice.Length > 0;
     private string location = "";
     public string Name { get; set; } = "";
     public string Description { get; set; } = "";
     public string Category { get; set; } = "Casual meetup";
-    public IReadOnlyList<string> Categories => original is not null && !ActivityCategories.All.Contains(original.Category)
-        ? ActivityCategories.All.Append(original.Category).ToArray() : ActivityCategories.All;
+    public IReadOnlyList<string> Categories => (original?.Category ?? copiedCategory) is string legacy && !ActivityCategories.All.Contains(legacy)
+        ? ActivityCategories.All.Append(legacy).ToArray() : ActivityCategories.All;
     public string CapacityText { get; set; } = "";
     public string Location
     {
@@ -68,6 +72,8 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
             if (!HasPromotion) return "";
             if (promotion is null) return "Linked demonstration promotion retained. Its details are unavailable.";
             var date = Date is not null && Time is not null ? Date.Value.Date + Time.Value : (DateTime?)null;
+            if (isSimilar && date is not null && !promotion.AppliesOn(date.Value))
+                return "The original demo offer is outside the chosen date's validity and will not be retained. The venue is still copied.";
             return date is not null && !promotion.AppliesOn(date.Value)
                 ? "Demo offer · the activity is outside the promotion period; the offer may not apply."
                 : "Demo offer · not redeemable. No real discount or business partnership is promised.";
@@ -94,6 +100,7 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
             if (HasError) return false;
             var record = await activities.FindAsync(id);
             if (record is null) { ErrorMessage = "Your activity is no longer available."; return false; }
+            isSimilar = false;
             original = record; draftId = record.Id;
             Name = record.Name; Description = record.Description; Category = record.Category;
             Date = record.StartsAt.Date; Time = record.StartsAt.TimeOfDay;
@@ -111,8 +118,43 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
         finally { IsBusy = false; Notify(); }
     }
 
+    public Task<string?> LoadSourceAsync() => activities.LoadAsync();
+
+    public void ReportMissingSource(string? error = null)
+    {
+        Date = null; Time = null;
+        ErrorMessage = error ?? "This saved activity is no longer available to copy. Go back and choose another plan.";
+        Notify();
+    }
+
+    public void ApplySimilar(Activity source, Promotion? relatedPromotion, DateTime now)
+    {
+        // A copy is a new draft, never an edit; the user must explicitly choose both schedule fields.
+        original = null; isSimilar = true;
+        draftId = "local-" + Guid.NewGuid().ToString("N");
+        Name = source.Name; Description = source.Description; Category = copiedCategory = source.Category;
+        CapacityText = source.Capacity?.ToString(CultureInfo.InvariantCulture) ?? "";
+        selectedPlace = KnownPlaces.FirstOrDefault(p => p.Id == source.PlaceId);
+        preservedPlaceId = source.PlaceId; location = source.Location;
+        LatitudeText = source.Latitude?.ToString("R", CultureInfo.InvariantCulture) ?? "";
+        LongitudeText = source.Longitude?.ToString("R", CultureInfo.InvariantCulture) ?? "";
+        Date = null; Time = null;
+        promotion = null; PromotionId = null;
+        SimilarNotice = "New plan copied. Choose a new date and time before saving.";
+        if (relatedPromotion is not null && relatedPromotion.ValidUntil >= DateOnly.FromDateTime(now) && relatedPromotion.PlaceId == source.PlaceId)
+        {
+            promotion = relatedPromotion; PromotionId = relatedPromotion.Id;
+            SimilarNotice += " The demo offer is retained; check its period against your new date.";
+        }
+        else if (source.PromotionId is not null || relatedPromotion is not null)
+            SimilarNotice += " The previous offer expired or is unavailable and has been removed.";
+        IsSaved = false; ErrorMessage = "";
+        Notify();
+    }
+
     public void ApplyPromotion(Promotion value)
     {
+        isSimilar = false;
         SelectedPlace = KnownPlaces.FirstOrDefault(p => p.Id == value.PlaceId) ?? value.Place;
         promotion = value; PromotionId = value.Id;
         Category = string.IsNullOrWhiteSpace(value.SuggestedCategory) ? "Casual meetup" : value.SuggestedCategory;
@@ -136,9 +178,11 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
             // A known venue supplies its own position; free text never implies a guessed location.
             var lat = SelectedPlace is not null ? SelectedPlace.Latitude : ParseCoordinate(LatitudeText);
             var lon = SelectedPlace is not null ? SelectedPlace.Longitude : ParseCoordinate(LongitudeText);
+            // An old offer must not become an active association on a newly scheduled copy.
+            var savedPromotionId = isSimilar && (promotion is null || !promotion.AppliesOn(startsAt)) ? null : PromotionId;
             var record = new CreatedActivity(draftId, Name.Trim(), startsAt,
                 SelectedPlace?.Name ?? Location.Trim(), SelectedPlace?.Id ?? preservedPlaceId, lat, lon,
-                Description.Trim(), Category, ParseCapacity(), original?.IsCancelled ?? false, PromotionId);
+                Description.Trim(), Category, ParseCapacity(), original?.IsCancelled ?? false, savedPromotionId);
             ErrorMessage = (IsEditing ? await activities.UpdateAsync(record) : await activities.SaveAsync(record)) ?? "";
             IsSaved = !HasError;
             return IsSaved;
