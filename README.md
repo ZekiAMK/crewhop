@@ -14,31 +14,33 @@ Repository: [ZekiAMK/crewhop](https://github.com/ZekiAMK/crewhop) (private). Loc
 
 ## Current scope
 
-Version **0.7.1** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
+Version **0.8.0** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
 
-Aarhus is the initial city, independently of the phone’s physical location. Five real venues have verified addresses, coordinates and source links in `Services/SampleCatalog.cs`. Built-in activities, times, attendance and the promotion remain fictional; no venue partnership is implied. Your activities stay on this device.
+Aarhus is the discovery city, independently of the phone’s physical location. The bundled catalogue has 90 real Aarhus places: five retained official-source venues and 85 OpenStreetMap records retrieved on 14 November 2026. The snapshot contains coordinates, source links and optional contact/opening-hours fields; missing addresses stay blank. It is not live verification of business operations. The 16 demonstration activities, their attendance and six promotions remain fictional. Your own plans stay on this device.
 
 | Area | Available now | Still planned |
 | --- | --- | --- |
 | Navigation | Four native bottom tabs; Home shortcuts; search and detail pages with Back navigation | Account and social flows |
 | Home | Branded welcome, categories, search and tappable sample cards | Actual popularity and verified student deals |
 | Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
-| Discover | Category/search filtering of five verified Aarhus locations and activities; embedded Mapsui map/list switch, selectable pins, details and one labeled demo offer | Live listings, actual popularity and verified deals |
-| Activities | Create a personal activity; four samples with details and local join/leave; persistent My activities | Publishing/inviting others, public events, shared attendance and attendee profiles |
+| Discover | 90 places, optional foreground location, straight-line distances, nearby filtering; synchronized Mapsui Map/List, sourced details and six demo offers | Live listings, actual popularity and verified deals |
+| Activities | Create, edit, cancel and delete local plans; 18 categories; 16 demos with join/leave and capacity limits; persistent My activities | Publishing/inviting others, public events, shared attendance and attendee profiles |
 | Profile | My activities entry and account/friends/settings preview | Authentication, profile management, privacy controls |
 
-No backend, account, messaging, notifications, GPS tracking, paid API or business integration is configured. The student offer is fictional and cannot be redeemed. Joined IDs and created plans remain in separate app-private JSON files. The embedded map uses Mapsui.Maui 5.1.0 and OpenStreetMap street tiles, with attribution, an application User-Agent and disk caching. Browsing Aarhus needs no location permission, API key or billing account. See [map configuration and limits](docs/maps-and-splash-assessment.md).
+No backend, account, messaging, notifications, background location tracking, paid API or Business Web Portal integration is configured. Every offer is fictional and cannot be redeemed. Joined IDs and created plans remain in separate app-private JSON files. The embedded map uses Mapsui.Maui 5.1.0 and OpenStreetMap street tiles, with attribution, an application User-Agent and disk caching. Browsing Aarhus needs no location permission, API key or billing account. See [map configuration and limits](docs/maps-and-splash-assessment.md).
 
-The map frames located results on entry and when search or category filters change. Ordinary refreshes and Map/List switching preserve manual exploration. Counts distinguish mapped records from distinct locations; the location picker makes coincident places and activities individually accessible. Plans without coordinates stay in List view with a clear label. The built-in catalog contains nine mapped records at five locations; saved plans can add more.
+The map frames located results on entry and when search or category filters change. Ordinary refreshes and Map/List switching preserve manual exploration. Counts distinguish mapped records from distinct locations; the location picker makes coincident places and activities individually accessible. Plans without coordinates stay in List view with a clear label. The catalogue contains 90 places and 16 mapped demo activities; saved plans can add more.
+
+**My Location** requests a one-time foreground fix only when tapped. **Nearby options** controls sorting, radius and the manual Aarhus reference; tap the location status for full accuracy/failure information. Distances are straight-line estimates, never walking/driving routes. Location history is not stored. A device outside Aarhus does not change the discovery city.
 
 ## Create your own activity
 
 1. In Activities or My activities, tap **Create activity**.
-2. Enter a name, future date/time and meeting location. Choose a known place to reuse its coordinates, or optionally enter a custom latitude/longitude using decimal points.
+2. Enter a title, description, category, future date/time and meeting location. Capacity is optional and includes you. Choose a known place to reuse its coordinates, or enter a custom latitude/longitude using decimal points.
 3. Tap **Save activity**, then **View My activities**. Your plan also appears in local search.
 4. Close and reopen CrewHop: the name, date, time and location remain saved.
 
-Dates and times are stored as entered, with no time-zone conversion. Saving does not publish the activity, invite anyone or book a venue. A known place or valid coordinate pair gives the plan a pin; plans without coordinates remain available in List view. Legacy version 1 plans load without changing their saved files or locations. Editing/deleting created activities is not included in this version. Uninstalling or clearing app data removes local plans; no account recovery is connected. Validation and storage errors preserve the form entries for correction or retry.
+Dates and times are stored as entered, with no time-zone conversion. Saving does not publish the activity, invite anyone or book a venue. A known place or valid coordinate pair gives the plan a pin; plans without coordinates remain available in List view. Legacy version 1 plans remain readable. Open your plan’s details to edit, cancel or delete it. Cancellation retains the record and relationships; deletion asks for confirmation. An unchanged historical date can be retained while editing notes; new or rescheduled plans require a future date. Uninstalling or clearing app data removes local plans; no account recovery is connected. Validation and storage errors preserve the form entries for correction or retry.
 
 ## Try joining and leaving
 
@@ -54,17 +56,19 @@ These are local demo choices, not real bookings. Participant counts add your loc
 1. Tap **Search places & activities** on Home or **Search** on Discover or Activities.
 2. Try `coffee`, `Borggade`, `football`, or a category name. Results update as you type. All words must match the same record; matching ignores case and accents.
 3. Tap a result card or **View details**. Android Back returns to the same results and query.
-4. Clear the search to browse all five places and four sample activities and your saved activities. A query with no matches offers **Clear search**.
+4. Clear the search to browse all 90 places, 16 demonstration activities and your saved activities. A query with no matches offers **Clear search**.
 5. Open the map from Discover, Search or a located detail card. Switch Map/List, select a marker and open its existing details. Both views use the same query/category results.
-6. On Discover, try the demo offer's **View place** and **View activity** links. The matching details show the same related offer. Choosing Barbershops hides the restaurant offer and featured place; All restores them.
+6. Open a demo offer’s **View offer** page, then **Create activity**. Venue, coordinates, category and offer reference are prefilled; change the suggested title, add details and save. The plan retains stable `PlaceId` and `PromotionId` references and links back to its offer and venue. Changing venue or explicitly removing the association clears an incompatible offer. Period labels distinguish ended/future examples, and dates outside the offer period show a warning.
 
 ## Technology
+
+Real place data lives in [the bundled snapshot](Resources/Data/aarhus-places.json). It contains the bounded Overpass query, snapshot timestamp, individual OSM identifiers and source URLs. The 85 imported records are attributed to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL; that attribution is also available in Discover and Place Details. Seven business categories cover restaurants, cafés, barbers/hairdressers, clothing/shopping, entertainment, fitness/sports and other useful places. The app performs no live business-data API calls. Fictional activities and promotions are defined separately in `Services/DemoCatalog.cs`.
 
 - .NET 10, .NET MAUI 10.0.20 and C#
 - XAML views with typed compiled bindings
 - Simple MVVM; built-in dependency injection
 - MAUI Shell for navigation
-- Git and GitHub; the Aarhus map milestone uses `codex/aarhus-interactive-map`
+- Git and GitHub with feature-based development branches
 
 There is one application project. Package references include MAUI Controls, the .NET debug logger and Mapsui.Maui 5.1.0. No MVVM framework is used.
 
@@ -107,6 +111,8 @@ Run the console-based regression checks from the repository root:
 dotnet run --project tests/CatalogChecks/CatalogChecks.csproj
 dotnet run --project tests/MapTileChecks/MapTileChecks.csproj
 dotnet run --project tests/MapViewportChecks/MapViewportChecks.csproj
+dotnet run --project tests/LocationChecks/LocationChecks.csproj
+dotnet run --project tests/PlaceDataChecks/PlaceDataChecks.csproj
 ```
 
 The viewport checks use the same Mapsui version as the app to exercise framing after panning, overlapping coordinates, different canvas sizes and marker clearance around zoom controls. They complement physical-device checks of native layout, gestures and navigation.
@@ -118,7 +124,10 @@ CrewHop/
   App.xaml, AppShell.xaml      Application resources and tab routes
   MauiProgram.cs              Fonts and dependency registrations
   Models/                    Place and activity records
-  Services/SampleCatalog.cs   Verified venues and fictional activities/offers
+  Services/SampleCatalog.cs   Catalogue access and local filtering
+  Services/DemoCatalog.cs     Fictional activities and offers
+  Services/Location/          Optional location and nearby discovery
+  Resources/Data/            Attributed, preloaded Aarhus places
   ViewModels/                Screen data and local filtering
   Views/                     Tab, search, detail and My activities screens
   Controls/                  Reused brand header, place/activity cards and sample notice
@@ -144,16 +153,24 @@ CrewHop/
 
 Historical verification: version 0.6.0 (code 7) passed the ARM64 debug build with zero warnings or errors and all 82 source-linked checks. The S22 Ultra on Android 16 passed filtering, offer links, search, details, external map handoff/return, participation and personal-plan persistence. CrewHop stayed light while Android used dark mode. Original data and phone settings were preserved. Full-resolution poster images: [City discovery](docs/screenshots/060-city-discovery.png), [Activity details with Join](docs/screenshots/060-activity-details.png), [Events & activities](docs/screenshots/060-events-and-activities.png).
 
-The sample catalog is intentionally small and in memory; joined activity IDs and created activities persist in separate files in the app's data directory. Storage errors are surfaced without overwriting unreadable saved data. The tile layer reports loading/failure and offers retry; List view remains available when street tiles cannot load. Cached tiles may remain usable offline, but this is not an offline-download feature. The UI supports light/dark resources and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
+The preloaded catalogue is read locally; joined activity IDs and created activities persist in separate files in the app's data directory. Storage errors are surfaced without overwriting unreadable saved data. The tile layer reports loading/failure and offers retry; List view remains available when street tiles cannot load. Cached tiles may remain usable offline, but this is not an offline-download feature. The UI uses the approved light theme and scalable text, but this is not an accessibility certification. Phone layouts are the initial scope; tablet-specific navigation and other platforms need separate work. Performance, security and the 10,000-user requirement have not been validated.
 
-The next phase should agree a small end-to-end user journey and its acceptance criteria before choosing data storage, authentication or providers. Moderation, privacy and real listing provenance need design decisions before adding user or business content.
+Shared accounts, live business submissions and attendance need separate backend and privacy decisions. The current promotion-to-activity journey runs locally; no Business Web Portal integration is connected.
 
 Version **0.7.0 (code 8)** passed the ARM64 Android build with zero warnings/errors, 118 catalog/persistence/map-result checks and 15 tile-source checks on 13 November 2026. The S22 Ultra passed embedded street-map loading, marker/overlap selection, zoom controls and panning, search/category/Map–List consistency, details, join/leave restarts, and creation using both known places and manual coordinates. Offline cached tiles, uncached failure, List fallback and online Retry recovery also passed. The final APK received focused normal/130% text and navigation checks after a panel-only change that keeps **Open details** visible; the broad functional pass used the preceding build with the same data/map logic. Original saved files matched byte for byte, phone settings were restored, and no CrewHop crashes were observed. Physical pinch gestures were not automated.
 
 Version **0.7.1 (code 9)** fixes filters retaining an offscreen camera, markers partly hidden by zoom controls, and Back navigation replaying the original category. The ARM64 Android build passed with zero warnings/errors, alongside 123 catalog checks, 35 Mapsui viewport checks and 15 tile-source checks. The final APK passed the S22 Ultra category sweep, pan/zoom followed by filtering, Map/List synchronization, overlapping-record details, Back navigation and restart checks on 13 November 2026. Search-to-map entry, fresh place/activity focus links and keyboard dismissal when opening Map also passed. Saved JSON files matched the pre-update copies byte for byte, and checked phone settings were unchanged. Zoom buttons and drag gestures were tested; physical pinch gestures were not automated.
 
+Version **0.8.0 (code 10)** passed the ARM64 Android build with zero warnings/errors on 14 November 2026. An independent review ran all 655 checks: 509 catalogue/persistence/promotion checks, 44 location checks, 62 Mapsui viewport checks, 15 tile-source checks and 25 place-data checks. They cover the expanded source snapshot, distance/radius ordering, capacity/cancellation, failed-write preservation, legacy JSON defaults and promotion relationships through creation, reloading and editing.
+
+The S22 Ultra passed search-to-venue navigation, promotion details and prefill, saving/restarting a promotion-linked plan, related offer/venue/map navigation, overlapping-location selection, persisted edits/cancellation, confirmed deletion, full/cancelled participation guards and join/leave restarts. Testing found a crowded map selection panel and a Save button partly covered by Android navigation; both were corrected. The final APK's only change from the broad functional candidate was the form safe-area setting. Its focused pass verified custom coordinates, capacity validation, keyboard handling, fully visible Create/Edit Save buttons at 110% text, cold-start venue relationships, nearby nearest/1 km filtering, approximate location and map pan/zoom controls. The final approximate-location request used one initial permission flow and showed the current marker while retaining Aarhus as the discovery city. Earlier location-phase tests also covered precise location, permission denial and disabled location services.
+
+All temporary QA plans were deleted through the app. Original record IDs and field values were preserved; new optional fields contain their backward-compatible defaults. Joined choices matched the original file byte for byte. Display/settings and ungranted location permissions were restored, with location services enabled. The final app-process log had no fatal/unhandled exception or binding/XAML errors. Pinch gestures were not automated; GPS timeout/unavailable paths were checked automatically rather than forced on the final phone. Repeated approximate requests on the final APK were not retested; Android may offer a precision upgrade on a later request.
+
 ## Working together
 
-Use small commits on a dedicated feature branch for this follow-up. Build Android before pushing. Build outputs, local diagnostic captures, signing files and `.env` files are ignored; selected public-safe poster captures live in `docs/screenshots`. Never place credentials in code or commits. Keep `main` unchanged until the branch is ready to merge.
+Use feature-based branches such as `feature/user-location`, `feature/activity-management`, `fix/map-markers` or `refactor/activity-services`. New branches must not use tool-specific prefixes. Keep commits short, accurate and logically grouped; preserve actual authorship and existing history. Never force-push or rewrite shared history. After a normal fast-forward or merge, verify that remote `main` contains every tested commit; merged development branches may then be deleted.
+
+Build Android before pushing. Build outputs, local diagnostic captures, signing files and `.env` files are ignored; selected public-safe poster captures live in `docs/screenshots`. Never place credentials in code or commits. Keep `main` unchanged until the branch is ready to merge.
 
 Source inputs: the owner's Phase 0 brief, **ETE - Group Assignment 1.pdf** (concept) and **Technical requirements .pdf** (requirements). The original PDFs stay outside this repository. The concept document's market statements and assumptions are not treated as validated product claims.
