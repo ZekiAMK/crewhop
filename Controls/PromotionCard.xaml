@@ -10,7 +10,10 @@
                 <Label Text="{Binding Disclosure}" FontSize="13" />
             </Border>
             <Label Text="{Binding Description}" />
+            <Label Text="{Binding Availability}" Style="{StaticResource Secondary}" />
             <FlexLayout Direction="Row" Wrap="Wrap">
+                <Button Text="View offer" Clicked="OnOfferClicked" Margin="0,0,8,4"
+                        SemanticProperties.Description="{Binding Title, StringFormat='View demonstration offer: {0}'}" />
                 <Button Text="View place" Style="{StaticResource SecondaryButton}" Clicked="OnPlaceClicked" Margin="0,0,8,4"
                         IsVisible="{Binding ShowPlaceAction, Source={x:Reference OfferCard}, x:DataType=controls:PromotionCard}"
                         SemanticProperties.Description="{Binding PlaceName, StringFormat='View place: {0}'}" />
@@ -24,6 +27,7 @@
                     </Button.Triggers>
                 </Button>
             </FlexLayout>
+            <Label x:Name="NavigationError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
         </VerticalStackLayout>
     </Border>
 </ContentView>

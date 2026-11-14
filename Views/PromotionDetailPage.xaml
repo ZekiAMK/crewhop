@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" x:Class="CrewHop.Views.PromotionDetailPage"
+             x:DataType="vm:PromotionDetailViewModel" Title="Offer details" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="16" MaximumWidthRequest="640">
+            <VerticalStackLayout IsVisible="{Binding IsMissing}" Spacing="8">
+                <Label Text="Offer not found" Style="{StaticResource Title}" />
+                <Label Text="This offer is no longer available. Go back and choose another offer." />
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding IsAvailable}" Spacing="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Promotion.Title}" Style="{StaticResource Title}" />
+                    <Label Text="{Binding Promotion.PlaceName}" Style="{StaticResource Secondary}" />
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Sand}, Dark={StaticResource SandDark}}"
+                            Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Demo offer · not redeemable" FontFamily="JakartaSemibold" />
+                            <Label Text="Fictional university demonstration. The venue has not offered or endorsed this promotion." />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+                <Label Text="{Binding Promotion.Description}" />
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Example conditions" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{Binding Promotion.Conditions}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Availability}" FontFamily="JakartaSemibold" />
+                    <Label Text="{Binding PeriodLabel}" Style="{StaticResource Secondary}" />
+                    <Label Text="{Binding PeriodNotice}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="8">
+                    <Button Text="Create activity" Clicked="OnCreateActivity" SemanticProperties.Description="Create your own local activity using this demonstration offer" />
+                    <Button Text="View venue" Clicked="OnVenue" Style="{StaticResource SecondaryButton}" />
+                    <Label Text="Your plan stays on this device. Creating it does not book the venue or publish an event." Style="{StaticResource Secondary}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+            <Label x:Name="NavigationError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

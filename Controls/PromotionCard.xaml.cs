@@ -29,6 +29,12 @@ public partial class PromotionCard : ContentView
         set => SetValue(ShowActivityActionProperty, value);
     }
 
+    private async void OnOfferClicked(object? sender, EventArgs e)
+    {
+        if (BindingContext is Promotion promotion)
+            await OpenDetailsAsync("promotion-details", promotion.Id);
+    }
+
     private async void OnPlaceClicked(object? sender, EventArgs e)
     {
         if (BindingContext is Promotion promotion)
@@ -48,9 +54,15 @@ public partial class PromotionCard : ContentView
             return;
 
         opening = true;
+        NavigationError.IsVisible = false;
         try
         {
             await Shell.Current.GoToAsync($"{route}?id={Uri.EscapeDataString(id)}");
+        }
+        catch (Exception)
+        {
+            NavigationError.Text = "This page couldn't be opened. Please try again.";
+            NavigationError.IsVisible = true;
         }
         finally
         {

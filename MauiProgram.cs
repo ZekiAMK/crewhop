@@ -39,9 +39,11 @@ public static class MauiProgram
         builder.Services.AddTransient<SearchViewModel>();
         builder.Services.AddTransient<PlaceDetailViewModel>();
         builder.Services.AddTransient<ActivityDetailViewModel>();
+        builder.Services.AddTransient<PromotionDetailViewModel>();
         builder.Services.AddTransient<SearchPage>();
         builder.Services.AddTransient<PlaceDetailPage>();
         builder.Services.AddTransient<ActivityDetailPage>();
+        builder.Services.AddTransient<PromotionDetailPage>();
         builder.Services.AddTransient<HomeViewModel>();
         builder.Services.AddTransient<DiscoverViewModel>();
         builder.Services.AddTransient<ActivitiesViewModel>();

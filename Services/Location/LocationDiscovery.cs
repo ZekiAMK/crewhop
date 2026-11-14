@@ -20,6 +20,9 @@ public sealed class LocationDiscovery(ILocationProvider provider) : INotifyPrope
     public int Revision { get; private set; }
     public bool IsBusy { get; private set; }
     public bool CanLocate => !IsBusy;
+    private LocationStatus? lastStatus;
+    public string BriefNotice => IsBusy ? "Finding location…" : lastStatus is LocationStatus.Denied or LocationStatus.Disabled or LocationStatus.Timeout or LocationStatus.Unavailable
+        ? "Location unavailable · tap for details" : (UserLocation is null ? "Aarhus reference" : "Your approximate location") + $" · {Radius} · straight-line";
     public string Notice { get; private set; } = "Reference: Aarhus centre (manual). Distances are approximate straight-line, not walking routes.";
     public IReadOnlyList<string> SortOptions { get; } = ["Catalog order", "Nearest first"];
     public IReadOnlyList<string> RadiusOptions { get; } = ["Any distance", "Within 1 km", "Within 3 km", "Within 10 km"];
@@ -32,6 +35,7 @@ public sealed class LocationDiscovery(ILocationProvider provider) : INotifyPrope
         Revision++;
         Reference = AarhusCenter;
         UserLocation = null;
+        lastStatus = null;
         Notice = "Reference: Aarhus centre (manual). Distances are approximate straight-line, not walking routes.";
         Changed();
     }
@@ -46,6 +50,7 @@ public sealed class LocationDiscovery(ILocationProvider provider) : INotifyPrope
         catch (Exception) { result = new(LocationStatus.Unavailable); }
         IsBusy = false;
         var success = result.Status == LocationStatus.Success && result.Point is { IsValid: true };
+        lastStatus = success ? LocationStatus.Success : result.Status == LocationStatus.Success ? LocationStatus.Unavailable : result.Status;
         if (success)
         {
             Revision++;

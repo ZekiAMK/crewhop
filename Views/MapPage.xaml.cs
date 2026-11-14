@@ -145,6 +145,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
     }
     private async void OnMyLocation(object? sender, EventArgs e)
     {
+        await MapSearch.HideSoftInputAsync(CancellationToken.None);
         if (viewModel.Nearby is null || !await viewModel.Nearby.LocateAsync()) return;
         UpdateUserLocation();
         if (viewModel.Nearby.UserLocation is { } point && Math.Abs(point.Latitude) <= 85.05112878) map?.Center(point.Latitude, point.Longitude);
@@ -154,7 +155,25 @@ public partial class MapPage : ContentPage, IQueryAttributable
         viewModel.Nearby?.UseAarhusCenter();
         UpdateUserLocation();
         var city = catalog.CityConfiguration;
-        map?.Center(city.Latitude, city.Longitude);
+        if (viewModel.PinCount == 0) map?.Center(city.Latitude, city.Longitude);
+        else map?.FitPins();
+    }
+
+    private async void OnNearbyOptions(object? sender, EventArgs e)
+    {
+        if (viewModel.Nearby is not { } nearby) return;
+        await MapSearch.HideSoftInputAsync(CancellationToken.None);
+        // Native options keep the map canvas useful when a selected-location panel is open.
+        var choice = await DisplayActionSheetAsync($"{nearby.Sort} · {nearby.Radius}", "Close", null,
+            "Nearest first", "Catalog order", "Any distance", "Within 1 km", "Within 3 km", "Within 10 km", "Use Aarhus centre");
+        if (nearby.SortOptions.Contains(choice)) nearby.Sort = choice;
+        else if (nearby.RadiusOptions.Contains(choice)) nearby.Radius = choice;
+        else if (choice == "Use Aarhus centre") OnAarhusReference(sender, e);
+    }
+
+    private async void OnLocationInfo(object? sender, TappedEventArgs e)
+    {
+        if (viewModel.Nearby is { } nearby) await DisplayAlertAsync("Location & distances", nearby.Notice, "OK");
     }
 
     private void UpdatePins() => map?.SetPins(viewModel.Results.Where(r => r.HasCoordinates)

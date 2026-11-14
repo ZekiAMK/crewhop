@@ -44,6 +44,18 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
     }
     private void OnAarhusReference(object? sender, EventArgs e) => viewModel.Nearby?.UseAarhusCenter();
 
+    private async void OnDataAttribution(object? sender, EventArgs e)
+    {
+        AttributionError.IsVisible = false;
+        try
+        {
+            if (await Launcher.Default.OpenAsync("https://www.openstreetmap.org/copyright")) return;
+        }
+        catch (Exception) { }
+        AttributionError.Text = "Could not open the data licence. Please try again later.";
+        AttributionError.IsVisible = true;
+    }
+
     private async void OnSearchClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("search");

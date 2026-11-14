@@ -9,11 +9,25 @@
                 <Label Text="This place is no longer available. Go back and choose another place." />
             </VerticalStackLayout>
             <VerticalStackLayout IsVisible="{Binding IsAvailable}" Spacing="12">
+                <Label x:Name="SavedPlansError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
+                <Button x:Name="RetrySavedPlans" IsVisible="False" Text="Reload saved plans" Clicked="OnRetrySavedPlans" Style="{StaticResource SecondaryButton}" />
                 <VerticalStackLayout Spacing="4">
                     <Label Text="{Binding Place.Name}" Style="{StaticResource Title}" />
                     <Label Text="{Binding Place.Category}" Style="{StaticResource Secondary}" />
                     <Label Text="{Binding Place.Area}" Style="{StaticResource InfoLabel}" />
+                    <Label Text="{Binding DistanceText}" IsVisible="{Binding HasDistance}" Style="{StaticResource Secondary}" />
                     <Label Text="{Binding Place.ContentNotice}" Style="{StaticResource Secondary}" FontSize="12" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Place.Address}" IsVisible="{Binding Place.HasAddress}" />
+                    <Label Text="Opening hours (source text)" FontFamily="JakartaSemibold" IsVisible="{Binding Place.HasOpeningHours}" />
+                    <Label Text="{Binding Place.OpeningHours}" IsVisible="{Binding Place.HasOpeningHours}" />
+                    <Label Text="{Binding Place.Phone}" IsVisible="{Binding Place.HasPhone}" />
+                    <FlexLayout Wrap="Wrap">
+                        <Button Text="Website" Clicked="OnWebsite" IsVisible="{Binding Place.HasWebsite}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
+                        <Button Text="Open dialer" Clicked="OnPhone" IsVisible="{Binding Place.HasPhone}" Style="{StaticResource SecondaryButton}" />
+                    </FlexLayout>
+                    <Label x:Name="LinkError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4">
                     <Label Text="About this place" Style="{StaticResource SectionTitle}" />
@@ -30,9 +44,19 @@
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Location" Style="{StaticResource SectionTitle}" />
-                    <Label Text="{Binding Place.Address}" Style="{StaticResource Secondary}" />
                     <controls:CityMapLink FocusKey="{Binding Place.Id, StringFormat='place:{0}'}" IsVisible="{Binding Place.HasCoordinates}" />
                 </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding HasActivities}" Spacing="8">
+                    <Label Text="Activities at this place" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding RelatedActivities}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+                <Label Text="{Binding SourceLabel}" Style="{StaticResource Secondary}" FontSize="12" />
+                <Button Text="View data source" Clicked="OnSource" Style="{StaticResource SecondaryButton}" />
+                <Button Text="© OpenStreetMap contributors · ODbL" IsVisible="{Binding IsOpenStreetMap}" Clicked="OnDataLicence" Style="{StaticResource SecondaryButton}" />
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

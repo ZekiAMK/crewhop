@@ -2,6 +2,15 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.SearchPage" x:DataType="vm:SearchViewModel" Title="Search" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+    <ContentPage.Resources>
+        <DataTemplate x:Key="PlaceResultTemplate" x:DataType="models:Place">
+            <controls:PlaceCard Margin="0,0,0,12" />
+        </DataTemplate>
+        <DataTemplate x:Key="ActivityResultTemplate" x:DataType="models:Activity">
+            <controls:ActivityCard Margin="0,0,0,12" />
+        </DataTemplate>
+        <controls:CatalogResultTemplateSelector x:Key="ResultTemplates" PlaceTemplate="{StaticResource PlaceResultTemplate}" ActivityTemplate="{StaticResource ActivityResultTemplate}" />
+    </ContentPage.Resources>
     <Grid RowDefinitions="Auto,*" Padding="{StaticResource PagePadding}" RowSpacing="12" MaximumWidthRequest="640">
         <VerticalStackLayout Spacing="8">
             <Label Text="Places &amp; activities" Style="{StaticResource Title}" />
@@ -12,26 +21,20 @@
             <Label x:Name="LoadError" IsVisible="False" />
             <Button x:Name="RetryLoad" Text="Try loading again" IsVisible="False" Clicked="OnRetryLoad" />
         </VerticalStackLayout>
-        <ScrollView Grid.Row="1" x:Name="ResultsScroll">
-            <VerticalStackLayout Spacing="12">
-                <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12" Padding="0,12">
+        <CollectionView Grid.Row="1" x:Name="ResultsList" ItemsSource="{Binding Groups}" IsGrouped="True"
+                        ItemTemplate="{StaticResource ResultTemplates}" SelectionMode="None" AutomationId="SearchResultList">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="vm:SearchResultGroup">
+                    <Label Text="{Binding Name}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="12" Padding="0,12">
                     <Label Text="No matches yet" Style="{StaticResource SectionTitle}" />
                     <Label Text="Try a name, category or location. Search includes Aarhus places, demo activities and your saved plans." />
                     <Button Text="Clear search" Clicked="OnClearSearch" HorizontalOptions="Start" />
                 </VerticalStackLayout>
-                <VerticalStackLayout IsVisible="{Binding HasPlaces}" Spacing="12">
-                    <Label Text="Places" Style="{StaticResource SectionTitle}" />
-                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Places}">
-                        <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate></BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-                <VerticalStackLayout IsVisible="{Binding HasActivities}" Spacing="12">
-                    <Label Text="Activities" Style="{StaticResource SectionTitle}" />
-                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
-                        <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-        </ScrollView>
+            </CollectionView.EmptyView>
+        </CollectionView>
     </Grid>
 </ContentPage>

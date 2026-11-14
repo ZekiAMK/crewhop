@@ -23,13 +23,11 @@
             <Picker Title="Category" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" AutomationId="MapCategoryPicker" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
                 <Button Text="My Location" Clicked="OnMyLocation" IsEnabled="{Binding Nearby.CanLocate}" Style="{StaticResource SecondaryButton}" AutomationId="MyLocationButton" />
-                <Button Grid.Column="1" Text="Use Aarhus centre" Clicked="OnAarhusReference" Style="{StaticResource SecondaryButton}" />
+                <Button Grid.Column="1" Text="Nearby options" Clicked="OnNearbyOptions" Style="{StaticResource SecondaryButton}" AutomationId="NearbyOptionsButton" />
             </Grid>
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-                <Picker Title="Sort results" ItemsSource="{Binding Nearby.SortOptions}" SelectedItem="{Binding Nearby.Sort, Mode=TwoWay}" SemanticProperties.Description="Sort by catalog order or approximate distance" />
-                <Picker Grid.Column="1" Title="Nearby radius" ItemsSource="{Binding Nearby.RadiusOptions}" SelectedItem="{Binding Nearby.Radius, Mode=TwoWay}" SemanticProperties.Description="Filter by straight-line distance from selected reference" />
-            </Grid>
-            <Label Text="{Binding Nearby.Notice}" FontSize="12" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding Nearby.BriefNotice}" FontSize="12" Style="{StaticResource InfoLabel}" TextDecorations="Underline" SemanticProperties.Description="Location status and straight-line distance reference; tap for details">
+                <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnLocationInfo" /></Label.GestureRecognizers>
+            </Label>
             <Label Text="{Binding Summary}" FontSize="12" Style="{StaticResource Secondary}" />
             <Label Text="{Binding UnmappedNotice}" IsVisible="{Binding HasUnmapped}" FontSize="12" Style="{StaticResource Secondary}" />
             <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" FontSize="12" />
@@ -43,7 +41,7 @@
             </VerticalStackLayout>
         </Grid>
         <CollectionView Grid.Row="1" ItemsSource="{Binding Results}" IsVisible="{Binding IsList}" SelectionMode="None" AutomationId="MapResultList">
-            <CollectionView.EmptyView><Label Text="No matches. Clear the search or choose another category." Padding="12" /></CollectionView.EmptyView>
+            <CollectionView.EmptyView><Label Text="No matches. Clear the search, widen the nearby radius or choose another category." Padding="12" /></CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:MapResult">
                     <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="12">
@@ -67,7 +65,7 @@
         <Border Grid.Row="2" Style="{StaticResource Card}" Padding="10" IsVisible="{Binding HasSelection}">
             <VerticalStackLayout Spacing="6">
             <!-- Keep the primary action visible while longer descriptions and enlarged text can scroll. -->
-            <ScrollView MaximumHeightRequest="210">
+            <ScrollView MaximumHeightRequest="140">
             <VerticalStackLayout Spacing="3">
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="{Binding SelectionSummary}" Style="{StaticResource Secondary}" FontSize="12" VerticalOptions="Center" />
