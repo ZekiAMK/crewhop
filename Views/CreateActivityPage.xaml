@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Views.CreateActivityPage" x:DataType="vm:CreateActivityViewModel"
-             Title="Create activity" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False">
+             Title="Create activity" Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False" SafeAreaEdges="All">
+    <!-- MAUI 10 pages default to edge-to-edge; keep the form above system bars and the keyboard. -->
     <ScrollView x:Name="FormScroll">
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
             <Label Text="{Binding TitleText}" Style="{StaticResource Title}" />
