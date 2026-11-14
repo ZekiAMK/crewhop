@@ -18,13 +18,14 @@ public partial class HomePage : ContentPage
 
     private async void OnDiscoverClicked(object? sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("//discover?category=All");
+        // A shortcut applies once; returning from offer details must retain the chosen browse mode.
+        await Shell.Current.GoToAsync("//discover", new ShellNavigationQueryParameters { ["category"] = "All" });
     }
 
     private async void OnCategoryClicked(object? sender, EventArgs e)
     {
         if (sender is Button button && button.CommandParameter is string category)
-            await Shell.Current.GoToAsync($"//discover?category={Uri.EscapeDataString(category)}");
+            await Shell.Current.GoToAsync("//discover", new ShellNavigationQueryParameters { ["category"] = category });
     }
 
     private async void OnActivitiesClicked(object? sender, EventArgs e)

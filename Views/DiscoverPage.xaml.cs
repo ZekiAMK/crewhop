@@ -35,8 +35,14 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
     {
         // Home shortcuts open this tab with a category; the view model validates it.
         if (query.TryGetValue("category", out var value) && value is string category)
+        {
+            viewModel.ShowingStudentDeals = false;
             viewModel.SelectedCategory = Uri.UnescapeDataString(category);
+        }
     }
+
+    private void OnPlacesClicked(object? sender, EventArgs e) => viewModel.ShowingStudentDeals = false;
+    private void OnStudentDealsClicked(object? sender, EventArgs e) => viewModel.ShowingStudentDeals = true;
 
     private async void OnMyLocation(object? sender, EventArgs e)
     {

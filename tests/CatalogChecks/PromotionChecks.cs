@@ -7,10 +7,27 @@ static class PromotionChecks
     public static async Task Run(Action<bool, string> check)
     {
         var catalog = new SampleCatalog();
+        var nearby = new CrewHop.Services.Location.LocationDiscovery(new UnavailableLocationProvider());
+        var discover = new DiscoverViewModel(catalog, nearby) { SelectedCategory = "Barbershops" };
+        nearby.Radius = "Within 1 km";
+        nearby.Sort = "Nearest first";
+        discover.Refresh();
+        var filteredPlaces = discover.Places.Select(p => p.Id).ToArray();
+        discover.ShowingStudentDeals = true;
+        check(discover.ShowingStudentDeals && !discover.ShowingPlaces && discover.Promotions.Count == 6 &&
+            discover.Promotions.SequenceEqual(catalog.Promotions), "Student deals exposes every offer independently of retained place filters");
+        discover.ShowingStudentDeals = false;
+        check(discover.ShowingPlaces && discover.SelectedCategory == "Barbershops" && nearby.Radius == "Within 1 km" &&
+            nearby.Sort == "Nearest first" && discover.Places.Select(p => p.Id).SequenceEqual(filteredPlaces),
+            "Returning to Places preserves category, radius, sort and results");
         var detail = new PromotionDetailViewModel(catalog);
         check(detail.IsMissing && detail.CreateActivityRoute == "", "Unloaded promotion detail cannot create an activity");
         foreach (var offer in catalog.Promotions)
         {
+            var draft = new CreateActivityViewModel(new CreatedActivities(catalog, new FileCreatedActivityStore(Path.GetTempPath())));
+            draft.ApplyPromotion(offer);
+            check(draft.PromotionId == offer.Id && draft.SelectedPlace?.Id == offer.PlaceId && draft.Name == offer.Title && draft.Category == offer.SuggestedCategory,
+                "Every discoverable deal prefills its own activity draft: " + offer.Id);
             var first = offer.ValidFrom.ToDateTime(TimeOnly.MinValue);
             var last = offer.ValidUntil.ToDateTime(new TimeOnly(23,59,59));
             check(offer.AppliesOn(first) && offer.AppliesOn(last) && !offer.AppliesOn(first.AddDays(-1)) && !offer.AppliesOn(last.AddDays(1)),
@@ -80,5 +97,10 @@ static class PromotionChecks
             Console.WriteLine("Promotion journey checks passed.");
         }
         finally { if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true); }
+    }
+    private sealed class UnavailableLocationProvider : CrewHop.Services.Location.ILocationProvider
+    {
+        public Task<CrewHop.Services.Location.LocationResult> LocateAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new CrewHop.Services.Location.LocationResult(CrewHop.Services.Location.LocationStatus.Unavailable));
     }
 }

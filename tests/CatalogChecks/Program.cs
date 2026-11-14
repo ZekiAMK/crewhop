@@ -88,8 +88,8 @@ var offer = discover.Promotions.Single(p => p.Id == "student-coffee-break");
 Check(ReferenceEquals(catalog.FindPlace(offer.PlaceId), offer.Place) &&
     ReferenceEquals(catalog.FindActivity(offer.ActivityId), offer.RelatedActivity), "Offer routes resolve the shared sample place and activity");
 discover.SelectedCategory = "Barbershops";
-Check(!discover.HasFeaturedPlaces && discover.Promotions.All(p => p.Place.Category == "Barbershops") && discover.OtherPlaces.Any(p => p.Id == "sample-barber"),
-    "Category filtering excludes unrelated featured places and offers");
+Check(!discover.HasFeaturedPlaces && discover.OtherPlaces.Any(p => p.Id == "sample-barber"),
+    "Place category filtering excludes unrelated featured places");
 discover.SelectedCategory = catalog.FindPlace("sample-kitchen")!.Category;
 Check(discover.FeaturedPlaces.Any(p => p.Id == "sample-kitchen") && discover.Promotions.Contains(offer) && discover.Places.Select(p => p.Id).Distinct().Count() == discover.Places.Count,
     "Venue category restores its featured place and offer without duplicates");

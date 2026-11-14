@@ -46,9 +46,20 @@ public class DiscoverViewModel : INotifyPropertyChanged
     private MapResult ToResult(Place place) => new() { Place = place, DistanceKm = Nearby?.Distance(place.Latitude, place.Longitude) };
     public bool HasFeaturedPlaces => FeaturedPlaces.Count > 0;
     public bool HasOtherPlaces => OtherPlaces.Count > 0;
-    // The same category selection controls every section, including the illustrative offers.
-    public IReadOnlyList<Promotion> Promotions => catalog.Promotions
-        .Where(promotion => Places.Contains(promotion.Place)).ToList();
+    // Deals are a separate browse context; place filters stay ready when returning to Places.
+    public IReadOnlyList<Promotion> Promotions => catalog.Promotions;
+    private bool showingStudentDeals;
+    public bool ShowingStudentDeals
+    {
+        get => showingStudentDeals;
+        set
+        {
+            if (showingStudentDeals == value) return;
+            showingStudentDeals = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
+        }
+    }
+    public bool ShowingPlaces => !ShowingStudentDeals;
     public bool HasPromotions => Promotions.Count > 0;
     public string ResultsSummary
     {

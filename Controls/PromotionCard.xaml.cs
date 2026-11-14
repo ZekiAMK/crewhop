@@ -29,6 +29,12 @@ public partial class PromotionCard : ContentView
         set => SetValue(ShowActivityActionProperty, value);
     }
 
+    private async void OnCreateActivityClicked(object? sender, EventArgs e)
+    {
+        if (BindingContext is Promotion promotion)
+            await OpenDetailsAsync("create-activity", promotion.Id, "promotionId");
+    }
+
     private async void OnOfferClicked(object? sender, EventArgs e)
     {
         if (BindingContext is Promotion promotion)
@@ -47,9 +53,9 @@ public partial class PromotionCard : ContentView
             await OpenDetailsAsync("activity-details", promotion.ActivityId);
     }
 
-    private async Task OpenDetailsAsync(string route, string? id)
+    private async Task OpenDetailsAsync(string route, string? id, string queryKey = "id")
     {
-        // These links open existing catalog entries, and a rapid double tap must only push one page.
+        // A rapid double tap must only push one page.
         if (opening || string.IsNullOrEmpty(id))
             return;
 
@@ -57,7 +63,7 @@ public partial class PromotionCard : ContentView
         NavigationError.IsVisible = false;
         try
         {
-            await Shell.Current.GoToAsync($"{route}?id={Uri.EscapeDataString(id)}");
+            await Shell.Current.GoToAsync($"{route}?{queryKey}={Uri.EscapeDataString(id)}");
         }
         catch (Exception)
         {

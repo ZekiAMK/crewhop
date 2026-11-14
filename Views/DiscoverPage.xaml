@@ -1,17 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
-             x:Class="CrewHop.Views.DiscoverPage" x:DataType="vm:DiscoverViewModel" Title="Discover">
-    <!-- The native list owns scrolling so the expanded catalog creates only visible cards. -->
-    <CollectionView ItemsSource="{Binding OtherPlaceResults}" SelectionMode="None" AutomationId="DiscoverPlaceList"
-                    MaximumWidthRequest="640">
-        <CollectionView.Header>
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="10" MaximumWidthRequest="640">
+             x:Class="CrewHop.Views.DiscoverPage" x:DataType="vm:DiscoverViewModel" Title="Discover" SafeAreaEdges="All">
+    <Grid RowDefinitions="Auto,*" MaximumWidthRequest="640">
+        <VerticalStackLayout Padding="20,16,20,10" Spacing="10">
             <controls:BrandHeader />
             <VerticalStackLayout Spacing="2">
                 <Label Text="City discovery" Style="{StaticResource Title}" />
                 <Label Text="{Binding City}" Style="{StaticResource InfoLabel}" />
             </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Places" Clicked="OnPlacesClicked" AutomationId="DiscoverPlacesButton" Style="{StaticResource SecondaryButton}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding ShowingPlaces}" Value="True">
+                            <Setter Property="Style" Value="{StaticResource BaseButton}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Grid.Column="1" Text="Student deals" Clicked="OnStudentDealsClicked" AutomationId="DiscoverStudentDealsButton" Style="{StaticResource SecondaryButton}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding ShowingStudentDeals}" Value="True">
+                            <Setter Property="Style" Value="{StaticResource BaseButton}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+        </VerticalStackLayout>
+    <!-- The native list owns scrolling so the expanded catalog creates only visible cards. -->
+    <CollectionView Grid.Row="1" IsVisible="{Binding ShowingPlaces}" ItemsSource="{Binding OtherPlaceResults}" SelectionMode="None" AutomationId="DiscoverPlaceList"
+                    MaximumWidthRequest="640">
+        <CollectionView.Header>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="10" MaximumWidthRequest="640">
             <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
                 <Button Text="My Location" Clicked="OnMyLocation" IsEnabled="{Binding Nearby.CanLocate}" Style="{StaticResource SecondaryButton}" AutomationId="MyLocationButton" />
                 <Button Grid.Column="1" Text="Use Aarhus centre" Clicked="OnAarhusReference" Style="{StaticResource SecondaryButton}" />
@@ -51,15 +70,6 @@
                 </VerticalStackLayout>
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding HasPromotions}" Spacing="6">
-                <Label Text="Student deals" Style="{StaticResource SectionTitle}" />
-                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Promotions}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="models:Promotion"><controls:PromotionCard /></DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-
             <Label Text="{Binding PlacesHeading}" IsVisible="{Binding HasOtherPlaces}" Style="{StaticResource SectionTitle}" />
         </VerticalStackLayout>
         </CollectionView.Header>
@@ -87,4 +97,21 @@
         </VerticalStackLayout>
         </CollectionView.Footer>
     </CollectionView>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Promotions}" IsVisible="{Binding ShowingStudentDeals}" SelectionMode="None" AutomationId="DiscoverStudentDealsList">
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="20,8,20,16" Spacing="6">
+                    <Label Text="Student deals" Style="{StaticResource SectionTitle}" />
+                    <Label Text="Choose a deal and create your own activity with its venue already filled in." />
+                    <Label Text="These offers are fictional examples, not redeemable discounts. Place filters apply only to Places." Style="{StaticResource Secondary}" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Promotion">
+                    <VerticalStackLayout Padding="20,0,20,12">
+                        <controls:PromotionCard />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>
