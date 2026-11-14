@@ -1,0 +1,30 @@
+using CrewHop.Services;
+using System.Reflection;
+using System.Text.Json;
+
+var checks = 0;
+void Check(bool value, string message) { if (!value) throw new Exception(message); checks++; }
+var places = PreloadedPlaces.Load();
+Check(places.Count == 85, "Expected 85 new source records");
+Check(ReferenceEquals(places, PreloadedPlaces.Load()), "Snapshot loaded once");
+Check(places.Select(p => p.Id).Distinct().Count() == places.Count, "Stable unique IDs");
+Check(places.Select(p => p.Name.ToUpperInvariant()).Distinct().Count() == places.Count, "No repeated venue names");
+Check(places.All(p => p.HasCoordinates && p.Latitude is >= 56.125 and <= 56.185 && p.Longitude is >= 10.165 and <= 10.235), "Every source coordinate is inside bounded Aarhus");
+var expected = new Dictionary<string,int> { ["Restaurants"]=18, ["Cafés"]=16, ["Barbershops"]=12, ["Clothing stores"]=12, ["Entertainment"]=12, ["Fitness & Sports"]=10, ["Other local businesses"]=5 };
+Check(places.Select(p => p.Category).Distinct().Count() == expected.Count, "No unexpected categories");
+foreach (var pair in expected) Check(places.Count(p => p.Category == pair.Key) == pair.Value, "Category count: " + pair.Key);
+Check(places.All(p => p.LocationSourceUrl.StartsWith("https://www.openstreetmap.org/") && p.LocationSourceUrl.EndsWith(p.Id.Split('-')[2])), "Individual OSM provenance");
+Check(places.All(p => p.DataSource == "© OpenStreetMap contributors" && p.SourceRetrievedAt == "2026-11-14"), "Source and snapshot date preserved");
+Check(PreloadedPlaces.Attribution == "© OpenStreetMap contributors" && PreloadedPlaces.LicenseUrl == "https://opendatacommons.org/licenses/odbl/1-0/", "ODbL attribution accessible");
+Check(places.All(p => p.Address == ""), "Absent addresses are never guessed");
+Check(places.Count(p => p.OpeningHours.Length > 0) == 69, "Only 69 source opening hours copied");
+Check(places.Count(p => p.Website.Length > 0) == 81, "Only 81 source websites copied");
+Check(places.Count(p => p.Phone.Length > 0) == 67, "Only 67 source phone numbers copied");
+Check(places.All(p => p.Website == "" || new Uri(p.Website).Scheme is "http" or "https"), "Website schemes safe");
+Check(places.All(p => p.Id is not ("sample-kitchen" or "sample-barber" or "sample-clothing" or "aros" or "dokk1")), "Existing stable IDs owned by original catalogue");
+Check(places.Any(p => p.Name == "Aarhus Bowlinghal") && places.Any(p => p.Name == "Escape Factory Aarhus"), "Real entertainment venues available for activity association");
+using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("CrewHop.aarhus-places.json")!;
+using var json = JsonDocument.Parse(stream);
+Check(json.RootElement.GetProperty("query").GetString()!.Contains("56.125,10.165,56.185,10.235"), "Reproducible bounded query preserved");
+Check(json.RootElement.GetProperty("osmBaseTimestamp").GetString()!.Length > 0, "OSM snapshot timestamp retained");
+Console.WriteLine($"Place data checks passed: {checks}");
