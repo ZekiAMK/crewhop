@@ -14,7 +14,7 @@ Repository: [ZekiAMK/crewhop](https://github.com/ZekiAMK/crewhop) (private). Loc
 
 ## Current scope
 
-Version **0.8.1** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
+Version **0.9.0** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
 
 Aarhus is the discovery city, independently of the phone’s physical location. The bundled catalogue has 90 real Aarhus places: five retained official-source venues and 85 OpenStreetMap records retrieved on 14 November 2026. The snapshot contains coordinates, source links and optional contact/opening-hours fields; missing addresses stay blank. It is not live verification of business operations. The 16 demonstration activities, their attendance and six promotions remain fictional. Your own plans stay on this device.
 
@@ -24,10 +24,10 @@ Aarhus is the discovery city, independently of the phone’s physical location. 
 | Home | Branded welcome, categories, search and tappable sample cards | Actual popularity and verified student deals |
 | Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
 | Discover | 90 places, optional foreground location, straight-line distances, nearby filtering; synchronized Mapsui Map/List, sourced details and six demo offers | Live listings, actual popularity and verified deals |
-| Activities | Create, edit, cancel and delete local plans; 18 categories; 16 demos with join/leave and capacity limits; persistent My activities | Publishing/inviting others, public events, shared attendance and attendee profiles |
+| Activities | Create, edit, cancel, delete and copy local plans; Upcoming/Past/Cancelled history and Created/Joined filters; optional local reminders; 18 categories and 16 demos | Publishing/inviting others, public events, shared attendance and attendee profiles |
 | Profile | My activities entry and account/friends/settings preview | Authentication, profile management, privacy controls |
 
-No backend, account, messaging, notifications, background location tracking, paid API or Business Web Portal integration is configured. Every offer is fictional and cannot be redeemed. Joined IDs and created plans remain in separate app-private JSON files. The embedded map uses Mapsui.Maui 5.1.0 and OpenStreetMap street tiles, with attribution, an application User-Agent and disk caching. Browsing Aarhus needs no location permission, API key or billing account. See [map configuration and limits](docs/maps-and-splash-assessment.md).
+No backend, account, messaging, remote push service, background location tracking, paid API or Business Web Portal integration is configured. Every offer is fictional and cannot be redeemed. Joined IDs and created plans remain in separate app-private JSON files. The embedded map uses Mapsui.Maui 5.1.0 and OpenStreetMap street tiles, with attribution, an application User-Agent and disk caching. Browsing Aarhus needs no location permission, API key or billing account. See [map configuration and limits](docs/maps-and-splash-assessment.md).
 
 The map frames located results on entry and when search or category filters change. Ordinary refreshes and Map/List switching preserve manual exploration. Counts distinguish mapped records from distinct locations; the location picker makes coincident places and activities individually accessible. Plans without coordinates stay in List view with a clear label. The catalogue contains 90 places and 16 mapped demo activities; saved plans can add more.
 
@@ -41,6 +41,22 @@ The map frames located results on entry and when search or category filters chan
 4. Close and reopen CrewHop: the name, date, time and location remain saved.
 
 Dates and times are stored as entered, with no time-zone conversion. Saving does not publish the activity, invite anyone or book a venue. A known place or valid coordinate pair gives the plan a pin; plans without coordinates remain available in List view. Legacy version 1 plans remain readable. Open your plan’s details to edit, cancel or delete it. Cancellation retains the record and relationships; deletion asks for confirmation. An unchanged historical date can be retained while editing notes; new or rescheduled plans require a future date. Uninstalling or clearing app data removes local plans; no account recovery is connected. Validation and storage errors preserve the form entries for correction or retry.
+
+## History and similar activities
+
+Open **My activities** from Activities or Profile. **Upcoming** contains non-cancelled plans with a future start, nearest first. At the start time a plan moves to **Past**, newest first; this does not claim attendance. **Cancelled** retains the original schedule separately. **Undated** keeps any saved entries lacking a date accessible. **All / Created / Joined** filters apply to every section without duplicating records. The page refreshes on return, on app activation and every 15 seconds while visible.
+
+The 16 fictional demos now have fixed November 2026 dates. Their IDs and saved participation remain unchanged, and dates never roll forward when the app restarts. Past demos cannot be newly joined; leaving a previously joined plan remains possible.
+
+Open a saved plan and choose **Create similar activity**. The existing form copies its details, category, venue/coordinates and capacity into a new draft with a new ID. Both date and time start blank and must be selected. The original record stays unchanged. Expired or unavailable offers are removed; a copied offer outside the newly chosen date is also omitted, while the venue remains linked.
+
+## Local reminders
+
+In **My activities**, open **Reminders**, choose **24 hours before**, **1 hour before**, **Both** or **No reminders**, then tap **Save reminder settings**. No reminders is the default. Enabling them explicitly requests Android notification permission where required; denial leaves activity features usable. The setting applies to upcoming created and joined activities. A reminder whose trigger time has already passed is not newly scheduled.
+
+Successful activity and participation writes reconcile native Android alarms. Editing dates/times replaces the affected alarms; leaving, cancelling, deleting or disabling reminders cancels obsolete alarms and displayed notifications. Receivers recheck durable activity data before delivery. Preferences and scheduling/delivery keys live in a separate `activity-reminders.json` journal; existing activity files require no schema migration. A durable delivery marker prevents duplicate notifications. A process failure between that marker and displaying a notification can lose one notification rather than duplicate it.
+
+Reminders use Android's inexact `AlarmManager` API and a notification channel, with no new package, server or exact-alarm privilege. App activation, reboot, package replacement and clock/time-zone broadcasts reconcile future alarms. Saved dates remain local wallclock values interpreted in the phone's current time zone; leads are elapsed 24/1-hour intervals. A nonexistent spring-forward time is skipped, and an ambiguous autumn time uses the later occurrence. Android battery restrictions and force-stop can delay or prevent delivery; reopening restores eligible future alarms. See [Android's alarm guidance](https://developer.android.com/develop/background-work/services/alarms/schedule). Actual device verification and its limits are recorded below.
 
 ## Try joining and leaving
 
@@ -115,6 +131,7 @@ dotnet run --project tests/MapTileChecks/MapTileChecks.csproj
 dotnet run --project tests/MapViewportChecks/MapViewportChecks.csproj
 dotnet run --project tests/LocationChecks/LocationChecks.csproj
 dotnet run --project tests/PlaceDataChecks/PlaceDataChecks.csproj
+dotnet run --project tests/ReminderChecks/ReminderChecks.csproj
 ```
 
 The viewport checks use the same Mapsui version as the app to exercise framing after panning, overlapping coordinates, different canvas sizes and marker clearance around zoom controls. They complement physical-device checks of native layout, gestures and navigation.
@@ -129,6 +146,7 @@ CrewHop/
   Services/SampleCatalog.cs   Catalogue access and local filtering
   Services/DemoCatalog.cs     Fictional activities and offers
   Services/Location/          Optional location and nearby discovery
+  Services/Reminders/         Reminder planning and durable scheduling state
   Resources/Data/            Attributed, preloaded Aarhus places
   ViewModels/                Screen data and local filtering
   Views/                     Tab, search, detail and My activities screens
@@ -174,6 +192,14 @@ Version **0.8.1 (code 11)** improves promotion creation access. On the S22 Ultra
 The 0.8.1 ARM64 Android build passed with zero warnings/errors. All 663 automated checks passed: 517 catalogue/persistence/promotion, 44 location, 62 viewport, 15 tile-source and 25 place-data checks. The S22 Ultra verified all six direct-card prefills, warnings for future/expired periods, Back from offer details and drafts, and fresh same/different Home category shortcuts. The complete bowling flow passed Discover → Student deals → offer → Create activity → save → My activities → related venue/offer/map. Both references survived a restart, a description edit and a second restart. Ordinary creation also saved and reopened without a promotion reference. Switching deals/places retained the category, 1 km radius and nearest sorting. The deals switch and last offer's Create action remained accessible at 130% text. Independent source and native-layout reviews approved the scoped change with no remaining actionable issues.
 
 After deleting only the two temporary QA plans through the app, both original saved JSON files matched fresh pre-test backups byte for byte. Phone settings, location permissions and the original 110% text setting were restored. The final app-process log contained no fatal/unhandled exception markers. CrewHop 0.8.1 was left open on Student deals. These checks cover the requested workflow on the S22 Ultra, not a whole-app accessibility certification.
+
+Version **0.9.0 (code 12)** passed the ARM64 Android build with zero warnings/errors on 14 November 2026. All **721 automated checks** passed: 547 catalogue/history/persistence/promotion, 28 reminder, 44 location, 62 viewport, 15 tile-source and 25 place-data checks. Coverage includes start-time boundaries, cancellation precedence, Created/Joined filtering, copying without overwriting, promotion validity, durable mutation callbacks, permission denial, duplicate delivery, delayed alarms, storage failures and daylight-saving transitions. An independent source review reran the catalogue and reminder suites; the initial native layout review found no clipped controls or navigation-bar overlap.
+
+On the S22 Ultra, a real one-hour reminder arrived with the app process confirmed absent after Home and `am kill`, without force-stopping. Its nominal trigger was 16:14; it had arrived by 16:15:39, demonstrating a roughly 99-second inexact delay. Tapping it opened the correct activity. Permission denial kept the app usable, subsequent permission approval worked, editing the time replaced its alarm, and cancellation removed its pending reminder. This single closed-process test does not guarantee exact timing under battery restrictions; physical reboot, time-zone changes and DST transitions were not exercised.
+
+The phone also passed Upcoming/Past/Cancelled separation, All/Created/Joined filtering, a visible-page transition to Past, and Create similar activity with blank date/time followed by saving under a new ID. All reminder choices produced the expected unique alarm counts; joining and leaving a demo added and removed its alarm. Map focus, promotion details and promotion-to-creation prefill remained functional. Cold restart preserved history and settings. Independent native review covered the history/settings, cancelled-detail and similar-activity screens at the phone's existing 110% text size; TalkBack and other screen sizes were not certified.
+
+Both temporary QA plans were deleted through the app. The original created and joined JSON files then matched the fresh pre-test backups byte for byte. Existing display, location and time-zone settings were unchanged. Reminders were returned to No reminders, with no pending alarms or displayed reminder entries; the newly introduced notification permission was left ungranted with test decision flags cleared. The inspected runtime log contained no fatal, unhandled-exception or binding-error markers.
 
 ## Working together
 
