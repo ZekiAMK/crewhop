@@ -19,10 +19,14 @@ Join or leave demo activities from their details, with capacity and cancellation
 
 Joined demo IDs and created plans persist in separate app-private JSON files. Version 1 records remain readable through optional field defaults. Failed writes keep previous records, unreadable files are preserved for retry, and dates remain local clock values as entered. Historical plans remain visible. Accounts, a shared backend, cross-device sync, publishing, invitations, live attendance, bookings, verified deals and Business Web Portal integration are outside this mobile MVP. Android phones are the verification target.
 
+Version 0.8.1 makes Student deals an explicit view within Discover. Its six offers remain accessible independently of place category/radius filters, which are retained when returning to Places. Promotion cards offer Create activity directly, and offer details give the same action priority above the conditions. Both reuse the existing creation form and persistence.
+
 ## Brand commitments
 CrewHop is the name chosen by the project owner on 23 October 2026. On 10 November 2026, the owner approved a new identity for version 0.5.0. It uses forest and blue-green accents, cream pages, white cards, sand notices and Plus Jakarta Sans. MAUI and native Android controls use light mode. Dark resources remain in the source. The app displays the supplied opaque logo at its original proportions in a compact white tile. The Android launcher and static splash also use the approved artwork. City discovery leads, with local social plans alongside it. Keep browsing clear, navigation native and the implementation understandable for students. See [design system](DESIGN.md) and [branding assets](docs/branding-assets.md).
 
 ## Evidence on hand
+
+Version 0.8.1/code 11 passes the ARM64 Android build with zero warnings/errors and 663 automated checks. On the S22 Ultra, all six promotion cards opened correct drafts; the full bowling offer → creation → My activities → venue/offer/map → restart/edit/restart flow retained its references. Ordinary creation, place-filter retention, Home shortcut/Back navigation and 110%/130% text checks passed. Independent source and native-layout review approved the scoped change. See the [README](README.md) for the original discoverability finding and navigation steps.
 
 Version 0.8.0/code 10 passes the ARM64 Android build with zero warnings/errors and 655 independently run checks across catalogue/persistence/promotions, location, map framing, tiles and place data. S22 tests on 14 November 2026 verified promotion-based creation, persisted editing/cancellation, confirmed deletion, capacity guards, join/leave across restarts, custom coordinates, cold-start venue relationships and nearby sorting/filtering. A final Android safe-area fix keeps the full Create/Edit Save button above system navigation at 110% text. See the [README](README.md) for verification scope and limitations.
 
