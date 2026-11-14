@@ -9,6 +9,15 @@
                 <Label Text="City discovery" Style="{StaticResource Title}" />
                 <Label Text="{Binding City}" Style="{StaticResource InfoLabel}" />
             </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                <Button Text="My Location" Clicked="OnMyLocation" IsEnabled="{Binding Nearby.CanLocate}" Style="{StaticResource SecondaryButton}" AutomationId="MyLocationButton" />
+                <Button Grid.Column="1" Text="Use Aarhus centre" Clicked="OnAarhusReference" Style="{StaticResource SecondaryButton}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                <Picker Title="Sort results" ItemsSource="{Binding Nearby.SortOptions}" SelectedItem="{Binding Nearby.Sort, Mode=TwoWay}" SemanticProperties.Description="Sort by catalog order or approximate distance" />
+                <Picker Grid.Column="1" Title="Nearby radius" ItemsSource="{Binding Nearby.RadiusOptions}" SelectedItem="{Binding Nearby.Radius, Mode=TwoWay}" SemanticProperties.Description="Filter by straight-line distance from selected reference" />
+            </Grid>
+            <Label Text="{Binding Nearby.Notice}" FontSize="12" Style="{StaticResource Secondary}" />
             <controls:CityMapLink Category="{Binding SelectedCategory}" />
             <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
 

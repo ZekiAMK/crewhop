@@ -22,6 +22,8 @@ public static class MauiProgram
 
         // Shell resolves pages through DI. Shared models keep participation consistent across screens.
         builder.Services.AddSingleton<SampleCatalog>();
+        builder.Services.AddSingleton<CrewHop.Services.Location.ILocationProvider, CrewHop.Services.Location.MauiLocationProvider>();
+        builder.Services.AddSingleton<CrewHop.Services.Location.LocationDiscovery>();
         builder.Services.AddSingleton<IJoinedActivityStore>(_ => new FileJoinedActivityStore(FileSystem.Current.AppDataDirectory));
         builder.Services.AddSingleton<ActivityParticipation>();
         builder.Services.AddSingleton<ICreatedActivityStore>(_ => new FileCreatedActivityStore(FileSystem.Current.AppDataDirectory));

@@ -18,10 +18,17 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        viewModel.AttachNearby();
         var error = await created.LoadAsync();
         LoadError.Text = error;
         LoadError.IsVisible = error is not null;
         viewModel.Refresh();
+    }
+
+    protected override void OnDisappearing()
+    {
+        viewModel.DetachNearby();
+        base.OnDisappearing();
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -30,6 +37,12 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
         if (query.TryGetValue("category", out var value) && value is string category)
             viewModel.SelectedCategory = Uri.UnescapeDataString(category);
     }
+
+    private async void OnMyLocation(object? sender, EventArgs e)
+    {
+        if (viewModel.Nearby is not null) await viewModel.Nearby.LocateAsync();
+    }
+    private void OnAarhusReference(object? sender, EventArgs e) => viewModel.Nearby?.UseAarhusCenter();
 
     private async void OnSearchClicked(object? sender, EventArgs e)
     {

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using CrewHop.Models;
+using CrewHop.Services.Location;
 using CrewHop.Services;
 using Activity = CrewHop.Models.Activity;
 
@@ -8,6 +9,8 @@ namespace CrewHop.ViewModels;
 // This is a view of catalog records, not a second database of map locations.
 public sealed class MapResult
 {
+    public double? DistanceKm { get; init; }
+    public string DistanceText => LocationDiscovery.FormatDistance(DistanceKm);
     public Place? Place { get; init; }
     public Activity? Activity { get; init; }
     public string PromotionText { get; init; } = "";
@@ -27,8 +30,46 @@ public sealed class MapResult
     public string Route => (IsActivity ? "activity-details" : "place-details") + "?id=" + Uri.EscapeDataString(Id);
 }
 
-public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search) : INotifyPropertyChanged
+public sealed class MapPageViewModel : INotifyPropertyChanged
 {
+    private readonly SampleCatalog catalog;
+    private readonly CatalogSearch search;
+    public LocationDiscovery? Nearby { get; }
+    private int nearbyRevision;
+    private string? nearbyRadius;
+    private GeoPoint? nearbyReference;
+    private bool observingNearby;
+    public void AttachNearby()
+    {
+        if (Nearby is null || observingNearby) return;
+        observingNearby = true;
+        Nearby.PropertyChanged += OnNearbyChanged;
+        OnNearbyChanged(null, new PropertyChangedEventArgs(null));
+    }
+    public void DetachNearby()
+    {
+        if (Nearby is not null) Nearby.PropertyChanged -= OnNearbyChanged;
+        observingNearby = false;
+    }
+    private void OnNearbyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (Nearby is null || nearbyRevision == Nearby.Revision) return;
+        var needsFit = nearbyRadius != Nearby.Radius || nearbyReference != Nearby.Reference;
+        nearbyRevision = Nearby.Revision;
+        nearbyRadius = Nearby.Radius;
+        nearbyReference = Nearby.Reference;
+        Refresh();
+        if (needsFit) FiltersChanged?.Invoke(this, EventArgs.Empty);
+    }
+    public MapPageViewModel(SampleCatalog catalog, CatalogSearch search, LocationDiscovery? nearby = null)
+    {
+        this.catalog = catalog;
+        this.search = search;
+        Nearby = nearby;
+        nearbyRevision = nearby?.Revision ?? 0;
+        nearbyRadius = nearby?.Radius;
+        nearbyReference = nearby?.Reference;
+    }
     private string query = "";
     private string category = "All";
     private bool isMap = true;
@@ -81,8 +122,13 @@ public sealed class MapPageViewModel(SampleCatalog catalog, CatalogSearch search
     {
         // Both views use exactly the same search and category result set. Only unlocated plans lack a pin.
         var result = search.Search(Query, SelectedCategory);
-        Results = result.Places.Select(p => new MapResult { Place = p, PromotionText = Offers(catalog.PromotionsForPlace(p.Id)) })
-            .Concat(result.Activities.Select(a => new MapResult { Activity = a, PromotionText = Offers(catalog.PromotionsForActivity(a.Id)) })).ToArray();
+        Results = result.Places.Select(p => new MapResult { Place = p, DistanceKm = Nearby?.Distance(p.Latitude, p.Longitude), PromotionText = Offers(catalog.PromotionsForPlace(p.Id)) })
+            .Concat(result.Activities.Select(a => new MapResult { Activity = a, DistanceKm = Nearby?.Distance(a.Latitude, a.Longitude), PromotionText = Offers(catalog.PromotionsForActivity(a.Id)) })).ToArray();
+        if (Nearby is not null)
+        {
+            Results = Results.Where(r => Nearby.Includes(r.DistanceKm)).ToArray();
+            if (Nearby.Sort == "Nearest first") Results = Results.OrderBy(r => r.DistanceKm ?? double.MaxValue).ToArray();
+        }
         selected = null;
         SelectionGroup = [];
         Notify(nameof(Query), nameof(SelectedCategory), nameof(Results), nameof(Summary), nameof(IsEmpty),

@@ -18,6 +18,7 @@ public sealed class CityMapView : ContentView
     private readonly Mapsui.Map _map;
     private readonly TileLayer _tiles;
     private readonly MemoryLayer _markers = new("CrewHop places and activities") { Style = null };
+    private readonly MemoryLayer _userLocation = new("Your approximate location") { Style = null };
     private readonly CachedMapTileSource _source;
     private IReadOnlyList<CityMapPin> _pins = [];
     private string? _selectedId;
@@ -47,6 +48,7 @@ public sealed class CityMapView : ContentView
         _map.Navigator.ViewportChanged += (_, _) => ApplyPendingFit();
         _map.Layers.Add(_tiles);
         _map.Layers.Add(_markers);
+        _map.Layers.Add(_userLocation);
         _map.Tapped += MapTapped;
         _tiles.PropertyChanged += TilePropertyChanged;
         _source.RequestStateChanged += TileRequestStateChanged;
@@ -67,7 +69,7 @@ public sealed class CityMapView : ContentView
         _retryButton.Clicked += (_, _) => Retry();
         status.Add(_retryButton, 2);
         footer.Add(status);
-        footer.Add(new Label { Text = "● Places · ▲ Activities", FontSize = 11, TextColor = Microsoft.Maui.Graphics.Color.FromArgb("#526B58") });
+        footer.Add(new Label { Text = "● Places · ▲ Activities · blue circle: you", FontSize = 11, TextColor = Microsoft.Maui.Graphics.Color.FromArgb("#526B58") });
         var attribution = new Label
         {
             Text = options.Attribution, FontSize = 11, TextDecorations = TextDecorations.Underline,
@@ -95,6 +97,21 @@ public sealed class CityMapView : ContentView
         buttons.Add(MapButton("−", "Zoom out", "ZoomOutButton", () => _map.Navigator.ZoomOut()));
         grid.Add(buttons);
         Content = grid;
+    }
+
+    // The user marker is separate: catalog fit, lists and overlap choices exclude it.
+    public void SetUserLocation(double? latitude, double? longitude)
+    {
+        if (latitude is not double lat || longitude is not double lon || Math.Abs(lat) > 85.05112878 || Math.Abs(lon) > 180)
+            _userLocation.Features = [];
+        else
+        {
+            var feature = new PointFeature(SphericalMercator.FromLonLat(lon, lat));
+            feature.Styles.Add(new SymbolStyle { SymbolType = SymbolType.Ellipse, SymbolScale = 0.85,
+                Fill = new Mapsui.Styles.Brush(MapColor.FromString("#436C79")), Outline = new Pen(MapColor.White, 4) });
+            _userLocation.Features = [feature];
+        }
+        _map.RefreshGraphics();
     }
 
     public void SetPins(IReadOnlyList<CityMapPin> pins)
@@ -125,6 +142,7 @@ public sealed class CityMapView : ContentView
         if (!double.IsFinite(latitude) || Math.Abs(latitude) > 85.05112878 ||
             !double.IsFinite(longitude) || Math.Abs(longitude) > 180 || !double.IsFinite(resolution) || resolution <= 0)
             throw new ArgumentOutOfRangeException(nameof(latitude), "Map center must be a valid Web Mercator coordinate with a positive resolution.");
+        _fitPending = false;
         var point = SphericalMercator.FromLonLat(longitude, latitude);
         _map.Navigator.CenterOnAndZoomTo(new MPoint(point.x, point.y), resolution);
     }

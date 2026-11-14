@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using CrewHop.Models;
+using CrewHop.Services.Location;
 using CrewHop.Services;
 
 namespace CrewHop.ViewModels;
@@ -8,6 +9,27 @@ public class DiscoverViewModel : INotifyPropertyChanged
 {
     private readonly SampleCatalog catalog;
     private readonly CatalogSearch search;
+    public LocationDiscovery? Nearby { get; }
+    private int nearbyRevision;
+    private bool observingNearby;
+    public void AttachNearby()
+    {
+        if (Nearby is null || observingNearby) return;
+        observingNearby = true;
+        Nearby.PropertyChanged += OnNearbyChanged;
+        OnNearbyChanged(null, new PropertyChangedEventArgs(null));
+    }
+    public void DetachNearby()
+    {
+        if (Nearby is not null) Nearby.PropertyChanged -= OnNearbyChanged;
+        observingNearby = false;
+    }
+    private void OnNearbyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (Nearby is null || nearbyRevision == Nearby.Revision) return;
+        nearbyRevision = Nearby.Revision;
+        Refresh();
+    }
     private string selectedCategory = "All";
 
     public IReadOnlyList<string> Categories => catalog.Categories;
@@ -15,8 +37,8 @@ public class DiscoverViewModel : INotifyPropertyChanged
     public IReadOnlyList<Place> Places { get; private set; } = [];
     public IReadOnlyList<Activity> Activities { get; private set; } = [];
     public bool HasActivities => Activities.Count > 0;
-    public IReadOnlyList<Place> FeaturedPlaces => Places.Where(place => place.IsFeatured).ToList();
-    public IReadOnlyList<Place> OtherPlaces => Places.Where(place => !place.IsFeatured).ToList();
+    public IReadOnlyList<Place> FeaturedPlaces => Nearby?.Sort == "Nearest first" ? [] : Places.Where(place => place.IsFeatured).ToList();
+    public IReadOnlyList<Place> OtherPlaces => Nearby?.Sort == "Nearest first" ? Places : Places.Where(place => !place.IsFeatured).ToList();
     public bool HasFeaturedPlaces => FeaturedPlaces.Count > 0;
     public bool HasOtherPlaces => OtherPlaces.Count > 0;
     // The same category selection controls every section, including the illustrative offers.
@@ -47,9 +69,11 @@ public class DiscoverViewModel : INotifyPropertyChanged
         }
     }
 
-    public DiscoverViewModel(SampleCatalog catalog)
+    public DiscoverViewModel(SampleCatalog catalog, LocationDiscovery? nearby = null)
     {
         this.catalog = catalog;
+        Nearby = nearby;
+        nearbyRevision = nearby?.Revision ?? 0;
         search = new CatalogSearch(catalog);
         Refresh();
     }
@@ -58,6 +82,16 @@ public class DiscoverViewModel : INotifyPropertyChanged
     {
         // Discovery and its map route apply the same filter to the same shared catalog.
         (Places, Activities) = search.Search("", SelectedCategory);
+        if (Nearby is not null)
+        {
+            Places = Places.Where(p => Nearby.Includes(Nearby.Distance(p.Latitude, p.Longitude))).ToArray();
+            Activities = Activities.Where(a => Nearby.Includes(Nearby.Distance(a.Latitude, a.Longitude))).ToArray();
+            if (Nearby.Sort == "Nearest first")
+            {
+                Places = Places.OrderBy(p => Nearby.Distance(p.Latitude, p.Longitude) ?? double.MaxValue).ToArray();
+                Activities = Activities.OrderBy(a => Nearby.Distance(a.Latitude, a.Longitude) ?? double.MaxValue).ToArray();
+            }
+        }
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }
 

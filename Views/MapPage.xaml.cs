@@ -42,6 +42,8 @@ public partial class MapPage : ContentPage, IQueryAttributable
         {
             var decoded = Uri.UnescapeDataString(key);
             focusKey = string.IsNullOrWhiteSpace(decoded) ? null : decoded;
+            // A deliberate venue link must remain visible even if a previous nearby radius excluded it.
+            if (focusKey is not null && viewModel.Nearby is not null) viewModel.Nearby.Radius = "Any distance";
         }
     }
 
@@ -49,6 +51,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
     {
         base.OnAppearing();
         appearing = true;
+        viewModel.AttachNearby();
         await LoadResultsAsync();
         await PrepareMapAsync();
     }
@@ -56,6 +59,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
     protected override void OnDisappearing()
     {
         appearing = false;
+        viewModel.DetachNearby();
         map?.Deactivate();
         base.OnDisappearing();
     }
@@ -95,6 +99,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
                 var city = catalog.CityConfiguration;
                 map.Center(city.Latitude, city.Longitude);
                 UpdatePins();
+                UpdateUserLocation();
                 // Fit once on entry, unless a list/detail route explicitly asks for one located record.
                 if (!viewModel.Results.Any(r => r.Key == focusKey && r.HasCoordinates)) map.FitPins();
             }
@@ -120,7 +125,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(MapPageViewModel.Results)) UpdatePins();
+        if (e.PropertyName == nameof(MapPageViewModel.Results)) { UpdatePins(); UpdateUserLocation(); }
         if (e.PropertyName == nameof(MapPageViewModel.Selected))
         {
             map?.SetSelectedPin(viewModel.Selected?.Key);
@@ -131,6 +136,25 @@ public partial class MapPage : ContentPage, IQueryAttributable
         {
             if (viewModel.IsMap) map?.Activate(); else map?.Deactivate();
         }
+    }
+
+    private void UpdateUserLocation()
+    {
+        var point = viewModel.Nearby?.UserLocation;
+        map?.SetUserLocation(point?.Latitude, point?.Longitude);
+    }
+    private async void OnMyLocation(object? sender, EventArgs e)
+    {
+        if (viewModel.Nearby is null || !await viewModel.Nearby.LocateAsync()) return;
+        UpdateUserLocation();
+        if (viewModel.Nearby.UserLocation is { } point && Math.Abs(point.Latitude) <= 85.05112878) map?.Center(point.Latitude, point.Longitude);
+    }
+    private void OnAarhusReference(object? sender, EventArgs e)
+    {
+        viewModel.Nearby?.UseAarhusCenter();
+        UpdateUserLocation();
+        var city = catalog.CityConfiguration;
+        map?.Center(city.Latitude, city.Longitude);
     }
 
     private void UpdatePins() => map?.SetPins(viewModel.Results.Where(r => r.HasCoordinates)
