@@ -15,8 +15,8 @@
     <Description>CrewHop: discover places, find activities and make plans together. An SDU Experts in Teams Android prototype.</Description>
     <!-- Keep the installed package identity so renaming preserves saved phone data. -->
     <ApplicationId>dk.citylink.studentprototype</ApplicationId>
-    <ApplicationDisplayVersion>0.10.0</ApplicationDisplayVersion>
-    <ApplicationVersion>13</ApplicationVersion>
+    <ApplicationDisplayVersion>0.10.1</ApplicationDisplayVersion>
+    <ApplicationVersion>14</ApplicationVersion>
     <SupportedOSPlatformVersion>21.0</SupportedOSPlatformVersion>
   </PropertyGroup>
   <ItemGroup>
