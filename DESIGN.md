@@ -159,7 +159,7 @@ components:
 
 **Creative North Star: "A familiar city welcome"**
 
-CrewHop gives students and newcomers a clear way to explore a city and save plans. Cream pages, white cards and forest green actions carry the approved 10 November 2026 identity. MAUI and native Android controls use light mode. The compact white logo tile preserves the supplied artwork and its proportions.
+CrewHop gives students and newcomers a clear way to explore a city and save plans. Cream pages, white cards and forest green actions carry the approved 10 November 2026 identity. MAUI and native Android controls use light mode. Ordinary page titles replace internal logo banners; the full supplied artwork remains reserved for splash and branding contexts.
 
 The app uses native Android controls, a single scrolling column and a compact text hierarchy. Dark resources remain in the source. This release exposes a single light theme.
 
@@ -197,7 +197,7 @@ The XAML in [Resources/Styles](Resources/Styles), [Controls](Controls) and [View
 
 Android app-bar padding behind the status icons uses the theme page color through `MauiAppBarLayout`. The native picker uses the Android light accent resources.
 
-**The Sample Clarity Rule.** Label fictional places, attendance and offers beside the content. Keep the device-only label with personal plans.
+**Content clarity.** Use concise Example activity, Example participants and Illustrative offer labels beside illustrative content. Keep local saved-state information understandable. Real venues need no repeated partnership warning. Data & Licenses carries prototype limitations and provenance, with linked OSM attribution beside derived content.
 
 ## Typography
 
@@ -223,12 +223,13 @@ Cards use a 16-unit radius, with 12 for buttons. Place icon tiles and the logo t
 ## Components
 
 - **Buttons.** Primary and secondary variants share 14-unit horizontal and 10-unit vertical padding. Home's inverse action uses white with forest text. The shared disabled state uses the theme's disabled surface and muted ink.
-- **Cards.** Places and activities share the outlined card with 12-unit padding and a secondary details action. Places show a sand icon tile and a fictional-place label. Sample activities show fictional attendance and local join state. Personal plans show their schedule, meeting location and device-only label.
+- **Cards.** Places and activities share the outlined 12-unit padded card. Place titles wrap beside a compact distance inside the card; actions wrap when needed. Omit dataset boilerplate and empty optional fields. Activities distinguish examples, local join state and personal plans without repeated long warnings.
 - **Fields.** Discover's category picker sits in a card. Creation fields pair persistent semibold labels with native entry and date/time controls. Android owns the picker dialogs and keyboard.
 - **Notices.** The sand sample notice uses regular ink text and 8 horizontal by 4 vertical units of padding. Errors and saved confirmations pair their status color with explicit wording.
-- **Discover and activity details.** Discover filters featured places, other samples and student offers by the selected category. Featured places are selected examples. Activity details group time, location and demo attendance above Join or Leave. The Student coffee break card links the sample place and activity and carries a **Demo offer · not redeemable** label.
+- **Discovery and details.** Keep city selection compact near the title. Sort, distance and map controls share a wrapping row. Manual reference selection uses the existing map with a visible candidate and explicit confirmation. Place Details prioritizes venue information, Create Activity Here and map access before related content.
+- **Profile.** Show a local avatar placeholder, editable local name/interests, saved activity summary and a small upcoming preview. Use existing activity data and expose history filters, reminders and Data & Licenses; no account or friends preview.
 - **Navigation.** Home, Discover, Activities and Profile are native Shell tabs. Search, detail, My activities and Create activity use a native title and Back bar with tabs hidden.
-- **Logo.** `BrandHeader` uses the supplied landscape image in a 150 by 60 aspect-fit box on an outlined white tile. The supplied raster has an opaque white background. Home, Discover and Activities use this header. Android uses the approved artwork for the launcher and a static white splash, matching the opaque image background. The wide artwork limits legibility at launcher sizes.
+- **Logo.** Internal pages omit BrandHeader. Preserve the unchanged full logo and its splash proportions. The adaptive launcher uses the original pin cutout on the cream background, inset with ForegroundScale 0.63.
 
 ## Do's and Don'ts
 
@@ -236,5 +237,5 @@ Cards use a 16-unit radius, with 12 for buttons. Place icon tiles and the logo t
 - Do keep the original CrewHop logo on white and use aspect-fit sizing.
 - Do let labels wrap and actions stay reachable when Android text size increases.
 - Don't use sample attendance, listings or deals as real-world claims.
-- Don't recolor, crop or redraw the approved logo.
+- Don't recolor or redraw the approved artwork. A launcher cutout must use the existing pin without the wordmark, preserve proportions and respect adaptive mask safe areas.
 - Don't use browser previews as evidence of Android rendering.

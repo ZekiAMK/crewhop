@@ -14,24 +14,30 @@ Repository: [ZekiAMK/crewhop](https://github.com/ZekiAMK/crewhop) (private). Loc
 
 ## Current scope
 
-Version **0.9.0** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. Compact headings, cards and notices keep browsing and activity actions prominent. The original opaque logo is preserved in a smaller white tile, with a matching white static launch splash. Dark resource pairs remain in source; no theme selector is exposed.
+Version **0.10.0** defaults to the approved light theme, including native Android controls, even when the phone uses dark mode. The mobile UX refinement keeps the existing palette and Plus Jakarta Sans, removes internal logo headers and uses concise example labels. The original full logo remains available for the static splash. Dark resource pairs remain in source; no theme selector is exposed.
 
-Aarhus is the discovery city, independently of the phone’s physical location. The bundled catalogue has 90 real Aarhus places: five retained official-source venues and 85 OpenStreetMap records retrieved on 14 November 2026. The snapshot contains coordinates, source links and optional contact/opening-hours fields; missing addresses stay blank. It is not live verification of business operations. The 16 demonstration activities, their attendance and six promotions remain fictional. Your own plans stay on this device.
+Aarhus is the default discovery city, independently of the phone’s physical location. The bundled catalogue has 90 real Aarhus places: five retained official-source venues and 85 OpenStreetMap records retrieved on 14 November 2026. The snapshot contains coordinates, source links and optional contact/opening-hours fields; missing addresses stay blank. It is not live verification of business operations. The 16 demonstration activities, their attendance and six promotions remain fictional. Your own plans stay on this device.
 
 | Area | Available now | Still planned |
 | --- | --- | --- |
 | Navigation | Four native bottom tabs; Home shortcuts; search and detail pages with Back navigation | Account and social flows |
 | Home | Branded welcome, categories, search and tappable sample cards | Actual popularity and verified student deals |
 | Search | Local search across names, categories, descriptions, areas and activity schedules/locations; clear and empty states | Live listings and larger data sources |
-| Discover | 90 places, optional foreground location, straight-line distances, nearby filtering; synchronized Mapsui Map/List, sourced details and six demo offers | Live listings, actual popularity and verified deals |
+| Discover | City selector, saved manual reference, optional foreground location, distances inside cards, nearby filtering; synchronized Mapsui Map/List, 90 Aarhus places and six illustrative offers | Live listings, actual popularity and verified deals |
 | Activities | Create, edit, cancel, delete and copy local plans; Upcoming/Past/Cancelled history and Created/Joined filters; optional local reminders; 18 categories and 16 demos | Publishing/inviting others, public events, shared attendance and attendee profiles |
-| Profile | My activities entry and account/friends/settings preview | Authentication, profile management, privacy controls |
+| Profile | Editable local name/interests, upcoming saved-plan preview, created/joined/past summary, My activities, reminders and Data & Licenses | Accounts, online friends, synchronization and shared attendance |
 
 No backend, account, messaging, remote push service, background location tracking, paid API or Business Web Portal integration is configured. Every offer is fictional and cannot be redeemed. Joined IDs and created plans remain in separate app-private JSON files. The embedded map uses Mapsui.Maui 5.1.0 and OpenStreetMap street tiles, with attribution, an application User-Agent and disk caching. Browsing Aarhus needs no location permission, API key or billing account. See [map configuration and limits](docs/maps-and-splash-assessment.md).
 
 The map frames located results on entry and when search or category filters change. Ordinary refreshes and Map/List switching preserve manual exploration. Counts distinguish mapped records from distinct locations; the location picker makes coincident places and activities individually accessible. Plans without coordinates stay in List view with a clear label. The catalogue contains 90 places and 16 mapped demo activities; saved plans can add more.
 
-**My Location** requests a one-time foreground fix only when tapped. **Nearby options** controls sorting, radius and the manual Aarhus reference; tap the location status for full accuracy/failure information. Distances are straight-line estimates, never walking/driving routes. Location history is not stored. A device outside Aarhus does not change the discovery city.
+The compact city selector starts with **Aarhus** and offers **Use My Location**, **Aarhus**, **Copenhagen** and **Sønderborg**. Selecting a city changes the map centre and catalogue scope; unsupported city catalogues show an empty state instead of relabelling Aarhus businesses. The selected city is saved locally.
+
+**Use My Current Location** requests one foreground fix. **Choose Location on Map** opens selection mode: tap a point, review its distinct marker and confirm it. **Reset to Selected City** restores the city-centre reference. Manual points persist locally, require no location permission and never change device GPS. GPS fixes remain in memory and do not select a different city automatically. Nearby sorting, radius filters and card distances use the active reference; distances are approximate straight-line estimates, never routes. Location errors and detailed accuracy information remain available from the location status.
+
+## Create an activity at a place
+
+Open Place Details and choose **Create Activity Here**. The existing form selects the venue, displays its available address, reuses coordinates and suggests a category. The saved plan retains its venue through editing and copying; no promotion is attached unless selected independently. Located plans appear on the map and all saved plans remain in My activities.
 
 ## Create your own activity
 
@@ -65,7 +71,7 @@ Reminders use Android's inexact `AlarmManager` API and a notification channel, w
 3. Close and reopen CrewHop. Your choices remain saved on this device.
 4. Open a joined activity and tap **Leave activity**. It disappears from My activities, and the choice remains removed after a restart.
 
-These are local demo choices, not real bookings. Participant counts add your local choice to fictional sample attendance. Uninstalling or clearing app data removes local choices; there is no account recovery or cross-device sync. A save error keeps the previous choice and offers another attempt.
+These are local demo choices, not real bookings. Participant labels identify example counts and the locally saved join choice. Uninstalling or clearing app data removes local choices; there is no account recovery or cross-device sync. A save error keeps the previous choice and offers another attempt.
 
 ## Try search and details
 
@@ -76,11 +82,11 @@ These are local demo choices, not real bookings. Participant counts add your loc
 5. Open the map from Discover, Search or a located detail card. Switch Map/List, select a marker and open its existing details. Both views use the same query/category results.
 6. In **Discover**, select **Student deals**, find **Student bowling night**, then tap **View offer → Create activity**. You can also use **Create activity** directly on the promotion card. Venue, coordinates, category and offer reference are prefilled; change the suggested title, add details and save. The plan retains stable `PlaceId` and `PromotionId` references and links back to its offer and venue. Changing venue or explicitly removing the association clears an incompatible offer. Period labels distinguish ended/future examples, and dates outside the offer period show a warning.
 
-Student deals lists all six demonstration offers independently of place category and nearby radius. Switch back to **Places** to resume those filters. **View demo activity** opens an existing fictional activity; **Create activity** starts your own local plan.
+Student deals lists all six demonstration offers independently of place category and nearby radius. Switch back to **Places** to resume those filters. **View example activity** opens an existing fictional activity; **Create activity** starts your own local plan.
 
 ## Technology
 
-Real place data lives in [the bundled snapshot](Resources/Data/aarhus-places.json). It contains the bounded Overpass query, snapshot timestamp, individual OSM identifiers and source URLs. The 85 imported records are attributed to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL; that attribution is also available in Discover and Place Details. Seven business categories cover restaurants, cafés, barbers/hairdressers, clothing/shopping, entertainment, fitness/sports and other useful places. The app performs no live business-data API calls. Fictional activities and promotions are defined separately in `Services/DemoCatalog.cs`.
+Real place data lives in [the bundled snapshot](Resources/Data/aarhus-places.json). It contains the bounded Overpass query, snapshot timestamp, individual OSM identifiers and source URLs. The 85 imported records are attributed to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL; a compact linked attribution is visible beside OSM-derived discovery and place content. **Data & Licenses**, accessible from Profile and Place Details, contains the ODbL link, prototype limitations and the selected place's original source and retrieval date. Seven business categories cover restaurants, cafés, barbers/hairdressers, clothing/shopping, entertainment, fitness/sports and other useful places. The app performs no live business-data API calls. Fictional activities and promotions are defined separately in `Services/DemoCatalog.cs`.
 
 - .NET 10, .NET MAUI 10.0.20 and C#
 - XAML views with typed compiled bindings
@@ -208,3 +214,15 @@ Use feature-based branches such as `feature/user-location`, `feature/activity-ma
 Build Android before pushing. Build outputs, local diagnostic captures, signing files and `.env` files are ignored; selected public-safe poster captures live in `docs/screenshots`. Never place credentials in code or commits. Keep `main` unchanged until the branch is ready to merge.
 
 Source inputs: the owner's Phase 0 brief, **ETE - Group Assignment 1.pdf** (concept) and **Technical requirements .pdf** (requirements). The original PDFs stay outside this repository. The concept document's market statements and assumptions are not treated as validated product claims.
+
+## Mobile UX refinement verification
+
+Version **0.10.0 (code 13)** passed **741 automated checks**: 560 catalogue/activity/profile checks, 51 location checks, 62 Mapsui viewport checks, 28 reminder checks, 15 tile-source checks and 25 place-data checks. Final ARM64 Debug and x64 Release builds completed with zero warnings and errors. An independent review found no remaining actionable defects in the final source and inspected device captures.
+
+Both Samsung S22 Ultra and Pixel_7 received data-preserving updates. Both passed city selection, manual point confirmation/persistence, place-based creation, saved-plan reopening, editing, Profile summaries, map navigation, and normal/130% text checks. The S22 additionally passed promotion-based creation and related offer/venue links, cancellation, join/leave across restart, and switching to an approximate current-location reference. The original S22 created-activity, joined-choice and reminder files matched the fresh pre-test backups byte for byte after removing only temporary QA records. Pixel's temporary plan was also deleted through CrewHop. Original display settings were restored.
+
+Both launchers show the original pin artwork without the wordmark; the full-logo splash source is unchanged. Final follow-up checks cover the display-only removal of repeated example disclaimers; the broader functional pass used the same services and persistence logic.
+
+Pixel_7's Debug update was rejected for insufficient storage. The smaller trimmed Release APK installed without deleting unrelated applications or data. It was built with `-c Release -p:RuntimeIdentifier=android-x64 -p:RunAOTCompilation=false -p:AndroidPackageFormats=apk`; use an update install (`adb install -r`) rather than uninstalling CrewHop.
+
+Only Aarhus has a bundled place catalogue. Other city selections provide map browsing and honest empty catalogue states. Live offers, accounts and shared attendance remain outside scope. Zoom buttons and dragging were tested; physical pinch gestures and a new timed notification delivery were not repeated in this UI release. The reminder suite and unchanged persisted schedule were checked. Profile summaries/navigation were tested; an optional Pixel profile-name persistence test was not run because automatic approval review blocked that saved-data mutation.
