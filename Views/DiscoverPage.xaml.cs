@@ -54,16 +54,16 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
     private async void OnCitySelection(object? sender, EventArgs e)
     {
         var choices = Models.CityConfiguration.Supported;
-        var choice = await DisplayActionSheetAsync("Discovery city", "Cancel", null, new[] { "Use My Location" }.Concat(choices.Select(c => c.Name)).ToArray());
-        if (choice == "Use My Location") OnMyLocation(sender, e);
+        var choice = await DisplayActionSheetAsync("Discovery city", "Cancel", null, new[] { "Use My Current Location" }.Concat(choices.Select(c => c.Name)).ToArray());
+        if (choice == "Use My Current Location") OnMyLocation(sender, e);
         else if (choices.FirstOrDefault(c => c.Name == choice) is { } city) viewModel.Nearby?.SelectCity(city.Id);
     }
     private async void OnReferenceOptions(object? sender, EventArgs e)
     {
-        var choice = await DisplayActionSheetAsync("Discovery reference", "Cancel", null, "Use My Current Location", "Choose Location on Map", "Reset to Selected City");
+        var choice = await DisplayActionSheetAsync("Discovery reference", "Cancel", null, "Use My Current Location", "Choose Location on Map", viewModel.Nearby?.ResetCityLabel ?? "Reset to Aarhus");
         if (choice == "Use My Current Location") OnMyLocation(sender, e);
         else if (choice == "Choose Location on Map") await Shell.Current.GoToAsync("city-map?chooseLocation=true");
-        else if (choice == "Reset to Selected City") viewModel.Nearby?.UseSelectedCityCenter();
+        else if (choice == viewModel.Nearby?.ResetCityLabel) viewModel.Nearby?.UseSelectedCityCenter();
     }
     private async void OnExploreMap(object? sender, EventArgs e) => await Shell.Current.GoToAsync("city-map?category=" + Uri.EscapeDataString(viewModel.SelectedCategory));
     private async void OnLocationInfo(object? sender, EventArgs e)

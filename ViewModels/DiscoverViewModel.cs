@@ -33,7 +33,7 @@ public class DiscoverViewModel : INotifyPropertyChanged
     private string selectedCategory = "All";
 
     public IReadOnlyList<string> Categories => catalog.Categories;
-    public string City => Nearby?.SelectedCity.Name ?? catalog.City;
+    public string City => Nearby?.CityName ?? catalog.City;
     public IReadOnlyList<Place> Places { get; private set; } = [];
     public IReadOnlyList<Activity> Activities { get; private set; } = [];
     public bool HasActivities => Activities.Count > 0;
@@ -69,7 +69,7 @@ public class DiscoverViewModel : INotifyPropertyChanged
             return $"{Places.Count} {noun} · {Activities.Count} activities · {SelectedCategory}";
         }
     }
-    public string EmptyMessage => Nearby is not null && Nearby.SelectedCity.Id != CityConfiguration.Default.Id ? $"The {City} place catalogue is not available yet. Explore its map or create a local activity." : "No matches. Widen the distance or choose another category.";
+    public string EmptyMessage => Nearby is { SelectedCity: null } ? "No local catalogue is available for this location. Explore the map or choose a supported city." : Nearby is not null && Nearby.SelectedCity?.Id != CityConfiguration.Default.Id ? $"The {City} place catalogue is not available yet. Explore its map or create a local activity." : "No matches. Widen the distance or choose another category.";
     public bool IsEmpty => Places.Count == 0 && Activities.Count == 0;
 
     public string SelectedCategory

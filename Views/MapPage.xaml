@@ -36,6 +36,7 @@
                 </FlexLayout>
             </VerticalStackLayout>
             <Label Text="{Binding Summary}" FontSize="12" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding EmptyMessage}" IsVisible="{Binding IsEmpty}" FontSize="12" Style="{StaticResource InfoLabel}" />
             <Label Text="{Binding UnmappedNotice}" IsVisible="{Binding HasUnmapped}" FontSize="12" Style="{StaticResource Secondary}" />
             <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" FontSize="12" />
             <Button x:Name="RetryLoad" Text="Reload saved plans" IsVisible="False" Clicked="OnRetryLoad" />
@@ -48,7 +49,7 @@
             </VerticalStackLayout>
         </Grid>
         <CollectionView Grid.Row="1" ItemsSource="{Binding Results}" IsVisible="{Binding IsList}" SelectionMode="None" AutomationId="MapResultList">
-            <CollectionView.EmptyView><Label Text="No matches. Clear the search, widen the nearby radius or choose another category." Padding="12" /></CollectionView.EmptyView>
+            <CollectionView.EmptyView><Label Text="{Binding EmptyMessage}" Padding="12" /></CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:MapResult">
                     <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="12">

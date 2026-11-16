@@ -39,6 +39,8 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
     private int nearbyRevision;
     private string? nearbyRadius;
     private GeoPoint? nearbyReference;
+    private string? nearbyCityId;
+    private DiscoveryReferenceKind? nearbyReferenceKind;
     private bool observingNearby;
     public void AttachNearby()
     {
@@ -55,10 +57,15 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
     private void OnNearbyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (Nearby is null || nearbyRevision == Nearby.Revision) return;
-        var needsFit = nearbyRadius != Nearby.Radius || nearbyReference != Nearby.Reference;
+        var referenceChanged = nearbyReference != Nearby.Reference || nearbyCityId != Nearby.SelectedCity?.Id || nearbyReferenceKind != Nearby.ReferenceKind;
+        var needsFit = nearbyRadius != Nearby.Radius || referenceChanged;
+        // A previous detail link must not leak its venue into a newly selected city.
+        if (referenceChanged) FocusKey = null;
         nearbyRevision = Nearby.Revision;
         nearbyRadius = Nearby.Radius;
         nearbyReference = Nearby.Reference;
+        nearbyCityId = Nearby.SelectedCity?.Id;
+        nearbyReferenceKind = Nearby.ReferenceKind;
         Refresh();
         if (needsFit) FiltersChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -70,12 +77,14 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
         nearbyRevision = nearby?.Revision ?? 0;
         nearbyRadius = nearby?.Radius;
         nearbyReference = nearby?.Reference;
+        nearbyCityId = nearby?.SelectedCity?.Id;
+        nearbyReferenceKind = nearby?.ReferenceKind;
     }
     private string query = "";
     private string category = "All";
     private bool isMap = true;
     private MapResult? selected;
-    public string City => Nearby?.SelectedCity.Name ?? catalog.City;
+    public string City => Nearby?.CityName ?? catalog.City;
     public IReadOnlyList<string> Categories => catalog.Categories;
     public string Query
     {
@@ -113,6 +122,7 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
     }
     public bool HasSelection => IsMap && Selected is not null;
     public bool IsEmpty => Results.Count == 0;
+    public string EmptyMessage => Nearby is { SelectedCity: null } ? "No local catalogue is available for this location. Explore the map or choose a supported city." : Nearby is not null && Nearby.SelectedCity?.Id != CityConfiguration.Default.Id ? $"The {City} place catalogue is not available yet. Explore its map or create a local activity." : "No matches. Clear the search, widen the nearby radius or choose another category.";
     public int PinCount => Results.Count(r => r.HasCoordinates);
     public int MappedLocationCount => Results.Where(r => r.HasCoordinates).Select(r => (r.Latitude, r.Longitude)).Distinct().Count();
     public string Summary => $"{Results.Count} {(Results.Count == 1 ? "result" : "results")} · {PinCount} mapped · {MappedLocationCount} {(MappedLocationCount == 1 ? "location" : "locations")}";
@@ -134,7 +144,7 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
         selected = null;
         SelectionGroup = [];
         Notify(nameof(City), nameof(Query), nameof(SelectedCategory), nameof(Results), nameof(Summary), nameof(IsEmpty),
-            nameof(HasUnmapped), nameof(Selected), nameof(SelectionGroup), nameof(HasMultipleAtLocation), nameof(SelectionSummary), nameof(HasSelection));
+            nameof(EmptyMessage), nameof(HasUnmapped), nameof(Selected), nameof(SelectionGroup), nameof(HasMultipleAtLocation), nameof(SelectionSummary), nameof(HasSelection));
     }
 
     public void Select(string key)

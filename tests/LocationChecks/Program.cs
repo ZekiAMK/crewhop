@@ -1,3 +1,4 @@
+using CrewHop.Models;
 using CrewHop.Services.Location;
 
 int checks = 0;
@@ -18,7 +19,7 @@ Check(await discovery.LocateAsync(), "Successful approximate fix");
 Check(discovery.Notice.Contains("500") && discovery.UserLocation is not null, "Accuracy displayed");
 fake.Result = new(LocationStatus.Success, new GeoPoint(55.6761, 12.5683, 100));
 Check(await discovery.LocateAsync(), "Outside Aarhus fix accepted");
-Check(discovery.Notice.Contains("outside Aarhus") && discovery.Notice.Contains("stays Aarhus"), "Outside does not change discovery city");
+Check(discovery.SelectedCity?.Id == "copenhagen" && discovery.Reference == fake.Result.Point && discovery.CitySelectorLabel.StartsWith("Copenhagen"), "GPS replaces the previous city while retaining actual coordinates");
 Check(Math.Abs(LocationDiscovery.DistanceKm(new(0,0), 0,1) - 111.195) < .01, "Known equatorial distance");
 Check(LocationDiscovery.DistanceKm(new(56,10),56,10) == 0, "Same point distance");
 Check(double.IsFinite(LocationDiscovery.DistanceKm(new(90,0),-90,180)), "Antipodal distance finite");
@@ -95,11 +96,11 @@ cityMap.Refresh();
 Check(copenhagen.Places.Count == 0 && copenhagen.Promotions.Count == 0 && cityMap.Results.Count == 0, "Aarhus catalogue never masquerades as Copenhagen data");
 choices.SetManualReference(new(55.68, 12.57));
 var restored = new LocationDiscovery(fake, preferences);
-Check(restored.SelectedCity.Id == "copenhagen" && restored.ReferenceKind == DiscoveryReferenceKind.Manual && restored.Reference == choices.Reference, "Selected city and manual reference restore together");
+Check(restored.SelectedCity?.Id == "copenhagen" && restored.ReferenceKind == DiscoveryReferenceKind.Manual && restored.Reference == choices.Reference, "Selected city and manual reference restore together");
 var locate = choices.LocateAsync();
 choices.SelectCity("sonderborg");
 pending.Completion.SetResult(new(LocationStatus.Success, new(56.15,10.2)));
-Check(!await locate && choices.SelectedCity.Id == "sonderborg" && choices.ReferenceKind == DiscoveryReferenceKind.City && choices.UserLocation is null, "Late GPS result cannot overwrite a newer city selection");
+Check(!await locate && choices.SelectedCity?.Id == "sonderborg" && choices.ReferenceKind == DiscoveryReferenceKind.City && choices.UserLocation is null, "Late GPS result cannot overwrite a newer city selection");
 Check(!choices.SetManualReference(new(double.NaN, 1)) && !choices.SetManualReference(new(89, 1)), "Invalid or unmappable manual points are rejected");
 choices.SelectCity("aarhus");
 Check(choices.Reference == LocationDiscovery.AarhusCenter, "Changing city resets reference to its centre");
@@ -111,6 +112,102 @@ fake.Result = new(LocationStatus.Success, new(55.68,12.57));
 await restored.LocateAsync();
 var afterGps = new LocationDiscovery(fake, preferences);
 Check(afterGps.UserLocation is null && afterGps.ReferenceKind == DiscoveryReferenceKind.City, "Relaunch does not label a stale GPS fix as current");
+// The selector order is a product requirement; the first item must not change the default.
+Check(CityConfiguration.Supported.Select(c => c.Name).SequenceEqual(new[] { "Copenhagen", "Aarhus", "Odense", "Aalborg", "Esbjerg", "Randers", "Horsens", "Kolding", "Vejle", "Sønderborg" }), "Exact supported city list and order");
+Check(CityConfiguration.Default.Id == "aarhus" && new LocationDiscovery(fake).SelectedCity?.Id == "aarhus", "Aarhus remains first-run default despite Copenhagen-first selector");
+foreach (var city in CityConfiguration.Supported)
+{
+    Check(CityConfiguration.Detect(city.Latitude, city.Longitude)?.Id == city.Id, city.Name + " centre detects itself");
+    var near = new GeoPoint(city.Latitude + .005, city.Longitude + .005, 30);
+    fake.Result = new(LocationStatus.Success, near);
+    discovery.SelectCity(city.Id == "aarhus" ? "copenhagen" : "aarhus");
+    Check(await discovery.LocateAsync() && discovery.SelectedCity?.Id == city.Id && discovery.Reference == near && discovery.UserLocation == near && discovery.ReferenceKind == DiscoveryReferenceKind.Gps, city.Name + " GPS replaces a different manual city and uses actual point");
+}
+Check(CityConfiguration.CityMatchRadiusKm == 15, "City matching has an explainable 15 km bound");
+var capital = CityConfiguration.Find("copenhagen");
+var degreesPerKm = 180 / (Math.PI * 6371.0088);
+Check(CityConfiguration.Detect(capital.Latitude - 14.9 * degreesPerKm, capital.Longitude)?.Id == capital.Id && CityConfiguration.Detect(capital.Latitude - 15.1 * degreesPerKm, capital.Longitude) is null, "Just inside and outside radius do not reduce to unrestricted nearest-city matching");
+foreach (var point in new[] { new GeoPoint(51.5074, -.1278), new GeoPoint(37.422, -122.084), new GeoPoint(0, 0), new GeoPoint(double.NaN, 10), new GeoPoint(56, double.PositiveInfinity), new GeoPoint(91, 10) })
+    Check(CityConfiguration.Detect(point.Latitude, point.Longitude) is null, "Unsupported or invalid coordinates have no detected city");
+
+var sessionPreferences = new FakePreferences();
+var sessionProvider = new FakeProvider();
+var session = new LocationDiscovery(sessionProvider, sessionPreferences);
+var sessionMap = new CrewHop.ViewModels.MapPageViewModel(catalog, new CrewHop.Services.CatalogSearch(catalog), session);
+var sessionDiscover = new CrewHop.ViewModels.DiscoverViewModel(catalog, session);
+sessionMap.AttachNearby();
+sessionDiscover.AttachNearby();
+foreach (var city in CityConfiguration.Supported)
+{
+    session.SelectCity(city.Id);
+    Check(session.Reference == new GeoPoint(city.Latitude, city.Longitude) && session.ReferenceKind == DiscoveryReferenceKind.City && session.UserLocation is null && sessionProvider.Calls == 0, city.Name + " manual selection sets city centre without GPS permission");
+    Check(new LocationDiscovery(fake, sessionPreferences).SelectedCity?.Id == city.Id, city.Name + " choice restores after restart");
+    if (city.Id != "aarhus")
+        Check(sessionDiscover.Places.Count == 0 && sessionDiscover.Activities.Count == 0 && sessionDiscover.Promotions.Count == 0 && sessionMap.Results.Count == 0, city.Name + " has no borrowed Aarhus catalogue");
+}
+session.SelectCity("horsens");
+Check(CityConfiguration.Default.Contains(56, 10) && session.SelectedCity!.Contains(56, 10) && !session.IncludesCity(56, 10) && session.IncludesCity(56, 10, true), "Overlapping browsing bounds cannot assign bundled records to another city, while personal plans remain geographic");
+session.SelectCity("aarhus");
+Check(session.IncludesCity(null, null, true) && sessionDiscover.Places.Count == catalog.Places.Count && sessionDiscover.Activities.Count == catalog.Activities.Count, "Aarhus catalogue and unmapped legacy plan access remain intact");
+session.SelectCity("odense");
+Check(!session.IncludesCity(null, null, true), "Unlocated legacy plans are not assigned invented non-Aarhus coordinates");
+
+sessionProvider.Result = new(LocationStatus.Success, new GeoPoint(37.422, -122.084, 20));
+sessionMap.FocusKey = "place:" + catalog.Places.First().Id;
+sessionMap.Refresh();
+Check(await session.LocateAsync(), "Unsupported GPS is still a successful current reference");
+Check(session.SelectedCity is null && session.CityName == "Current Location" && session.CitySelectorLabel.StartsWith("Current Location") && session.Reference == sessionProvider.Result.Point && session.UserLocation == sessionProvider.Result.Point, "Unsupported fix has an honest label and actual reference");
+Check(sessionMap.FocusKey is null && sessionMap.Results.Count == 0 && sessionDiscover.Places.Count == 0 && sessionDiscover.Activities.Count == 0 && sessionDiscover.Promotions.Count == 0 && sessionDiscover.EmptyMessage.Contains("No local catalogue") && sessionMap.EmptyMessage.Contains("No local catalogue"), "Unsupported GPS removes old focused venue and all bundled local results");
+Check(sessionPreferences.Load() is { CityId: null, Latitude: null, Longitude: null }, "Unsupported GPS persists no city and no coordinates");
+var unsupportedRestart = new LocationDiscovery(fake, sessionPreferences);
+Check(unsupportedRestart.SelectedCity?.Id == "aarhus" && unsupportedRestart.Reference == LocationDiscovery.AarhusCenter && unsupportedRestart.ReferenceKind == DiscoveryReferenceKind.City && unsupportedRestart.ReferenceLabel == "Aarhus City Centre" && unsupportedRestart.UserLocation is null, "Unsupported session restarts at Aarhus without pretending an old fix is current");
+var unsupportedReference = session.Reference;
+var unsupportedRevision = session.Revision;
+sessionProvider.Result = new(LocationStatus.Denied);
+Check(!await session.LocateAsync() && session.SelectedCity is null && session.Reference == unsupportedReference && session.UserLocation == unsupportedReference && session.ReferenceKind == DiscoveryReferenceKind.Gps && session.Revision == unsupportedRevision, "Denied retry preserves an existing unsupported GPS session honestly");
+sessionProvider.Result = new(LocationStatus.Success, new GeoPoint(double.NaN, 10));
+Check(!await session.LocateAsync() && session.Reference == unsupportedReference && session.Revision == unsupportedRevision && session.SelectedCity is null, "Invalid successful provider response cannot replace previous reference or city");
+Check(session.SetManualReference(new(37.42, -122.08)), "Explicit manual reference remains available after unsupported GPS");
+var manualRestart = new LocationDiscovery(fake, sessionPreferences);
+Check(manualRestart.SelectedCity is null && manualRestart.Reference == session.Reference && manualRestart.ReferenceKind == DiscoveryReferenceKind.Manual && manualRestart.CityName == "Selected Location" && manualRestart.UserLocation is null, "Explicit manual point restores its unknown-city context distinctly from GPS");
+
+sessionProvider.Result = new(LocationStatus.Success, new GeoPoint(capital.Latitude, capital.Longitude));
+await session.LocateAsync();
+Check(sessionPreferences.Load() is { CityId: "copenhagen", Latitude: null, Longitude: null }, "Supported GPS persists detected city without coordinates");
+var supportedRestart = new LocationDiscovery(fake, sessionPreferences);
+Check(supportedRestart.SelectedCity?.Id == capital.Id && supportedRestart.Reference == new GeoPoint(capital.Latitude, capital.Longitude) && supportedRestart.ReferenceKind == DiscoveryReferenceKind.City && supportedRestart.UserLocation is null, "Supported GPS restarts at detected city's centre without stale GPS marker");
+sessionMap.FocusKey = "place:" + catalog.Places.First().Id;
+sessionMap.Refresh();
+session.SelectCity(capital.Id);
+Check(sessionMap.FocusKey is null && sessionMap.Results.Count == 0, "GPS-to-city selection at identical coordinates expires old focus by reference kind");
+sessionMap.FocusKey = "place:" + catalog.Places.First().Id;
+sessionMap.Refresh();
+session.SelectCity("odense");
+Check(sessionMap.FocusKey is null && sessionMap.Results.Count == 0, "Manual city context change expires detail focus");
+foreach (var status in new[] { LocationStatus.Denied, LocationStatus.Disabled, LocationStatus.Timeout, LocationStatus.Unavailable })
+{
+    var oldReference = session.Reference;
+    var oldCity = session.SelectedCity;
+    var oldRevision = session.Revision;
+    var oldPreference = sessionPreferences.Load();
+    sessionProvider.Result = new(status);
+    Check(!await session.LocateAsync() && session.SelectedCity == oldCity && session.Reference == oldReference && session.ReferenceKind == DiscoveryReferenceKind.City && session.Revision == oldRevision && sessionPreferences.Load() == oldPreference && !session.IsBusy, status + " preserves city, reference, revision and preference");
+}
+var busyProvider = new PendingProvider();
+var busySession = new LocationDiscovery(busyProvider);
+var revisionBeforeRequest = busySession.Revision;
+var busyRequest = busySession.LocateAsync();
+Check(busySession.IsBusy && busySession.Revision == revisionBeforeRequest && !await busySession.LocateAsync(), "Busy state does not revise results or allow overlapping location requests");
+busyProvider.Completion.SetResult(new(LocationStatus.Denied));
+Check(!await busyRequest && !busySession.IsBusy && busySession.Revision == revisionBeforeRequest, "Pending failure completes without a result revision");
+var staleProvider = new PendingProvider();
+var staleSession = new LocationDiscovery(staleProvider);
+var staleRequest = staleSession.LocateAsync();
+staleSession.SetManualReference(new(56.17, 10.22));
+var manualRevision = staleSession.Revision;
+staleProvider.Completion.SetResult(new(LocationStatus.Success, new(capital.Latitude, capital.Longitude)));
+Check(!await staleRequest && staleSession.Reference == new GeoPoint(56.17, 10.22) && staleSession.ReferenceKind == DiscoveryReferenceKind.Manual && staleSession.SelectedCity?.Id == "aarhus" && staleSession.Revision == manualRevision && !staleSession.IsBusy, "Late GPS cannot overwrite newer manual point or advance revision");
+
 Console.WriteLine($"{checks} location checks passed.");
 // Spherical cosine form gives an independent oracle for the production haversine calculation.
 double OracleDistance(double latitude, double longitude)
