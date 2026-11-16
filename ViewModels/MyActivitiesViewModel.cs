@@ -14,6 +14,8 @@ public class MyActivitiesViewModel(ActivityParticipation participation, CreatedA
     public string Section { get => section; set { if (section == value || !Sections.Contains(value)) return; section = value; Reclassify(DateTime.Now); } }
     public string Filter { get => filter; set { if (filter == value || !Filters.Contains(value)) return; filter = value; Reclassify(DateTime.Now); } }
     public IReadOnlyList<Activity> Activities { get; private set; } = [];
+    // Profile shares this loaded projection so its preview and history use the same rules.
+    public IReadOnlyList<Activity> SavedActivities => saved;
     public bool IsBusy { get; private set; }
     public string ErrorMessage { get; private set; } = "";
     public bool HasError => ErrorMessage.Length > 0;

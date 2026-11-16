@@ -3,6 +3,6 @@
              x:Class="CrewHop.Controls.SampleNotice" HorizontalOptions="Start">
     <Border Padding="8,4" StrokeThickness="0" StrokeShape="RoundRectangle 8"
             BackgroundColor="{AppThemeBinding Light={StaticResource Sand}, Dark={StaticResource SandDark}}">
-        <Label Text="Demo activities, offers and attendance · no real bookings" FontSize="13" />
+        <Label Text="Example activity" FontSize="13" />
     </Border>
 </ContentView>

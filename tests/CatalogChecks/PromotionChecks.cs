@@ -33,7 +33,7 @@ static class PromotionChecks
             check(offer.AppliesOn(first) && offer.AppliesOn(last) && !offer.AppliesOn(first.AddDays(-1)) && !offer.AppliesOn(last.AddDays(1)),
                 "Promotion period includes both boundaries: " + offer.Id);
             detail.Load(offer.Id, offer.ValidUntil.AddDays(1));
-            check(detail.IsAvailable && detail.Availability == "Demo period ended" && detail.PeriodNotice.Contains("ended") && detail.CreateActivityRoute.Contains(offer.Id),
+            check(detail.IsAvailable && detail.Availability == "Example period ended" && detail.PeriodNotice.Contains("ended") && detail.CreateActivityRoute.Contains(offer.Id),
                 "Expired example remains actionable with a clear warning: " + offer.Id);
             detail.Load(offer.Id, offer.ValidFrom.AddDays(-1));
             check(detail.Availability.Contains("starts") && detail.PeriodNotice.Contains("not started"), "Future period is not presented as active: " + offer.Id);

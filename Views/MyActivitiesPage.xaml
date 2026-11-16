@@ -5,7 +5,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
             <Label Text="Your plans" Style="{StaticResource Title}" />
-            <Label Text="Your plans and joined samples are saved on this device." Style="{StaticResource Secondary}" />
+            <Label Text="Your plans, saved on this device." Style="{StaticResource Secondary}" />
             <Button Text="Create activity" Clicked="OnCreateClicked" />
             <controls:ReminderSettingsView x:Name="ReminderSettings" />
             <Label Text="Loading your activities…" IsVisible="{Binding IsBusy}" />
@@ -21,7 +21,7 @@
                 <Label Text="{Binding Summary}" Style="{StaticResource SectionTitle}" />
                 <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="12">
                     <Label Text="{Binding EmptyMessage}" Style="{StaticResource CardTitle}" />
-                    <Label Text="Create your own plan above, or explore and join a sample activity." />
+                    <Label Text="Create a plan or explore activities." />
                     <Button Text="Explore activities" Clicked="OnExploreClicked" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">

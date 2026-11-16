@@ -84,6 +84,33 @@ Check(fits == 1, "Sort-only change preserves manual camera");
 fake.Result = new(LocationStatus.Timeout);
 await discovery.LocateAsync();
 Check(fits == 1, "Busy and failure notices never request camera fit");
+// City and manual reference preferences survive relaunch; a GPS fix does not.
+var preferences = new FakePreferences();
+var pending = new PendingProvider();
+var choices = new LocationDiscovery(pending, preferences);
+choices.SelectCity("copenhagen");
+var copenhagen = new CrewHop.ViewModels.DiscoverViewModel(catalog, choices);
+var cityMap = new CrewHop.ViewModels.MapPageViewModel(catalog, new CrewHop.Services.CatalogSearch(catalog), choices);
+cityMap.Refresh();
+Check(copenhagen.Places.Count == 0 && copenhagen.Promotions.Count == 0 && cityMap.Results.Count == 0, "Aarhus catalogue never masquerades as Copenhagen data");
+choices.SetManualReference(new(55.68, 12.57));
+var restored = new LocationDiscovery(fake, preferences);
+Check(restored.SelectedCity.Id == "copenhagen" && restored.ReferenceKind == DiscoveryReferenceKind.Manual && restored.Reference == choices.Reference, "Selected city and manual reference restore together");
+var locate = choices.LocateAsync();
+choices.SelectCity("sonderborg");
+pending.Completion.SetResult(new(LocationStatus.Success, new(56.15,10.2)));
+Check(!await locate && choices.SelectedCity.Id == "sonderborg" && choices.ReferenceKind == DiscoveryReferenceKind.City && choices.UserLocation is null, "Late GPS result cannot overwrite a newer city selection");
+Check(!choices.SetManualReference(new(double.NaN, 1)) && !choices.SetManualReference(new(89, 1)), "Invalid or unmappable manual points are rejected");
+choices.SelectCity("aarhus");
+Check(choices.Reference == LocationDiscovery.AarhusCenter, "Changing city resets reference to its centre");
+choices.SelectCity("copenhagen");
+cityMap.FocusKey = "place:" + catalog.Places.First().Id;
+cityMap.Refresh();
+Check(cityMap.Results.Count == 1 && cityMap.Results[0].Key == cityMap.FocusKey, "Explicit detail focus remains available outside selected discovery city");
+fake.Result = new(LocationStatus.Success, new(55.68,12.57));
+await restored.LocateAsync();
+var afterGps = new LocationDiscovery(fake, preferences);
+Check(afterGps.UserLocation is null && afterGps.ReferenceKind == DiscoveryReferenceKind.City, "Relaunch does not label a stale GPS fix as current");
 Console.WriteLine($"{checks} location checks passed.");
 // Spherical cosine form gives an independent oracle for the production haversine calculation.
 double OracleDistance(double latitude, double longitude)
@@ -98,4 +125,16 @@ sealed class FakeProvider : ILocationProvider
     public int Calls;
     public LocationResult Result = new(LocationStatus.Unavailable);
     public Task<LocationResult> LocateAsync(CancellationToken cancellationToken = default) { Calls++; return Task.FromResult(Result); }
+}
+
+sealed class FakePreferences : IDiscoveryPreferences
+{
+    private DiscoveryPreference? saved;
+    public DiscoveryPreference? Load() => saved;
+    public void Save(DiscoveryPreference preference) => saved = preference;
+}
+sealed class PendingProvider : ILocationProvider
+{
+    public TaskCompletionSource<LocationResult> Completion { get; } = new();
+    public Task<LocationResult> LocateAsync(CancellationToken cancellationToken = default) => Completion.Task;
 }

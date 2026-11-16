@@ -2,7 +2,7 @@ using CrewHop.ViewModels;
 
 namespace CrewHop.Views;
 
-public partial class MyActivitiesPage : ContentPage
+public partial class MyActivitiesPage : ContentPage, IQueryAttributable
 {
     private readonly MyActivitiesViewModel viewModel;
     private IDispatcherTimer? historyTimer;
@@ -15,6 +15,18 @@ public partial class MyActivitiesPage : ContentPage
         BindingContext = viewModel;
     }
 
+    private bool showReminders;
+    private bool routeApplied;
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        // Shell may replay query attributes on Back; keep subsequent user-selected filters.
+        if (routeApplied) return;
+        routeApplied = true;
+        if (query.TryGetValue("section", out var section)) viewModel.Section = section as string ?? "Upcoming";
+        if (query.TryGetValue("filter", out var filter)) viewModel.Filter = filter as string ?? "All";
+        showReminders = query.TryGetValue("reminders", out var reminders) && reminders as string == "true";
+    }
+
     protected override async void OnAppearing()
     {
         base.OnAppearing();
@@ -22,6 +34,11 @@ public partial class MyActivitiesPage : ContentPage
         // Rebuild the saved list when returning from a detail or creation page.
         await viewModel.RefreshAsync();
         await ReminderSettings.RefreshAsync();
+        if (showReminders && Content is ScrollView scroll)
+        {
+            showReminders = false;
+            await scroll.ScrollToAsync(ReminderSettings, ScrollToPosition.Start, false);
+        }
         if (!appearing) return;
         historyTimer ??= Dispatcher.CreateTimer();
         historyTimer.Interval = TimeSpan.FromSeconds(15);

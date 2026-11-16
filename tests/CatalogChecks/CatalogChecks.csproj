@@ -16,6 +16,7 @@
     <Compile Include="../../Services/CreatedActivities.cs" />
     <Compile Include="../../ViewModels/CreateActivityViewModel.cs" />
     <Compile Include="../../ViewModels/MyActivitiesViewModel.cs" />
+    <Compile Include="../../ViewModels/ProfileViewModel.cs" />
     <Compile Include="../../ViewModels/SearchViewModel.cs" />
     <Compile Include="../../ViewModels/DiscoverViewModel.cs" />
     <Compile Include="../../ViewModels/MapPageViewModel.cs" />

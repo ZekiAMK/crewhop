@@ -33,7 +33,7 @@ public class DiscoverViewModel : INotifyPropertyChanged
     private string selectedCategory = "All";
 
     public IReadOnlyList<string> Categories => catalog.Categories;
-    public string City => catalog.City;
+    public string City => Nearby?.SelectedCity.Name ?? catalog.City;
     public IReadOnlyList<Place> Places { get; private set; } = [];
     public IReadOnlyList<Activity> Activities { get; private set; } = [];
     public bool HasActivities => Activities.Count > 0;
@@ -47,7 +47,7 @@ public class DiscoverViewModel : INotifyPropertyChanged
     public bool HasFeaturedPlaces => FeaturedPlaces.Count > 0;
     public bool HasOtherPlaces => OtherPlaces.Count > 0;
     // Deals are a separate browse context; place filters stay ready when returning to Places.
-    public IReadOnlyList<Promotion> Promotions => catalog.Promotions;
+    public IReadOnlyList<Promotion> Promotions => catalog.Promotions.Where(p => Nearby?.IncludesCity(p.Place.Latitude, p.Place.Longitude) ?? true).ToArray();
     private bool showingStudentDeals;
     public bool ShowingStudentDeals
     {
@@ -69,6 +69,7 @@ public class DiscoverViewModel : INotifyPropertyChanged
             return $"{Places.Count} {noun} · {Activities.Count} activities · {SelectedCategory}";
         }
     }
+    public string EmptyMessage => Nearby is not null && Nearby.SelectedCity.Id != CityConfiguration.Default.Id ? $"The {City} place catalogue is not available yet. Explore its map or create a local activity." : "No matches. Widen the distance or choose another category.";
     public bool IsEmpty => Places.Count == 0 && Activities.Count == 0;
 
     public string SelectedCategory
@@ -100,8 +101,8 @@ public class DiscoverViewModel : INotifyPropertyChanged
         (Places, Activities) = search.Search("", SelectedCategory);
         if (Nearby is not null)
         {
-            Places = Places.Where(p => Nearby.Includes(Nearby.Distance(p.Latitude, p.Longitude))).ToArray();
-            Activities = Activities.Where(a => Nearby.Includes(Nearby.Distance(a.Latitude, a.Longitude))).ToArray();
+            Places = Places.Where(p => Nearby.IncludesCity(p.Latitude, p.Longitude)).Where(p => Nearby.Includes(Nearby.Distance(p.Latitude, p.Longitude))).ToArray();
+            Activities = Activities.Where(a => Nearby.IncludesCity(a.Latitude, a.Longitude, a.IsCreatedByYou)).Where(a => Nearby.Includes(Nearby.Distance(a.Latitude, a.Longitude))).ToArray();
             if (Nearby.Sort == "Nearest first")
             {
                 Places = Places.OrderBy(p => Nearby.Distance(p.Latitude, p.Longitude) ?? double.MaxValue).ToArray();

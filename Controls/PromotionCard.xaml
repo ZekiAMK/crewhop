@@ -9,19 +9,19 @@
                     BackgroundColor="{AppThemeBinding Light={StaticResource Sand}, Dark={StaticResource SandDark}}">
                 <Label Text="{Binding Disclosure}" FontSize="13" />
             </Border>
-            <Label Text="{Binding Description}" />
+            <Label Text="{Binding DisplayDescription}" />
             <Label Text="{Binding Availability}" Style="{StaticResource Secondary}" />
             <FlexLayout Direction="Row" Wrap="Wrap">
                 <Button Text="Create activity" Clicked="OnCreateActivityClicked" Margin="0,0,8,4" AutomationId="PromotionCreateActivityButton"
-                        SemanticProperties.Description="{Binding Title, StringFormat='Create your own activity from demonstration offer: {0}'}" />
+                        SemanticProperties.Description="{Binding Title, StringFormat='Create your own activity from illustrative offer: {0}'}" />
                 <Button Text="View offer" Style="{StaticResource SecondaryButton}" Clicked="OnOfferClicked" Margin="0,0,8,4"
-                        SemanticProperties.Description="{Binding Title, StringFormat='View demonstration offer: {0}'}" />
+                        SemanticProperties.Description="{Binding Title, StringFormat='View illustrative offer: {0}'}" />
                 <Button Text="View place" Style="{StaticResource SecondaryButton}" Clicked="OnPlaceClicked" Margin="0,0,8,4"
                         IsVisible="{Binding ShowPlaceAction, Source={x:Reference OfferCard}, x:DataType=controls:PromotionCard}"
                         SemanticProperties.Description="{Binding PlaceName, StringFormat='View place: {0}'}" />
-                <Button Text="View demo activity" Style="{StaticResource SecondaryButton}" Clicked="OnActivityClicked" Margin="0,0,0,4"
+                <Button Text="View example activity" Style="{StaticResource SecondaryButton}" Clicked="OnActivityClicked" Margin="0,0,0,4"
                         IsVisible="{Binding ShowActivityAction, Source={x:Reference OfferCard}, x:DataType=controls:PromotionCard}"
-                        SemanticProperties.Description="{Binding ActivityName, StringFormat='View demonstration activity: {0}'}">
+                        SemanticProperties.Description="{Binding ActivityName, StringFormat='View example activity: {0}'}">
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding HasRelatedActivity}" Value="False">
                             <Setter Property="IsVisible" Value="False" />

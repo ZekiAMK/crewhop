@@ -31,7 +31,7 @@
             <CollectionView.EmptyView>
                 <VerticalStackLayout Spacing="12" Padding="0,12">
                     <Label Text="No matches yet" Style="{StaticResource SectionTitle}" />
-                    <Label Text="Try a name, category or location. Search includes Aarhus places, demo activities and your saved plans." />
+                    <Label Text="Try a name, category or location. Search includes Aarhus places, activities and your saved plans." />
                     <Button Text="Clear search" Clicked="OnClearSearch" HorizontalOptions="Start" />
                 </VerticalStackLayout>
             </CollectionView.EmptyView>

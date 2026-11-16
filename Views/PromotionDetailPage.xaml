@@ -15,20 +15,18 @@
                     <Border BackgroundColor="{AppThemeBinding Light={StaticResource Sand}, Dark={StaticResource SandDark}}"
                             Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 8">
                         <VerticalStackLayout Spacing="4">
-                            <Label Text="Demo offer · not redeemable" FontFamily="JakartaSemibold" />
+                            <Label Text="Illustrative offer · not redeemable" FontFamily="JakartaSemibold" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
                 <Label Text="{Binding Availability}" FontFamily="JakartaSemibold" />
                 <Button Text="Create activity" Clicked="OnCreateActivity" AutomationId="PromotionDetailCreateActivityButton" SemanticProperties.Description="Create your own local activity using this demonstration offer" />
-                <Label Text="Your plan stays on this device. Creating it does not book the venue or publish an event." Style="{StaticResource Secondary}" />
-                <Label Text="Fictional university demonstration. The venue has not offered or endorsed this promotion." />
-                <Label Text="{Binding Promotion.Description}" />
+                <Label Text="{Binding Promotion.DisplayDescription}" />
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Example conditions" Style="{StaticResource SectionTitle}" />
-                    <Label Text="{Binding Promotion.Conditions}" />
+                    <Label Text="{Binding Promotion.DisplayConditions}" />
                 </VerticalStackLayout>
-                <VerticalStackLayout Spacing="6">
+                <VerticalStackLayout Spacing="6" IsVisible="{Binding HasPeriodNotice}">
                     <Label Text="{Binding PeriodLabel}" Style="{StaticResource Secondary}" />
                     <Label Text="{Binding PeriodNotice}" />
                 </VerticalStackLayout>

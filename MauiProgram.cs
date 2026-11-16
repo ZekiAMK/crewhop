@@ -26,6 +26,7 @@ public static class MauiProgram
         // Shell resolves pages through DI. Shared models keep participation consistent across screens.
         builder.Services.AddSingleton<SampleCatalog>();
         builder.Services.AddSingleton<CrewHop.Services.Location.ILocationProvider, CrewHop.Services.Location.MauiLocationProvider>();
+        builder.Services.AddSingleton<CrewHop.Services.Location.IDiscoveryPreferences, CrewHop.Services.Location.MauiDiscoveryPreferences>();
         builder.Services.AddSingleton<CrewHop.Services.Location.LocationDiscovery>();
         builder.Services.AddSingleton<IJoinedActivityStore>(_ => new FileJoinedActivityStore(FileSystem.Current.AppDataDirectory));
         builder.Services.AddSingleton(sp => new ActivityParticipation(sp.GetRequiredService<SampleCatalog>(),
@@ -49,6 +50,7 @@ public static class MauiProgram
         builder.Services.AddTransient<PlaceDetailPage>();
         builder.Services.AddTransient<ActivityDetailPage>();
         builder.Services.AddTransient<PromotionDetailPage>();
+        builder.Services.AddTransient<DataLicensesPage>();
         builder.Services.AddTransient<HomeViewModel>();
         builder.Services.AddTransient<DiscoverViewModel>();
         builder.Services.AddTransient<ActivitiesViewModel>();

@@ -16,11 +16,10 @@
                     <Label Text="{Binding Place.Category}" Style="{StaticResource Secondary}" />
                     <Label Text="{Binding Place.Area}" Style="{StaticResource InfoLabel}" />
                     <Label Text="{Binding DistanceText}" IsVisible="{Binding HasDistance}" Style="{StaticResource Secondary}" />
-                    <Label Text="{Binding Place.ContentNotice}" Style="{StaticResource Secondary}" FontSize="12" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="6">
                     <Label Text="{Binding Place.Address}" IsVisible="{Binding Place.HasAddress}" />
-                    <Label Text="Opening hours (source text)" FontFamily="JakartaSemibold" IsVisible="{Binding Place.HasOpeningHours}" />
+                    <Label Text="Opening hours" FontFamily="JakartaSemibold" IsVisible="{Binding Place.HasOpeningHours}" />
                     <Label Text="{Binding Place.OpeningHours}" IsVisible="{Binding Place.HasOpeningHours}" />
                     <Label Text="{Binding Place.Phone}" IsVisible="{Binding Place.HasPhone}" />
                     <FlexLayout Wrap="Wrap">
@@ -29,11 +28,12 @@
                     </FlexLayout>
                     <Label x:Name="LinkError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
                 </VerticalStackLayout>
-                <VerticalStackLayout Spacing="4">
+                <VerticalStackLayout Spacing="4" IsVisible="{Binding Place.HasAbout}">
                     <Label Text="About this place" Style="{StaticResource SectionTitle}" />
-                    <Label Text="{Binding Place.Description}" FontFamily="JakartaSemibold" />
-                    <Label Text="{Binding Place.Details}" />
+                    <Label Text="{Binding Place.DisplayDescription}" IsVisible="{Binding Place.HasDescription}" FontFamily="JakartaSemibold" />
+                    <Label Text="{Binding Place.DisplayDetails}" IsVisible="{Binding Place.HasDetails}" />
                 </VerticalStackLayout>
+                <Button Text="Create Activity Here" Clicked="OnCreateActivity" AutomationId="PlaceCreateActivityButton" />
                 <VerticalStackLayout IsVisible="{Binding HasPromotions}" Spacing="6">
                     <Label Text="Student deals" Style="{StaticResource SectionTitle}" />
                     <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Promotions}">
@@ -42,7 +42,7 @@
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
                 </VerticalStackLayout>
-                <VerticalStackLayout Spacing="6">
+                <VerticalStackLayout Spacing="6" IsVisible="{Binding Place.HasCoordinates}">
                     <Label Text="Location" Style="{StaticResource SectionTitle}" />
                     <controls:CityMapLink FocusKey="{Binding Place.Id, StringFormat='place:{0}'}" IsVisible="{Binding Place.HasCoordinates}" />
                 </VerticalStackLayout>
@@ -54,9 +54,10 @@
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
                 </VerticalStackLayout>
-                <Label Text="{Binding SourceLabel}" Style="{StaticResource Secondary}" FontSize="12" />
-                <Button Text="View data source" Clicked="OnSource" Style="{StaticResource SecondaryButton}" />
-                <Button Text="© OpenStreetMap contributors · ODbL" IsVisible="{Binding IsOpenStreetMap}" Clicked="OnDataLicence" Style="{StaticResource SecondaryButton}" />
+                <Label Text="&#169; OpenStreetMap contributors" IsVisible="{Binding IsOpenStreetMap}" Style="{StaticResource Secondary}" FontSize="12">
+                    <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnDataLicence" /></Label.GestureRecognizers>
+                </Label>
+                <Button Text="Data &amp; Licenses" Clicked="OnLicenses" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

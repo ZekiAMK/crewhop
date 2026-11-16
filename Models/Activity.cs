@@ -26,17 +26,27 @@ public class Activity : INotifyPropertyChanged
     public string CapacityLabel => Capacity is null ? "No capacity limit" : $"{DisplayParticipantCount} / {Capacity} places";
     public string Kind { get; init; } = "Social activity";
     public string Description { get; init; } = "";
+    // Only the shared catalogue disclaimer is omitted; personal text and activity-specific caveats stay intact.
+    public string DisplayDescription
+    {
+        get
+        {
+            const string suffix = " Fictional demo only: no host, reservation or confirmed gathering. The venue has not organised this activity.";
+            return IsSample && Description.EndsWith(suffix, StringComparison.Ordinal)
+                ? Description[..^suffix.Length] : Description;
+        }
+    }
+    public string DisplaySchedule => IsSample && Schedule.StartsWith("Demo \u00b7 ", StringComparison.Ordinal) ? Schedule[7..] : Schedule;
     public bool IsCreatedByYou { get; init; }
     public bool IsSample => !IsCreatedByYou;
-    public string ContentNotice => IsCreatedByYou ? "Your activity · saved only on this device" : "Fictional activity · no real booking";
+    public string ContentNotice => IsCreatedByYou ? "Your activity - saved on this device" : "Example activity";
     public bool IsJoined { get; private set; }
     public bool ParticipationLoaded { get; private set; }
     public int DisplayParticipantCount => ParticipantCount + (IsJoined ? 1 : 0);
-    public string AttendanceLabel => IsCreatedByYou ? "You are the organiser · no other attendees connected" : IsJoined
-        ? $"{DisplayParticipantCount} demo participants · includes you locally"
-        : $"{ParticipantCount} sample participants · not real attendance";
+    public string AttendanceLabel => IsCreatedByYou ? "You are the organiser" : IsJoined
+        ? $"Example participants: {ParticipantCount} - joined locally" : $"Example participants: {ParticipantCount}";
     public string ParticipationLabel => IsCreatedByYou ? "Created by you" : !ParticipationLoaded ? "Saved status not loaded"
-        : IsJoined ? "Joined on this device" : "Not joined · demo activity";
+        : IsJoined ? "Joined on this device" : "Not joined";
 
     internal void SetParticipation(bool joined)
     {

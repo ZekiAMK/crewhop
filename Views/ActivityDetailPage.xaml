@@ -17,7 +17,7 @@
                 </VerticalStackLayout>
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="4">
-                        <Label Text="{Binding Activity.Schedule}" FontFamily="JakartaSemibold" />
+                        <Label Text="{Binding Activity.DisplaySchedule}" FontFamily="JakartaSemibold" />
                         <Label Text="{Binding Activity.Location}" />
                         <Label Text="{Binding Activity.AttendanceLabel}" IsVisible="{Binding Activity.IsSample}" Style="{StaticResource InfoLabel}" />
                         <Label Text="{Binding Activity.CapacityLabel}" Style="{StaticResource Secondary}" />
@@ -48,7 +48,7 @@
                 </VerticalStackLayout>
                 <VerticalStackLayout Spacing="4">
                     <Label Text="About this activity" Style="{StaticResource SectionTitle}" />
-                    <Label Text="{Binding Activity.Description}" />
+                    <Label Text="{Binding Activity.DisplayDescription}" />
                 </VerticalStackLayout>
                 <VerticalStackLayout IsVisible="{Binding Activity.HasCoordinates}" Spacing="6">
                     <Label Text="City map" Style="{StaticResource SectionTitle}" />

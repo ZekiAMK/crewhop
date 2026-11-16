@@ -70,13 +70,13 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
         get
         {
             if (!HasPromotion) return "";
-            if (promotion is null) return "Linked demonstration promotion retained. Its details are unavailable.";
+            if (promotion is null) return "Linked illustrative offer retained; details unavailable.";
             var date = Date is not null && Time is not null ? Date.Value.Date + Time.Value : (DateTime?)null;
             if (isSimilar && date is not null && !promotion.AppliesOn(date.Value))
-                return "The original demo offer is outside the chosen date's validity and will not be retained. The venue is still copied.";
+                return "The original illustrative offer is outside the chosen date's validity and will not be retained. The venue is still copied.";
             return date is not null && !promotion.AppliesOn(date.Value)
-                ? "Demo offer · the activity is outside the promotion period; the offer may not apply."
-                : "Demo offer · not redeemable. No real discount or business partnership is promised.";
+                ? "Illustrative offer · the activity is outside the promotion period; the offer may not apply."
+                : "Illustrative offer · not redeemable.";
         }
     }
     public bool IsBusy { get; private set; }
@@ -144,11 +144,25 @@ public class CreateActivityViewModel(CreatedActivities activities) : INotifyProp
         if (relatedPromotion is not null && relatedPromotion.ValidUntil >= DateOnly.FromDateTime(now) && relatedPromotion.PlaceId == source.PlaceId)
         {
             promotion = relatedPromotion; PromotionId = relatedPromotion.Id;
-            SimilarNotice += " The demo offer is retained; check its period against your new date.";
+            SimilarNotice += " The illustrative offer is retained; check its period against your new date.";
         }
         else if (source.PromotionId is not null || relatedPromotion is not null)
             SimilarNotice += " The previous offer expired or is unavailable and has been removed.";
         IsSaved = false; ErrorMessage = "";
+        Notify();
+    }
+
+    public void ApplyPlace(Place place)
+    {
+        // Venue association supplies its address and map point without attaching any offer.
+        SelectedPlace = place;
+        RemovePromotion();
+        Category = place.Category switch
+        {
+            "Cafés" => "Coffee meetup", "Restaurants" => "Dinner group",
+            "Fitness & Sports" => "Gym session", "Entertainment" => "Casual meetup",
+            _ => "Casual meetup"
+        };
         Notify();
     }
 

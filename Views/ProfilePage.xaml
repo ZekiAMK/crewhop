@@ -1,18 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:CrewHop.ViewModels" x:Class="CrewHop.Views.ProfilePage" x:DataType="vm:ProfileViewModel" Title="Profile">
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
+             x:Class="CrewHop.Views.ProfilePage" x:DataType="vm:ProfileViewModel" Title="Profile">
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <Label Text="Your space" Style="{StaticResource Title}" />
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Saved activities" Style="{StaticResource CardTitle}" />
-                    <Label Text="Find your plans and the sample activities you’ve joined on this device." />
-                    <Button Text="My activities" Clicked="OnMyActivitiesClicked" HorizontalOptions="Start" />
+            <Grid ColumnDefinitions="56,*" ColumnSpacing="12">
+                <Border StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource Sand}" StrokeThickness="0" WidthRequest="56" HeightRequest="56" VerticalOptions="Start">
+                    <Image Source="tab_profile.png" HeightRequest="28" WidthRequest="28" SemanticProperties.Description="Local profile avatar placeholder" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label x:Name="DisplayNameLabel" Text="Local explorer" Style="{StaticResource CardTitle}" />
+                    <Label Text="Local profile &#183; saved on this device" Style="{StaticResource Secondary}" />
                 </VerticalStackLayout>
-            </Border>
-            <Label Text="Profile" Style="{StaticResource SectionTitle}" />
-            <Label Text="Accounts, profiles and friends are unavailable in this prototype." Style="{StaticResource Secondary}" />
+            </Grid>
+            <Label Text="Display name" FontFamily="JakartaSemibold" />
+            <Entry x:Name="DisplayNameEntry" Placeholder="Local explorer" MaxLength="60" TextChanged="OnProfileChanged" SemanticProperties.Description="Local display name" />
+            <Label Text="Interests and preferred activities" FontFamily="JakartaSemibold" />
+            <Entry x:Name="InterestsEntry" Placeholder="Add your interests, for example coffee or running" MaxLength="200" TextChanged="OnProfileChanged" SemanticProperties.Description="Interests and preferred activity categories" />
+            <Label x:Name="ProfileSaveError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
+            <Label Text="{Binding Summary}" Style="{StaticResource Secondary}" />
+            <FlexLayout Wrap="Wrap">
+                <Button Text="Created" Clicked="OnCreated" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
+                <Button Text="Joined" Clicked="OnJoined" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
+                <Button Text="Past" Clicked="OnPast" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
+            </FlexLayout>
+            <Label Text="Upcoming plans" Style="{StaticResource SectionTitle}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
+            <Button Text="Reload saved plans" IsVisible="{Binding HasError}" Clicked="OnRetry" Style="{StaticResource SecondaryButton}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Upcoming}" IsVisible="{Binding HasUpcoming}" Spacing="10">
+                <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding IsEmpty}" Spacing="8">
+                <Label Text="No upcoming plans yet. Find an activity or make your own." />
+                <FlexLayout Wrap="Wrap">
+                    <Button Text="Discover" Clicked="OnDiscover" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
+                    <Button Text="Create activity" Clicked="OnCreate" Margin="0,0,0,4" />
+                </FlexLayout>
+            </VerticalStackLayout>
+            <Button Text="My activities" Clicked="OnMyActivitiesClicked" />
+            <Button Text="Reminder settings" Clicked="OnReminders" Style="{StaticResource SecondaryButton}" />
+            <Button Text="Data &amp; Licenses" Clicked="OnLicenses" Style="{StaticResource SecondaryButton}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

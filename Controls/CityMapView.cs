@@ -19,6 +19,9 @@ public sealed class CityMapView : ContentView
     private readonly TileLayer _tiles;
     private readonly MemoryLayer _markers = new("CrewHop places and activities") { Style = null };
     private readonly MemoryLayer _userLocation = new("Your approximate location") { Style = null };
+    private readonly MemoryLayer _referenceLocation = new("Selected reference") { Style = null };
+    public bool IsChoosingLocation { get; set; }
+    public event EventHandler<CrewHop.Services.Location.GeoPoint>? LocationChosen;
     private readonly CachedMapTileSource _source;
     private IReadOnlyList<CityMapPin> _pins = [];
     private string? _selectedId;
@@ -49,6 +52,7 @@ public sealed class CityMapView : ContentView
         _map.Layers.Add(_tiles);
         _map.Layers.Add(_markers);
         _map.Layers.Add(_userLocation);
+        _map.Layers.Add(_referenceLocation);
         _map.Tapped += MapTapped;
         _tiles.PropertyChanged += TilePropertyChanged;
         _source.RequestStateChanged += TileRequestStateChanged;
@@ -69,7 +73,7 @@ public sealed class CityMapView : ContentView
         _retryButton.Clicked += (_, _) => Retry();
         status.Add(_retryButton, 2);
         footer.Add(status);
-        footer.Add(new Label { Text = "● Places · ▲ Activities · blue circle: you", FontSize = 11, TextColor = Microsoft.Maui.Graphics.Color.FromArgb("#526B58") });
+        footer.Add(new Label { Text = "● Places · ▲ Activities · blue circle: GPS · sand square: selected", FontSize = 11, TextColor = Microsoft.Maui.Graphics.Color.FromArgb("#526B58") });
         var attribution = new Label
         {
             Text = options.Attribution, FontSize = 11, TextDecorations = TextDecorations.Underline,
@@ -110,6 +114,18 @@ public sealed class CityMapView : ContentView
             feature.Styles.Add(new SymbolStyle { SymbolType = SymbolType.Ellipse, SymbolScale = 0.85,
                 Fill = new Mapsui.Styles.Brush(MapColor.FromString("#436C79")), Outline = new Pen(MapColor.White, 4) });
             _userLocation.Features = [feature];
+        }
+        _map.RefreshGraphics();
+    }
+
+    public void SetReferenceLocation(double? latitude, double? longitude)
+    {
+        _referenceLocation.Features = [];
+        if (latitude is double lat && longitude is double lon && double.IsFinite(lat) && double.IsFinite(lon) && Math.Abs(lat) <= 85.05112878 && Math.Abs(lon) <= 180)
+        {
+            var feature = new PointFeature(SphericalMercator.FromLonLat(lon, lat));
+            feature.Styles.Add(new SymbolStyle { SymbolType = SymbolType.Rectangle, SymbolScale = 0.9, Fill = new Mapsui.Styles.Brush(MapColor.FromString("#E7D0AA")), Outline = new Pen(MapColor.FromString("#526B58"), 3) });
+            _referenceLocation.Features = [feature];
         }
         _map.RefreshGraphics();
     }
@@ -188,6 +204,13 @@ public sealed class CityMapView : ContentView
 
     private void MapTapped(object? sender, MapEventArgs e)
     {
+        if (IsChoosingLocation)
+        {
+            var point = SphericalMercator.ToLonLat(e.WorldPosition.X, e.WorldPosition.Y);
+            LocationChosen?.Invoke(this, new CrewHop.Services.Location.GeoPoint(point.lat, point.lon));
+            e.Handled = true;
+            return;
+        }
         if (e.GetMapInfo([_markers]).Feature?["pin"] is not CityMapPin pin) return;
         SetSelectedPin(pin.Id);
         PinSelected?.Invoke(this, pin);

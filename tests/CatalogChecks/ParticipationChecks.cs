@@ -76,7 +76,7 @@ static class ParticipationChecks
             check(failedMine.HasError && !failedMine.IsEmpty && !failedMine.ShowResults, "Load failure is not shown as an empty saved list");
             testStore.FailRead = false;
             await failureDetail.RefreshParticipationAsync();
-            check(failureDetail.HasParticipationMessage && failureDetail.ParticipationMessage.StartsWith("You're in.", StringComparison.Ordinal),
+            check(failureDetail.HasParticipationMessage && failureDetail.ParticipationMessage.StartsWith("Joined locally", StringComparison.Ordinal),
                 "A successful retry shows the stored joined status");
             testStore.FailWrite = true;
             await failureDetail.ToggleParticipationAsync();

@@ -2,6 +2,11 @@ namespace CrewHop.Controls;
 
 public partial class PlaceCard : ContentView
 {
+    public static readonly BindableProperty DistanceTextProperty = BindableProperty.Create(
+        nameof(DistanceText), typeof(string), typeof(PlaceCard), "", propertyChanged: (bindable, _, _) =>
+            ((PlaceCard)bindable).OnPropertyChanged(nameof(HasDistance)));
+    public string DistanceText { get => (string)GetValue(DistanceTextProperty); set => SetValue(DistanceTextProperty, value); }
+    public bool HasDistance => !string.IsNullOrWhiteSpace(DistanceText);
     private bool opening;
     public PlaceCard()
     {

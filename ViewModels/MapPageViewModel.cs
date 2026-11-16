@@ -10,6 +10,7 @@ namespace CrewHop.ViewModels;
 public sealed class MapResult
 {
     public double? DistanceKm { get; init; }
+    public string DistanceLabel => DistanceKm is null ? "" : LocationDiscovery.FormatDistance(DistanceKm).Replace(" · straight-line", "");
     public string DistanceText => LocationDiscovery.FormatDistance(DistanceKm);
     public Place? Place { get; init; }
     public Activity? Activity { get; init; }
@@ -21,7 +22,7 @@ public sealed class MapResult
     public string Name => Activity?.Name ?? Place!.Name;
     public string Category => Activity?.Category ?? Place!.Category;
     public string Location => Activity?.Location ?? Place!.Address;
-    public string Description => Activity?.Schedule ?? Place!.Description;
+    public string Description => Activity is { } activity ? activity.DisplaySchedule + "\n" + activity.DisplayDescription : Place!.DisplayDescription;
     public string Notice => Activity?.ContentNotice ?? Place!.ContentNotice;
     public double? Latitude => Activity is not null ? Activity.Latitude : Place!.Latitude;
     public double? Longitude => Activity is not null ? Activity.Longitude : Place!.Longitude;
@@ -74,7 +75,7 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
     private string category = "All";
     private bool isMap = true;
     private MapResult? selected;
-    public string City => catalog.City;
+    public string City => Nearby?.SelectedCity.Name ?? catalog.City;
     public IReadOnlyList<string> Categories => catalog.Categories;
     public string Query
     {
@@ -118,6 +119,7 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
     public bool HasUnmapped => Results.Any(r => !r.HasCoordinates);
     public string UnmappedNotice => "Plans without coordinates are available in List view.";
 
+    public string? FocusKey { get; set; }
     public void Refresh()
     {
         // Both views use exactly the same search and category result set. Only unlocated plans lack a pin.
@@ -126,12 +128,12 @@ public sealed class MapPageViewModel : INotifyPropertyChanged
             .Concat(result.Activities.Select(a => new MapResult { Activity = a, DistanceKm = Nearby?.Distance(a.Latitude, a.Longitude), PromotionText = Offers(catalog.PromotionsForActivity(a.Id)) })).ToArray();
         if (Nearby is not null)
         {
-            Results = Results.Where(r => Nearby.Includes(r.DistanceKm)).ToArray();
+            Results = Results.Where(r => r.Key == FocusKey || (Nearby.IncludesCity(r.Latitude, r.Longitude, r.Activity?.IsCreatedByYou == true) && Nearby.Includes(r.DistanceKm))).ToArray();
             if (Nearby.Sort == "Nearest first") Results = Results.OrderBy(r => r.DistanceKm ?? double.MaxValue).ToArray();
         }
         selected = null;
         SelectionGroup = [];
-        Notify(nameof(Query), nameof(SelectedCategory), nameof(Results), nameof(Summary), nameof(IsEmpty),
+        Notify(nameof(City), nameof(Query), nameof(SelectedCategory), nameof(Results), nameof(Summary), nameof(IsEmpty),
             nameof(HasUnmapped), nameof(Selected), nameof(SelectionGroup), nameof(HasMultipleAtLocation), nameof(SelectionSummary), nameof(HasSelection));
     }
 

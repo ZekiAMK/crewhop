@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Globalization;
+using CrewHop.Models;
 
 namespace CrewHop.Services.Location;
 
@@ -11,9 +12,51 @@ public sealed record GeoPoint(double Latitude, double Longitude, double? Accurac
 public sealed record LocationResult(LocationStatus Status, GeoPoint? Point = null);
 public interface ILocationProvider { Task<LocationResult> LocateAsync(CancellationToken cancellationToken = default); }
 
-// Only an explicit request reads the device. References and fixes stay in memory for this session.
-public sealed class LocationDiscovery(ILocationProvider provider) : INotifyPropertyChanged
+// Only explicit requests read GPS. The selected city/manual point persist; live fixes remain in memory.
+public enum DiscoveryReferenceKind { City, Manual, Gps }
+public sealed record DiscoveryPreference(string CityId, double? Latitude = null, double? Longitude = null);
+public interface IDiscoveryPreferences { DiscoveryPreference? Load(); void Save(DiscoveryPreference preference); }
+public sealed class LocationDiscovery : INotifyPropertyChanged
 {
+    private readonly ILocationProvider provider;
+    private readonly IDiscoveryPreferences? preferences;
+    private int generation;
+    public CityConfiguration SelectedCity { get; private set; } = CityConfiguration.Default;
+    public DiscoveryReferenceKind ReferenceKind { get; private set; }
+    public string ReferenceLabel => ReferenceKind switch { DiscoveryReferenceKind.Gps => "Current Location", DiscoveryReferenceKind.Manual => "Selected Location", _ => SelectedCity.Name + " City Centre" };
+    public string CitySelectorLabel => SelectedCity.Name + " ▾";
+    public LocationDiscovery(ILocationProvider provider, IDiscoveryPreferences? preferences = null)
+    {
+        this.provider = provider; this.preferences = preferences;
+        try
+        {
+            var saved = preferences?.Load();
+            SelectedCity = CityConfiguration.Find(saved?.CityId);
+            Reference = new(SelectedCity.Latitude, SelectedCity.Longitude);
+            if (saved?.Latitude is double lat && saved.Longitude is double lon && new GeoPoint(lat, lon).IsValid && Math.Abs(lat) <= 85.05112878)
+            { Reference = new(lat, lon); ReferenceKind = DiscoveryReferenceKind.Manual; }
+        }
+        catch { /* Corrupt preferences do not prevent browsing. */ }
+        Notice = ReferenceLabel + ". Distances are approximate straight-line, not walking routes.";
+    }
+    public void SelectCity(string id) { SelectedCity = CityConfiguration.Find(id); UseSelectedCityCenter(); }
+    public void UseSelectedCityCenter() => SetReference(new(SelectedCity.Latitude, SelectedCity.Longitude), DiscoveryReferenceKind.City);
+    public bool SetManualReference(GeoPoint point)
+    {
+        if (!point.IsValid || Math.Abs(point.Latitude) > 85.05112878) return false;
+        SetReference(new(point.Latitude, point.Longitude), DiscoveryReferenceKind.Manual); return true;
+    }
+    private void SetReference(GeoPoint point, DiscoveryReferenceKind kind)
+    {
+        // Invalidate an outstanding GPS result when the user makes a newer choice.
+        generation++; IsBusy = false; Reference = point; ReferenceKind = kind; UserLocation = null; lastStatus = null;
+        Notice = ReferenceLabel + ". Distances are approximate straight-line, not walking routes.";
+        try { preferences?.Save(kind == DiscoveryReferenceKind.Manual ? new(SelectedCity.Id, point.Latitude, point.Longitude) : new(SelectedCity.Id)); }
+        catch { Notice += " This choice could not be saved; it remains active for this session."; }
+        Revision++; Changed();
+    }
+    public bool IncludesCity(double? latitude, double? longitude, bool unlocatedLocalPlan = false) => SelectedCity.Contains(latitude, longitude) ||
+        (unlocatedLocalPlan && latitude is null && longitude is null && SelectedCity.Id == CityConfiguration.Default.Id);
     public static GeoPoint AarhusCenter { get; } = new(56.153919, 10.199548);
     public GeoPoint Reference { get; private set; } = AarhusCenter;
     public GeoPoint? UserLocation { get; private set; }
@@ -21,33 +64,26 @@ public sealed class LocationDiscovery(ILocationProvider provider) : INotifyPrope
     public bool IsBusy { get; private set; }
     public bool CanLocate => !IsBusy;
     private LocationStatus? lastStatus;
-    public string BriefNotice => IsBusy ? "Finding location…" : lastStatus is LocationStatus.Denied or LocationStatus.Disabled or LocationStatus.Timeout or LocationStatus.Unavailable
-        ? "Location unavailable · tap for details" : (UserLocation is null ? "Aarhus reference" : "Your approximate location") + $" · {Radius} · straight-line";
-    public string Notice { get; private set; } = "Reference: Aarhus centre (manual). Distances are approximate straight-line, not walking routes.";
+    public string BriefNotice => IsBusy ? "Finding location…" : lastStatus is LocationStatus.Denied or LocationStatus.Disabled or LocationStatus.Timeout or LocationStatus.Unavailable ? "Location unavailable · tap for details" : ReferenceLabel;
+    public string Notice { get; private set; } = "";
     public IReadOnlyList<string> SortOptions { get; } = ["Catalog order", "Nearest first"];
     public IReadOnlyList<string> RadiusOptions { get; } = ["Any distance", "Within 1 km", "Within 3 km", "Within 10 km"];
     private string sort = "Catalog order", radius = "Any distance";
     public string Sort { get => sort; set { if (SortOptions.Contains(value) && sort != value) { sort = value; Revision++; Changed(); } } }
     public string Radius { get => radius; set { if (RadiusOptions.Contains(value) && radius != value) { radius = value; Revision++; Changed(); } } }
     public double? RadiusKm => Radius switch { "Within 1 km" => 1, "Within 3 km" => 3, "Within 10 km" => 10, _ => null };
-    public void UseAarhusCenter()
-    {
-        Revision++;
-        Reference = AarhusCenter;
-        UserLocation = null;
-        lastStatus = null;
-        Notice = "Reference: Aarhus centre (manual). Distances are approximate straight-line, not walking routes.";
-        Changed();
-    }
+    public void UseAarhusCenter() => SelectCity(CityConfiguration.Default.Id);
     public async Task<bool> LocateAsync(CancellationToken cancellationToken = default)
     {
         if (IsBusy) return false;
+        var request = ++generation;
         IsBusy = true;
         Changed();
         LocationResult result;
         try { result = await provider.LocateAsync(cancellationToken); }
         catch (OperationCanceledException) { result = new(LocationStatus.Timeout); }
         catch (Exception) { result = new(LocationStatus.Unavailable); }
+        if (request != generation) return false;
         IsBusy = false;
         var success = result.Status == LocationStatus.Success && result.Point is { IsValid: true };
         lastStatus = success ? LocationStatus.Success : result.Status == LocationStatus.Success ? LocationStatus.Unavailable : result.Status;
@@ -55,20 +91,24 @@ public sealed class LocationDiscovery(ILocationProvider provider) : INotifyPrope
         {
             Revision++;
             UserLocation = Reference = result.Point!;
+            ReferenceKind = DiscoveryReferenceKind.Gps;
+            var preferenceSaved = true;
+            try { preferences?.Save(new(SelectedCity.Id)); } catch { preferenceSaved = false; }
             var accuracy = Reference.AccuracyMeters is > 0 ? $" · reported accuracy ±{Reference.AccuracyMeters:0} m" : " · accuracy unknown";
-            var outside = DistanceKm(AarhusCenter, Reference.Latitude, Reference.Longitude) > 30 ? " You are outside Aarhus; discovery city stays Aarhus." : "";
+            var outside = DistanceKm(new(SelectedCity.Latitude, SelectedCity.Longitude), Reference.Latitude, Reference.Longitude) > 30 ? $" You are outside {SelectedCity.Name}; discovery city stays {SelectedCity.Name}." : "";
             Notice = "Reference: your approximate location" + accuracy + ". Straight-line distances, not walking routes." + outside + (Math.Abs(Reference.Latitude) > 85.05112878 ? " This latitude is outside the street map range; your marker cannot be displayed." : "");
+            if (!preferenceSaved) Notice += " This choice could not be saved; it remains active for this session.";
         }
         else
         {
             var reason = result.Status switch
             {
-                LocationStatus.Denied => "Location permission denied. You can enable it in app settings or use Aarhus centre.",
-                LocationStatus.Disabled => "Location services are off. Enable them and retry, or use Aarhus centre.",
-                LocationStatus.Timeout => "Location timed out. Retry outdoors or use Aarhus centre.",
-                _ => "Location unavailable. Retry later or use Aarhus centre."
+                LocationStatus.Denied => "Location permission denied. You can enable it in app settings or reset to the selected city.",
+                LocationStatus.Disabled => "Location services are off. Enable them and retry, or reset to the selected city.",
+                LocationStatus.Timeout => "Location timed out. Retry outdoors or reset to the selected city.",
+                _ => "Location unavailable. Retry later or reset to the selected city."
             };
-            Notice = reason + (UserLocation is null ? " Reference remains Aarhus centre (manual)." : " Previous session fix remains the reference.") + " Distances are approximate straight-line.";
+            Notice = reason + (UserLocation is null ? $" Reference remains {ReferenceLabel}." : " Previous session fix remains the reference.") + " Distances are approximate straight-line.";
         }
         Changed();
         return success;

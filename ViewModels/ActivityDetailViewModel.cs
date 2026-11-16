@@ -26,10 +26,10 @@ public class ActivityDetailViewModel(SampleCatalog catalog, ActivityParticipatio
     public string ActionText => IsBusy ? "Please wait…" : Activity.IsJoined ? "Leave activity" : Activity.IsCancelled ? "Cancelled" : Activity.StartsAt <= LocalNow ? "Past activity" : !Activity.CanJoinAt(LocalNow) ? "Activity full" : "Join activity";
     public bool HasParticipationMessage => Activity.IsSample && Activity.ParticipationLoaded;
     public string ParticipationMessage => !HasParticipationMessage ? "" : Activity.IsJoined
-        ? "You're in. Your choice is saved on this device."
-        : "Joining saves a demo choice here; it does not contact anyone.";
+        ? "Joined locally on this device."
+        : "Join locally on this device.";
     public string PromotionScheduleNotice => Activity.StartsAt is DateTime start && Promotions.Any(p => !p.AppliesOn(start))
-        ? "This activity is outside the related demo offer period. The offer may not apply. All offers remain fictional and not redeemable." : "";
+        ? "Outside the illustrative offer period." : "";
     public bool HasPromotionScheduleNotice => PromotionScheduleNotice.Length > 0;
 
     public void Load(string? id)

@@ -23,7 +23,7 @@
                 </VerticalStackLayout>
                 <Label Text="{Binding SimilarNotice}" IsVisible="{Binding HasSimilarNotice}" Style="{StaticResource InfoLabel}" />
                 <VerticalStackLayout IsVisible="{Binding HasPromotion}" Spacing="6">
-                    <Label Text="Related demo offer" FontFamily="JakartaSemibold" />
+                    <Label Text="Related illustrative offer" FontFamily="JakartaSemibold" />
                     <Label Text="{Binding PromotionNotice}" Style="{StaticResource InfoLabel}" />
                     <Button Text="Remove offer association" Clicked="OnRemovePromotion" Style="{StaticResource SecondaryButton}" />
                 </VerticalStackLayout>

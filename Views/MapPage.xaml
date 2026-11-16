@@ -28,6 +28,13 @@
             <Label Text="{Binding Nearby.BriefNotice}" FontSize="12" Style="{StaticResource InfoLabel}" TextDecorations="Underline" SemanticProperties.Description="Location status and straight-line distance reference; tap for details">
                 <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnLocationInfo" /></Label.GestureRecognizers>
             </Label>
+            <VerticalStackLayout x:Name="SelectionControls" IsVisible="False" Spacing="4">
+                <Label Text="Tap the map to choose a reference point." Style="{StaticResource InfoLabel}" />
+                <FlexLayout Direction="Row" Wrap="Wrap">
+                    <Button x:Name="ConfirmLocation" Text="Use Selected Location" IsEnabled="False" Clicked="OnConfirmLocation" AutomationId="ConfirmLocationButton" />
+                    <Button Text="Cancel" Clicked="OnCancelLocation" Style="{StaticResource SecondaryButton}" />
+                </FlexLayout>
+            </VerticalStackLayout>
             <Label Text="{Binding Summary}" FontSize="12" Style="{StaticResource Secondary}" />
             <Label Text="{Binding UnmappedNotice}" IsVisible="{Binding HasUnmapped}" FontSize="12" Style="{StaticResource Secondary}" />
             <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" FontSize="12" />
@@ -53,10 +60,10 @@
                             <Label Text="{Binding Description}" FontSize="13" />
                             <Label Text="{Binding Notice}" FontSize="12" Style="{StaticResource InfoLabel}" />
                             <Label Text="No map position · list only" IsVisible="{Binding IsUnmapped}" FontSize="12" Style="{StaticResource Secondary}" />
-                            <HorizontalStackLayout Spacing="8">
+                            <FlexLayout Direction="Row" Wrap="Wrap">
                                 <Button Text="Details" Clicked="OnResultDetails" Style="{StaticResource SecondaryButton}" />
                                 <Button Text="Show on map" IsVisible="{Binding HasCoordinates}" Clicked="OnResultMap" Style="{StaticResource SecondaryButton}" />
-                            </HorizontalStackLayout>
+                            </FlexLayout>
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>

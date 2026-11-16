@@ -3,7 +3,6 @@
              x:Class="CrewHop.Controls.CityMapLink">
     <VerticalStackLayout Spacing="6">
         <Button x:Name="OpenMapButton" Text="Explore map" Clicked="OnOpenMapClicked" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
-        <Label Text="Explore inside CrewHop. No location permission needed." Style="{StaticResource Secondary}" FontSize="12" />
         <Label x:Name="MapError" IsVisible="False" Style="{StaticResource ErrorLabel}" Text="The map could not be opened. Please try again." />
     </VerticalStackLayout>
 </ContentView>

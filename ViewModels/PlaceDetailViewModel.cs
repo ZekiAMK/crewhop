@@ -14,8 +14,7 @@ public class PlaceDetailViewModel(SampleCatalog catalog, Services.Location.Locat
     public IReadOnlyList<Activity> RelatedActivities => catalog.Activities.Where(a => a.PlaceId == Place.Id).ToArray();
     public bool HasActivities => RelatedActivities.Count > 0;
     public string DistanceText => Services.Location.LocationDiscovery.FormatDistance(nearby?.Distance(Place.Latitude, Place.Longitude));
-    public bool HasDistance => nearby is not null && Place.HasCoordinates;
-    public string SourceLabel => $"{Place.DataSource} · snapshot {Place.SourceRetrievedAt}";
+    public bool HasDistance => nearby?.Distance(Place.Latitude, Place.Longitude) is double;
     public bool IsOpenStreetMap => Place.DataSource.Contains("OpenStreetMap", StringComparison.Ordinal);
 
     public void Load(string? id)

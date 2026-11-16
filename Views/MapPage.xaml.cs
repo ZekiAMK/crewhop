@@ -18,6 +18,9 @@ public partial class MapPage : ContentPage, IQueryAttributable
     private bool navigating;
     private bool refreshingResults;
     private bool routeApplied;
+    private bool choosingLocation;
+    private bool returnAfterChoice;
+    private CrewHop.Services.Location.GeoPoint? candidate;
 
     public MapPage(MapPageViewModel viewModel, CreatedActivities created, SampleCatalog catalog)
     {
@@ -27,7 +30,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
         this.catalog = catalog;
         BindingContext = viewModel;
         viewModel.PropertyChanged += OnViewModelChanged;
-        viewModel.FiltersChanged += (_, _) => map?.FitPins();
+        viewModel.FiltersChanged += (_, _) => FrameReference();
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -36,12 +39,14 @@ public partial class MapPage : ContentPage, IQueryAttributable
         // apply its initial filters once so returning from details preserves exploration.
         if (routeApplied) return;
         routeApplied = true;
+        if (query.TryGetValue("chooseLocation", out var choose) && choose is string mode && mode == "true") choosingLocation = returnAfterChoice = true;
         if (query.TryGetValue("query", out var term) && term is string text) viewModel.Query = Uri.UnescapeDataString(text);
         if (query.TryGetValue("category", out var category) && category is string filter) viewModel.SelectedCategory = Uri.UnescapeDataString(filter);
         if (query.TryGetValue("focus", out var focus) && focus is string key)
         {
             var decoded = Uri.UnescapeDataString(key);
             focusKey = string.IsNullOrWhiteSpace(decoded) ? null : decoded;
+            viewModel.FocusKey = focusKey;
             // A deliberate venue link must remain visible even if a previous nearby radius excluded it.
             if (focusKey is not null && viewModel.Nearby is not null) viewModel.Nearby.Radius = "Any distance";
         }
@@ -93,16 +98,21 @@ public partial class MapPage : ContentPage, IQueryAttributable
                 var options = await MapTileOptions.LoadAsync();
                 if (!appearing) return;
                 map = new CityMapView(options);
+                map.IsChoosingLocation = choosingLocation;
+                map.LocationChosen += (_, point) => { candidate = point; map.SetReferenceLocation(point.Latitude, point.Longitude); ConfirmLocation.IsEnabled = true; };
                 map.PinSelected += (_, pin) => viewModel.Select(pin.Id);
                 MapHost.Children.Insert(0, map);
                 MapSetupNotice.IsVisible = false;
-                var city = catalog.CityConfiguration;
+                var city = viewModel.Nearby?.SelectedCity ?? catalog.CityConfiguration;
                 map.Center(city.Latitude, city.Longitude);
                 UpdatePins();
                 UpdateUserLocation();
                 // Fit once on entry, unless a list/detail route explicitly asks for one located record.
-                if (!viewModel.Results.Any(r => r.Key == focusKey && r.HasCoordinates)) map.FitPins();
+                if (!choosingLocation && !viewModel.Results.Any(r => r.Key == focusKey && r.HasCoordinates) && viewModel.PinCount > 0) map.FitPins();
+                if (choosingLocation && viewModel.Nearby is { } reference) map.Center(reference.Reference.Latitude, reference.Reference.Longitude);
             }
+            SelectionControls.IsVisible = choosingLocation;
+            map.IsChoosingLocation = choosingLocation;
             if (viewModel.IsMap) map.Activate(); else map.Deactivate();
             if (focusKey is not null)
             {
@@ -142,19 +152,23 @@ public partial class MapPage : ContentPage, IQueryAttributable
     {
         var point = viewModel.Nearby?.UserLocation;
         map?.SetUserLocation(point?.Latitude, point?.Longitude);
+        var manual = candidate ?? (viewModel.Nearby?.ReferenceKind == Services.Location.DiscoveryReferenceKind.Manual ? viewModel.Nearby.Reference : null);
+        map?.SetReferenceLocation(manual?.Latitude, manual?.Longitude);
     }
     private async void OnMyLocation(object? sender, EventArgs e)
     {
         await MapSearch.HideSoftInputAsync(CancellationToken.None);
+        EndLocationChoice();
         if (viewModel.Nearby is null || !await viewModel.Nearby.LocateAsync()) return;
         UpdateUserLocation();
         if (viewModel.Nearby.UserLocation is { } point && Math.Abs(point.Latitude) <= 85.05112878) map?.Center(point.Latitude, point.Longitude);
     }
     private void OnAarhusReference(object? sender, EventArgs e)
     {
-        viewModel.Nearby?.UseAarhusCenter();
+        EndLocationChoice();
+        viewModel.Nearby?.UseSelectedCityCenter();
         UpdateUserLocation();
-        var city = catalog.CityConfiguration;
+        var city = viewModel.Nearby?.SelectedCity ?? catalog.CityConfiguration;
         if (viewModel.PinCount == 0) map?.Center(city.Latitude, city.Longitude);
         else map?.FitPins();
     }
@@ -165,10 +179,43 @@ public partial class MapPage : ContentPage, IQueryAttributable
         await MapSearch.HideSoftInputAsync(CancellationToken.None);
         // Native options keep the map canvas useful when a selected-location panel is open.
         var choice = await DisplayActionSheetAsync($"{nearby.Sort} · {nearby.Radius}", "Close", null,
-            "Nearest first", "Catalog order", "Any distance", "Within 1 km", "Within 3 km", "Within 10 km", "Use Aarhus centre");
+            "Nearest first", "Catalog order", "Any distance", "Within 1 km", "Within 3 km", "Within 10 km", "Choose Location on Map", "Reset to Selected City");
         if (nearby.SortOptions.Contains(choice)) nearby.Sort = choice;
         else if (nearby.RadiusOptions.Contains(choice)) nearby.Radius = choice;
-        else if (choice == "Use Aarhus centre") OnAarhusReference(sender, e);
+        else if (choice == "Reset to Selected City") OnAarhusReference(sender, e);
+        else if (choice == "Choose Location on Map") BeginLocationChoice();
+    }
+
+    private void FrameReference()
+    {
+        if (map is null || choosingLocation) return;
+        if (viewModel.Nearby is { } nearby) map.Center(nearby.Reference.Latitude is > 85.05112878 or < -85.05112878 ? nearby.SelectedCity.Latitude : nearby.Reference.Latitude, nearby.Reference.Longitude);
+        if (viewModel.PinCount > 0 && viewModel.Nearby?.ReferenceKind == Services.Location.DiscoveryReferenceKind.City) map.FitPins();
+    }
+    private void BeginLocationChoice()
+    {
+        choosingLocation = true; candidate = null; viewModel.Selected = null; viewModel.IsMap = true;
+        SelectionControls.IsVisible = true; ConfirmLocation.IsEnabled = false;
+        if (map is not null) { map.IsChoosingLocation = true; map.Activate(); }
+    }
+    private async void OnConfirmLocation(object? sender, EventArgs e)
+    {
+        if (candidate is null || viewModel.Nearby?.SetManualReference(candidate) != true) return;
+        choosingLocation = false; candidate = null; SelectionControls.IsVisible = false;
+        if (map is not null) map.IsChoosingLocation = false;
+        UpdateUserLocation();
+        if (returnAfterChoice) await Shell.Current.GoToAsync("..");
+    }
+    private async void OnCancelLocation(object? sender, EventArgs e)
+    {
+        EndLocationChoice();
+        if (returnAfterChoice) await Shell.Current.GoToAsync("..");
+    }
+    private void EndLocationChoice()
+    {
+        choosingLocation = false; candidate = null; SelectionControls.IsVisible = false;
+        if (map is not null) map.IsChoosingLocation = false;
+        UpdateUserLocation();
     }
 
     private async void OnLocationInfo(object? sender, TappedEventArgs e)
@@ -185,7 +232,11 @@ public partial class MapPage : ContentPage, IQueryAttributable
         viewModel.IsMap = true;
         await PrepareMapAsync();
     }
-    private void OnListClicked(object? sender, EventArgs e) => viewModel.IsMap = false;
+    private void OnListClicked(object? sender, EventArgs e)
+    {
+        EndLocationChoice();
+        viewModel.IsMap = false;
+    }
     private void OnCloseSelection(object? sender, EventArgs e) => viewModel.Selected = null;
     private async void OnRetryLoad(object? sender, EventArgs e) => await LoadResultsAsync();
     private async void OnRetryMap(object? sender, EventArgs e) { await PrepareMapAsync(); map?.Retry(); }

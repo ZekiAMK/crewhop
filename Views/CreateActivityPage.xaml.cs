@@ -11,6 +11,7 @@ public partial class CreateActivityPage : ContentPage, IQueryAttributable
     private string? editId;
     private string? similarId;
     private string? promotionId;
+    private string? placeId;
 
     public CreateActivityPage(CreateActivityViewModel viewModel, Services.SampleCatalog catalog)
     {
@@ -31,6 +32,7 @@ public partial class CreateActivityPage : ContentPage, IQueryAttributable
         if (initialized) return;
         editId = query.TryGetValue("editId", out var edit) ? edit as string : null;
         similarId = query.TryGetValue("similarId", out var similar) ? similar as string : null;
+        placeId = query.TryGetValue("placeId", out var venue) ? venue as string : null;
         promotionId = query.TryGetValue("promotionId", out var offer) ? offer as string : null;
     }
 
@@ -50,6 +52,7 @@ public partial class CreateActivityPage : ContentPage, IQueryAttributable
                 viewModel.ApplySimilar(source, catalog.PromotionsForActivity(source.Id).FirstOrDefault(), DateTime.Now);
             else viewModel.ReportMissingSource();
         }
+        else if (placeId is not null && catalog.FindPlace(placeId) is { } place) viewModel.ApplyPlace(place);
         else if (catalog.FindPromotion(promotionId) is { } promotion) viewModel.ApplyPromotion(promotion);
         Title = viewModel.IsEditing ? "Edit activity" : "Create activity";
     }

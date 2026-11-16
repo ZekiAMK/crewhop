@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Controls.PlaceCard" x:DataType="models:Place">
+             xmlns:controls="clr-namespace:CrewHop.Controls" xmlns:models="clr-namespace:CrewHop.Models" x:Class="CrewHop.Controls.PlaceCard" x:Name="CardRoot" x:DataType="models:Place">
     <Border Style="{StaticResource Card}">
         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnOpenDetails" /></Border.GestureRecognizers>
         <VerticalStackLayout Spacing="6">
@@ -9,18 +9,21 @@
                     <Image Source="{Binding Icon}" WidthRequest="24" HeightRequest="24" />
                 </Border>
                 <VerticalStackLayout Grid.Column="1" Spacing="2">
-                    <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" LineBreakMode="WordWrap" />
+                        <Label Grid.Column="1" Text="{Binding DistanceText, Source={x:Reference CardRoot}, x:DataType=controls:PlaceCard}" IsVisible="{Binding HasDistance, Source={x:Reference CardRoot}, x:DataType=controls:PlaceCard}" Style="{StaticResource Secondary}" VerticalOptions="Start" />
+                    </Grid>
                     <Label Text="{Binding Category}" Style="{StaticResource Secondary}" />
                 </VerticalStackLayout>
             </Grid>
-            <Label Text="{Binding Description}" />
+            <Label Text="{Binding DisplayDescription}" IsVisible="{Binding HasDescription}" />
+            <Label Text="{Binding Address}" IsVisible="{Binding HasAddress}" Style="{StaticResource Secondary}" />
             <Label Text="{Binding Area}" Style="{StaticResource InfoLabel}" />
-            <Label Text="{Binding ContentNotice}" Style="{StaticResource Secondary}" FontSize="12" />
-            <HorizontalStackLayout Spacing="8">
-            <Button Text="View place" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
+            <FlexLayout Wrap="Wrap">
+            <Button Text="View place" Margin="0,0,8,4" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
                     SemanticProperties.Description="{Binding Name, StringFormat='View place details for {0}'}" />
                 <Button Text="Show on map" Clicked="OnShowMap" IsVisible="{Binding HasCoordinates}" Style="{StaticResource SecondaryButton}" />
-            </HorizontalStackLayout>
+            </FlexLayout>
         </VerticalStackLayout>
     </Border>
 </ContentView>

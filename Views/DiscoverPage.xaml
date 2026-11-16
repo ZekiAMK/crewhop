@@ -4,11 +4,10 @@
              x:Class="CrewHop.Views.DiscoverPage" x:DataType="vm:DiscoverViewModel" Title="Discover" SafeAreaEdges="All">
     <Grid RowDefinitions="Auto,*" MaximumWidthRequest="640">
         <VerticalStackLayout Padding="20,16,20,10" Spacing="10">
-            <controls:BrandHeader />
-            <VerticalStackLayout Spacing="2">
-                <Label Text="City discovery" Style="{StaticResource Title}" />
-                <Label Text="{Binding City}" Style="{StaticResource InfoLabel}" />
-            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Label Text="City discovery" Style="{StaticResource Title}" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="{Binding Nearby.CitySelectorLabel}" Clicked="OnCitySelection" Style="{StaticResource SecondaryButton}" AutomationId="CitySelectorButton" />
+            </Grid>
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                 <Button Text="Places" Clicked="OnPlacesClicked" AutomationId="DiscoverPlacesButton" Style="{StaticResource SecondaryButton}">
                     <Button.Triggers>
@@ -31,16 +30,15 @@
                     MaximumWidthRequest="640">
         <CollectionView.Header>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="10" MaximumWidthRequest="640">
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-                <Button Text="My Location" Clicked="OnMyLocation" IsEnabled="{Binding Nearby.CanLocate}" Style="{StaticResource SecondaryButton}" AutomationId="MyLocationButton" />
-                <Button Grid.Column="1" Text="Use Aarhus centre" Clicked="OnAarhusReference" Style="{StaticResource SecondaryButton}" />
+            <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Center" JustifyContent="SpaceBetween">
+                <Picker x:Name="SortPicker" Title="Sort" FontSize="14" MinimumWidthRequest="116" MinimumHeightRequest="48" FlexLayout.Shrink="0" ItemsSource="{Binding Nearby.SortOptions}" SelectedItem="{Binding Nearby.Sort, Mode=TwoWay}" />
+                <Picker x:Name="DistancePicker" Title="Distance" FontSize="14" MinimumWidthRequest="116" MinimumHeightRequest="48" FlexLayout.Shrink="0" ItemsSource="{Binding Nearby.RadiusOptions}" SelectedItem="{Binding Nearby.Radius, Mode=TwoWay}" />
+                <Button Text="Explore Map" FontSize="14" Padding="10,8" MinimumHeightRequest="48" Clicked="OnExploreMap" Style="{StaticResource SecondaryButton}" />
+            </FlexLayout>
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Text="{Binding Nearby.BriefNotice}" FontSize="14" Padding="10,8" MinimumHeightRequest="48" Clicked="OnReferenceOptions" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
+                <Button Grid.Column="1" Text="Info" FontSize="14" Padding="10,8" MinimumHeightRequest="48" Clicked="OnLocationInfo" Style="{StaticResource SecondaryButton}" />
             </Grid>
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-                <Picker Title="Sort results" ItemsSource="{Binding Nearby.SortOptions}" SelectedItem="{Binding Nearby.Sort, Mode=TwoWay}" SemanticProperties.Description="Sort by catalog order or approximate distance" />
-                <Picker Grid.Column="1" Title="Nearby radius" ItemsSource="{Binding Nearby.RadiusOptions}" SelectedItem="{Binding Nearby.Radius, Mode=TwoWay}" SemanticProperties.Description="Filter by straight-line distance from selected reference" />
-            </Grid>
-            <Label Text="{Binding Nearby.Notice}" FontSize="12" Style="{StaticResource Secondary}" />
-            <controls:CityMapLink Category="{Binding SelectedCategory}" />
             <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
 
             <VerticalStackLayout Spacing="4">
@@ -53,7 +51,7 @@
                     <Button Grid.Column="1" Text="Search" Clicked="OnSearchClicked" Style="{StaticResource SecondaryButton}" />
                 </Grid>
                 <Label Text="{Binding ResultsSummary}" Style="{StaticResource Secondary}" />
-                <Label Text="No matches. Widen the nearby radius or choose another category." IsVisible="{Binding IsEmpty}" />
+                <Label Text="{Binding EmptyMessage}" IsVisible="{Binding IsEmpty}" />
             </VerticalStackLayout>
 
             <VerticalStackLayout IsVisible="{Binding HasFeaturedPlaces}" Spacing="6">
@@ -61,10 +59,9 @@
                 <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding FeaturedPlaceResults}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:MapResult">
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="{Binding DistanceText}" Style="{StaticResource InfoLabel}" FontSize="12" />
-                                <controls:PlaceCard BindingContext="{Binding Place}" />
-                            </VerticalStackLayout>
+                            <Grid x:Name="FeaturedResultRow">
+                                <controls:PlaceCard BindingContext="{Binding Place}" DistanceText="{Binding BindingContext.DistanceLabel, Source={x:Reference FeaturedResultRow}, x:DataType=Grid}" />
+                            </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
@@ -75,10 +72,9 @@
         </CollectionView.Header>
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="vm:MapResult">
-                <VerticalStackLayout Padding="20,0,20,12" Spacing="4">
-                    <Label Text="{Binding DistanceText}" Style="{StaticResource InfoLabel}" FontSize="12" />
-                    <controls:PlaceCard BindingContext="{Binding Place}" />
-                </VerticalStackLayout>
+                <Grid x:Name="ResultRow" Padding="20,0,20,12">
+                    <controls:PlaceCard BindingContext="{Binding Place}" DistanceText="{Binding BindingContext.DistanceLabel, Source={x:Reference ResultRow}, x:DataType=Grid}" />
+                </Grid>
             </DataTemplate>
         </CollectionView.ItemTemplate>
         <CollectionView.Footer>
@@ -91,8 +87,7 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
             </VerticalStackLayout>
-            <Label Text="Real venue data: official venue / VisitAarhus pages and a bundled OpenStreetMap snapshot. Details may change; missing information is left blank." Style="{StaticResource Secondary}" FontSize="12" />
-            <Button Text="© OpenStreetMap contributors · data licence" Clicked="OnDataAttribution" Style="{StaticResource SecondaryButton}" SemanticProperties.Description="Open OpenStreetMap copyright and database licence" />
+            <Button Text="© OpenStreetMap contributors" Clicked="OnDataAttribution" Style="{StaticResource SecondaryButton}" SemanticProperties.Description="Open OpenStreetMap copyright and database licence" />
             <Label x:Name="AttributionError" IsVisible="False" Style="{StaticResource ErrorLabel}" FontSize="12" />
         </VerticalStackLayout>
         </CollectionView.Footer>
@@ -100,9 +95,9 @@
         <CollectionView Grid.Row="1" ItemsSource="{Binding Promotions}" IsVisible="{Binding ShowingStudentDeals}" SelectionMode="None" AutomationId="DiscoverStudentDealsList">
             <CollectionView.Header>
                 <VerticalStackLayout Padding="20,8,20,16" Spacing="6">
+                    <Label Text="{Binding EmptyMessage}" IsVisible="{Binding IsEmpty}" Style="{StaticResource Secondary}" />
                     <Label Text="Student deals" Style="{StaticResource SectionTitle}" />
                     <Label Text="Choose a deal and create your own activity with its venue already filled in." />
-                    <Label Text="These offers are fictional examples, not redeemable discounts. Place filters apply only to Places." Style="{StaticResource Secondary}" />
                 </VerticalStackLayout>
             </CollectionView.Header>
             <CollectionView.ItemTemplate>

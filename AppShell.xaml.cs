@@ -15,6 +15,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("promotion-details", typeof(Views.PromotionDetailPage));
         Routing.RegisterRoute("my-activities", typeof(Views.MyActivitiesPage));
         Routing.RegisterRoute("create-activity", typeof(Views.CreateActivityPage));
+        Routing.RegisterRoute("data-licenses", typeof(Views.DataLicensesPage));
 	}
 
     protected override async void OnAppearing()

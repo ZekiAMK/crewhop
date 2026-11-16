@@ -4,7 +4,6 @@
              x:Class="CrewHop.Views.HomePage" x:DataType="vm:HomeViewModel" Title="Home">
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640" HorizontalOptions="Fill">
-            <controls:BrandHeader />
             <Label Text="{Binding City}" Style="{StaticResource Secondary}" />
             <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
                 <VerticalStackLayout Spacing="10">
@@ -13,7 +12,6 @@
                     <Button Text="Explore places" Clicked="OnDiscoverClicked" BackgroundColor="White" TextColor="{StaticResource Primary}" HorizontalOptions="Start" Margin="0,8,0,0" />
                 </VerticalStackLayout>
             </Border>
-            <controls:SampleNotice />
             <Button Text="Search places &amp; activities" Clicked="OnSearchClicked" />
             <Label Text="Browse by category" Style="{StaticResource SectionTitle}" />
             <FlexLayout Wrap="Wrap" Direction="Row">
@@ -26,11 +24,11 @@
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Place"><controls:PlaceCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>
             <Button Text="Browse all places" Style="{StaticResource SecondaryButton}" Clicked="OnDiscoverClicked" />
-            <Label Text="Sample activities" Style="{StaticResource SectionTitle}" />
+            <Label Text="Activities" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>
-            <Button Text="See sample activities" Style="{StaticResource SecondaryButton}" Clicked="OnActivitiesClicked" />
+            <Button Text="See activities" Style="{StaticResource SecondaryButton}" Clicked="OnActivitiesClicked" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

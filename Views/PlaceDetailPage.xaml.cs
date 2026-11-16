@@ -41,7 +41,9 @@ public partial class PlaceDetailPage : ContentPage, IQueryAttributable
     private async void OnRetrySavedPlans(object? sender, EventArgs e) => await RefreshAsync();
 
     private async void OnWebsite(object? sender, EventArgs e) => await OpenWebAsync(viewModel.Place.Website);
-    private async void OnSource(object? sender, EventArgs e) => await OpenWebAsync(viewModel.Place.LocationSourceUrl);
+    private async void OnCreateActivity(object? sender, EventArgs e) =>
+        await Shell.Current.GoToAsync($"create-activity?placeId={Uri.EscapeDataString(viewModel.Place.Id)}");
+    private async void OnLicenses(object? sender, EventArgs e) => await Shell.Current.GoToAsync($"data-licenses?placeId={Uri.EscapeDataString(viewModel.Place.Id)}");
     private async void OnDataLicence(object? sender, EventArgs e) => await OpenWebAsync("https://www.openstreetmap.org/copyright");
 
     private async Task OpenWebAsync(string address)

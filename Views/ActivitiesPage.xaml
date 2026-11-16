@@ -4,10 +4,9 @@
              x:Class="CrewHop.Views.ActivitiesPage" x:DataType="vm:ActivitiesViewModel" Title="Activities">
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="10" MaximumWidthRequest="640">
-            <controls:BrandHeader />
             <VerticalStackLayout Spacing="4">
                 <Label Text="Events &amp; activities" Style="{StaticResource Title}" />
-                <Label Text="Explore sample meetups or save a plan of your own." Style="{StaticResource Secondary}" />
+                <Label Text="Find a meetup or save a plan of your own." Style="{StaticResource Secondary}" />
             </VerticalStackLayout>
 
             <FlexLayout Wrap="Wrap" Direction="Row">
@@ -21,7 +20,7 @@
             <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
             <Button x:Name="RetryLoad" IsVisible="False" Text="Try loading again" Clicked="OnRetryLoad" Style="{StaticResource SecondaryButton}" />
             <Label Text="No activities in this category yet." IsVisible="{Binding IsEmpty}" />
-            <Label Text="Your plans &amp; demo activities" Style="{StaticResource SectionTitle}" Margin="0" />
+            <Label Text="Activities" Style="{StaticResource SectionTitle}" Margin="0" />
             <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Activities}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate>
