@@ -28,6 +28,7 @@ public sealed class CityMapView : ContentView
     private bool _hasTileError;
     private bool _active = true;
     private bool _fitPending;
+    private MPoint? _pendingFitCenter;
     private readonly Label _statusLabel;
     private readonly ActivityIndicator _spinner;
     private readonly Button _retryButton;
@@ -139,8 +140,16 @@ public sealed class CityMapView : ContentView
 
     public void SetSelectedPin(string? id) { _selectedId = id; DrawPins(); }
 
-    public void FitPins()
+    public void FitPins(CrewHop.Services.Location.GeoPoint? center = null)
     {
+        if (center is not null)
+        {
+            if (!center.IsValid || Math.Abs(center.Latitude) > 85.05112878)
+                throw new ArgumentOutOfRangeException(nameof(center));
+            var projected = SphericalMercator.FromLonLat(center.Longitude, center.Latitude);
+            _pendingFitCenter = new MPoint(projected.x, projected.y);
+        }
+        else _pendingFitCenter = null;
         _fitPending = true;
         ApplyPendingFit();
     }
@@ -150,7 +159,9 @@ public sealed class CityMapView : ContentView
         if (!_fitPending || !_active || _map.Navigator.Viewport.Width <= 0 || _map.Navigator.Viewport.Height <= 0) return;
         // Clear before navigating: navigation itself raises ViewportChanged synchronously.
         _fitPending = false;
-        MapViewport.Fit(_map.Navigator, _pins);
+        var center = _pendingFitCenter;
+        _pendingFitCenter = null;
+        MapViewport.Fit(_map.Navigator, _pins, center);
     }
 
     public void Center(double latitude, double longitude, double resolution = 9.554628535647032)
@@ -159,6 +170,7 @@ public sealed class CityMapView : ContentView
             !double.IsFinite(longitude) || Math.Abs(longitude) > 180 || !double.IsFinite(resolution) || resolution <= 0)
             throw new ArgumentOutOfRangeException(nameof(latitude), "Map center must be a valid Web Mercator coordinate with a positive resolution.");
         _fitPending = false;
+        _pendingFitCenter = null;
         var point = SphericalMercator.FromLonLat(longitude, latitude);
         _map.Navigator.CenterOnAndZoomTo(new MPoint(point.x, point.y), resolution);
     }
@@ -168,6 +180,7 @@ public sealed class CityMapView : ContentView
         var pin = _pins.FirstOrDefault(pin => pin.Id == id);
         if (pin is null) return;
         _fitPending = false;
+        _pendingFitCenter = null;
         SetSelectedPin(id);
         var point = SphericalMercator.FromLonLat(pin.Longitude, pin.Latitude);
         _map.Navigator.CenterOn(new MPoint(point.x, point.y));

@@ -103,13 +103,14 @@ public partial class MapPage : ContentPage, IQueryAttributable
                 map.PinSelected += (_, pin) => viewModel.Select(pin.Id);
                 MapHost.Children.Insert(0, map);
                 MapSetupNotice.IsVisible = false;
-                var city = viewModel.Nearby?.SelectedCity ?? catalog.CityConfiguration;
-                map.Center(city.Latitude, city.Longitude);
+                var reference = viewModel.Nearby?.Reference ?? new Services.Location.GeoPoint(catalog.CityConfiguration.Latitude, catalog.CityConfiguration.Longitude);
+                map.Center(Math.Clamp(reference.Latitude, -85.05112878, 85.05112878), reference.Longitude);
                 UpdatePins();
                 UpdateUserLocation();
-                // Fit once on entry, unless a list/detail route explicitly asks for one located record.
-                if (!choosingLocation && !viewModel.Results.Any(r => r.Key == focusKey && r.HasCoordinates) && viewModel.PinCount > 0) map.FitPins();
-                if (choosingLocation && viewModel.Nearby is { } reference) map.Center(reference.Reference.Latitude, reference.Reference.Longitude);
+                // City browsing fits all eligible pins around its exact centre. Live/manual
+                // references keep their point and zoom; an explicit detail link overrides below.
+                if (!choosingLocation && viewModel.Nearby is { ReferenceKind: Services.Location.DiscoveryReferenceKind.City } nearby)
+                    map.FitPins(nearby.Reference);
             }
             SelectionControls.IsVisible = choosingLocation;
             map.IsChoosingLocation = choosingLocation;
@@ -161,16 +162,14 @@ public partial class MapPage : ContentPage, IQueryAttributable
         EndLocationChoice();
         if (viewModel.Nearby is null || !await viewModel.Nearby.LocateAsync()) return;
         UpdateUserLocation();
-        if (viewModel.Nearby.UserLocation is { } point && Math.Abs(point.Latitude) <= 85.05112878) map?.Center(point.Latitude, point.Longitude);
+        if (viewModel.Nearby.UserLocation is { } point) map?.Center(Math.Clamp(point.Latitude, -85.05112878, 85.05112878), point.Longitude);
     }
     private void OnAarhusReference(object? sender, EventArgs e)
     {
         EndLocationChoice();
         viewModel.Nearby?.UseSelectedCityCenter();
         UpdateUserLocation();
-        var city = viewModel.Nearby?.SelectedCity ?? catalog.CityConfiguration;
-        if (viewModel.PinCount == 0) map?.Center(city.Latitude, city.Longitude);
-        else map?.FitPins();
+        FrameReference();
     }
 
     private async void OnNearbyOptions(object? sender, EventArgs e)
@@ -179,18 +178,21 @@ public partial class MapPage : ContentPage, IQueryAttributable
         await MapSearch.HideSoftInputAsync(CancellationToken.None);
         // Native options keep the map canvas useful when a selected-location panel is open.
         var choice = await DisplayActionSheetAsync($"{nearby.Sort} · {nearby.Radius}", "Close", null,
-            "Nearest first", "Catalog order", "Any distance", "Within 1 km", "Within 3 km", "Within 10 km", "Choose Location on Map", "Reset to Selected City");
+            "Nearest first", "Catalog order", "Any distance", "Within 1 km", "Within 3 km", "Within 10 km", "Choose Location on Map", nearby.ResetCityLabel);
         if (nearby.SortOptions.Contains(choice)) nearby.Sort = choice;
         else if (nearby.RadiusOptions.Contains(choice)) nearby.Radius = choice;
-        else if (choice == "Reset to Selected City") OnAarhusReference(sender, e);
+        else if (choice == nearby.ResetCityLabel) OnAarhusReference(sender, e);
         else if (choice == "Choose Location on Map") BeginLocationChoice();
     }
 
     private void FrameReference()
     {
         if (map is null || choosingLocation) return;
-        if (viewModel.Nearby is { } nearby) map.Center(nearby.Reference.Latitude is > 85.05112878 or < -85.05112878 ? nearby.SelectedCity.Latitude : nearby.Reference.Latitude, nearby.Reference.Longitude);
-        if (viewModel.PinCount > 0 && viewModel.Nearby?.ReferenceKind == Services.Location.DiscoveryReferenceKind.City) map.FitPins();
+        if (viewModel.Nearby is { } nearby)
+        {
+            map.Center(Math.Clamp(nearby.Reference.Latitude, -85.05112878, 85.05112878), nearby.Reference.Longitude);
+            if (nearby.ReferenceKind == Services.Location.DiscoveryReferenceKind.City) map.FitPins(nearby.Reference);
+        }
     }
     private void BeginLocationChoice()
     {

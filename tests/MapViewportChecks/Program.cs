@@ -95,6 +95,46 @@ foreach (var size in new[] { (360d, 220d), (360d, 480d), (780d, 220d) })
     }
 }
 
+// City mode fits the full real catalogue while preserving the selected city anchor.
+// Asymmetric outskirts must not move the named centre or disappear behind controls.
+var cityAnchor = new MPoint(city.x, city.y);
+foreach (var size in new[] { (360d, 220d), (360d, 480d), (780d, 220d), (320d, 140d) })
+{
+    map.Navigator.SetSize(size.Item1, size.Item2);
+    foreach (var pins in pinSets.Where(pins => pins.Count > 0))
+    {
+        SetPins(pins);
+        Check(MapViewport.Fit(map.Navigator, pins, cityAnchor), $"anchored fit accepts {pins.Count} pins in {size}");
+        var viewport = map.Navigator.Viewport;
+        var anchoredScreen = viewport.WorldToScreen(cityAnchor.X, cityAnchor.Y);
+        Check(Math.Abs(anchoredScreen.X - viewport.Width / 2) < .00001 && Math.Abs(anchoredScreen.Y - viewport.Height / 2) < .00001,
+            $"anchored fit preserves exact Aarhus centre for {pins.Count} pins in {size}");
+        var horizontalMargin = Math.Min(80, viewport.Width / 4);
+        var verticalMargin = Math.Min(32, viewport.Height / 4);
+        Check(markers.Features.Cast<PointFeature>().All(feature =>
+        {
+            var screen = viewport.WorldToScreen(feature.Point.X, feature.Point.Y);
+            return screen.X >= horizontalMargin - .001 && screen.X <= viewport.Width - horizontalMargin + .001 &&
+                screen.Y >= verticalMargin - .001 && screen.Y <= viewport.Height - verticalMargin + .001;
+        }), $"all {pins.Count} anchored markers retain control margins in {size}");
+        Check(Visible() == pins.Count, $"all {pins.Count} anchored markers remain visible in {size}");
+    }
+}
+
+// A fit requested before layout must be retried with its original city anchor.
+var deferred = new Navigator();
+var beforeDeferred = deferred.Viewport;
+Check(!MapViewport.Fit(deferred, restaurants, cityAnchor) && deferred.Viewport == beforeDeferred,
+    "anchored fit defers without moving an unmeasured viewport");
+deferred.SetSize(360, 220);
+Check(MapViewport.Fit(deferred, restaurants, cityAnchor), "anchored fit succeeds after deferred measurement");
+var deferredCenter = deferred.Viewport.WorldToScreen(cityAnchor.X, cityAnchor.Y);
+Check(Math.Abs(deferredCenter.X - 180) < .00001 && Math.Abs(deferredCenter.Y - 110) < .00001,
+    "deferred anchored fit retains original exact city centre");
+var beforeEmpty = deferred.Viewport;
+Check(MapViewport.Fit(deferred, [], cityAnchor) && deferred.Viewport == beforeEmpty,
+    "empty city catalogue preserves its already-centred camera");
+
 // No camera command may use an unmeasured canvas.
 var unmeasured = new Navigator();
 Check(!MapViewport.Fit(unmeasured, restaurants), "fit waits for actual canvas measurement");
