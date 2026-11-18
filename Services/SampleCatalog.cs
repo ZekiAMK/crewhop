@@ -23,8 +23,12 @@ public class SampleCatalog
 
     public IReadOnlyList<Activity> Created { get; private set; } = [];
     public IReadOnlyList<Activity> Activities => SampleActivities.Concat(Created).ToList();
-    internal void SetCreatedActivities(IReadOnlyList<CreatedActivity> activities) =>
-        Created = activities.OrderBy(a => a.StartsAt).Select(a => a.ToActivity(FindPlace(a.PlaceId))).ToList();
+    internal void SetCreatedActivities(IReadOnlyList<CreatedActivity> activities)
+    {
+        var plans = activities.OrderBy(a => a.StartsAt).Select(a => a.ToActivity(FindPlace(a.PlaceId))).ToArray();
+        SetPromotionLabels(plans);
+        Created = plans;
+    }
     public IReadOnlyList<Activity> SampleActivities { get; }
     public IReadOnlyList<Promotion> Promotions { get; }
 
@@ -32,10 +36,21 @@ public class SampleCatalog
     {
         SampleActivities = DemoCatalog.Activities(Places);
         Promotions = DemoCatalog.Promotions(Places, SampleActivities);
+        SetPromotionLabels(SampleActivities);
     }
     public Place? FindPlace(string? id) => Places.FirstOrDefault(p => p.Id == id);
     public Promotion? FindPromotion(string? id) => Promotions.FirstOrDefault(p => p.Id == id);
     public Activity? FindActivity(string? id) => Activities.FirstOrDefault(a => a.Id == id);
     public IReadOnlyList<Promotion> PromotionsForPlace(string? id) => Promotions.Where(p => p.PlaceId == id).ToList();
-    public IReadOnlyList<Promotion> PromotionsForActivity(string? id) => Promotions.Where(p => p.HasRelatedActivity && p.ActivityId == id || p.Id == FindActivity(id)?.PromotionId).ToList();
+    public IReadOnlyList<Promotion> PromotionsForActivity(string? id) => PromotionsForActivity(id, FindActivity(id)?.PromotionId);
+
+    private IReadOnlyList<Promotion> PromotionsForActivity(string? id, string? promotionId) =>
+        Promotions.Where(p => (p.HasRelatedActivity && p.ActivityId == id) || p.Id == promotionId).ToList();
+
+    private void SetPromotionLabels(IReadOnlyList<Activity> activities)
+    {
+        // Every activity card can show its related offers as soon as the catalogue publishes the record.
+        foreach (var activity in activities)
+            activity.PromotionLabel = string.Join(", ", PromotionsForActivity(activity.Id, activity.PromotionId).Select(p => p.Title));
+    }
 }

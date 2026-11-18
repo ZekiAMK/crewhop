@@ -52,8 +52,6 @@ public class MyActivitiesViewModel(ActivityParticipation participation, CreatedA
             var joinedError = await participation.LoadAsync();
             ErrorMessage = string.Join("\n", new[] { createdError, joinedError }.Where(e => e is not null));
             saved = catalog.Created.Concat(participation.JoinedActivities).DistinctBy(a => a.Id).ToArray();
-            foreach (var activity in saved)
-                activity.PromotionLabel = string.Join(", ", catalog.PromotionsForActivity(activity.Id).Select(p => p.Title));
             Reclassify(DateTime.Now);
         }
         finally { IsBusy = false; Notify(); }

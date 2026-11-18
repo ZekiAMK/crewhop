@@ -106,6 +106,7 @@ Check(!placeDetail.HasPromotions && !activityDetail.HasPromotions, "Missing deta
 Console.WriteLine($"{checks} catalog checks passed.");
 SnapshotChecks.Run(catalog, Check);
 await ParticipationChecks.Run(Check);
+await PersonalDiscoveryChecks.Run(Check);
 await CreationChecks.Run(Check);
 await ActivityManagementChecks.Run(Check);
 await PromotionChecks.Run(Check);
