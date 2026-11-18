@@ -113,5 +113,6 @@ await PromotionChecks.Run(Check);
 await LocationChecks.Run(Check);
 await HistoryChecks.Run(Check);
 await ReminderHookChecks.Run(Check);
+await ProfileSeedChecks.Run(Check);
 await UxChecks.Run(Check);
 Console.WriteLine($"{checks} total checks passed.");

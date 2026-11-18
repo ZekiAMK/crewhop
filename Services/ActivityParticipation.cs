@@ -3,7 +3,9 @@ using Activity = CrewHop.Models.Activity;
 
 namespace CrewHop.Services;
 
-public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivityStore store, Func<Task>? remindersChanged = null, Func<DateTime>? localNow = null)
+public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivityStore store,
+    Func<Task>? remindersChanged = null, Func<DateTime>? localNow = null,
+    Func<Task>? initializeProfile = null, Func<string, Task>? userChanged = null)
 {
     // Serialize the read, write and catalog update so simultaneous taps cannot lose a choice.
     private readonly SemaphoreSlim gate = new(1, 1);
@@ -21,20 +23,17 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
 
     public async Task<string?> SetJoinedAsync(string id, bool joined)
     {
-        if (catalog.FindActivity(id) is not { IsSample: true })
-            return "This activity is no longer available. Go back and choose another one.";
-
         await gate.WaitAsync();
         try
         {
             var loadError = await LoadCoreAsync();
             if (loadError is not null)
                 return loadError;
-            if (joinedIds.Contains(id) == joined)
-                return null;
             // Check under the same gate as the write; leaving remains possible after cancellation/full capacity.
             if (catalog.FindActivity(id) is not { IsSample: true } activity)
                 return "This activity is no longer available. Go back and choose another one.";
+            if (joinedIds.Contains(id) == joined)
+                return null;
             var now = localNow?.Invoke() ?? DateTime.Now;
             if (joined && !activity.CanJoinAt(now))
                 return activity.IsCancelled ? "This activity has been cancelled."
@@ -54,11 +53,12 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
             joinedIds = next;
             ApplyToCatalog();
             // Participation is already saved; reminder failures are reported separately by the reminder service.
-            if (remindersChanged is not null)
+            try
             {
-                try { await remindersChanged(); }
-                catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Reminder update failed: {ex.GetType().Name}"); }
+                if (joined && userChanged is not null) await userChanged(id);
+                if (remindersChanged is not null) await remindersChanged();
             }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Reminder update failed: {ex.GetType().Name}"); }
             return null;
         }
         finally { gate.Release(); }
@@ -70,6 +70,7 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
             return null;
         try
         {
+            if (initializeProfile is not null) await initializeProfile();
             // Keep IDs absent from this catalog so they survive subsequent saves.
             joinedIds = new HashSet<string>(await store.ReadAsync(), StringComparer.Ordinal);
             IsLoaded = true;
@@ -79,7 +80,7 @@ public sealed class ActivityParticipation(SampleCatalog catalog, IJoinedActivity
         catch (Exception ex) when (IsStorageError(ex))
         {
             // A failed read must not be treated as an empty list and overwrite saved choices.
-            return "Your saved activities couldn't be loaded. Try again. Your saved file has not been changed.";
+            return "Your saved activities couldn't be loaded. Your previous choices are preserved. Try again.";
         }
     }
 

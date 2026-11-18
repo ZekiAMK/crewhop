@@ -8,6 +8,7 @@
   <ItemGroup>
     <Compile Include="../../Models/*.cs" />
     <Compile Include="../../Services/SampleCatalog.cs" />
+    <Compile Include="../../Services/ProfileSeed/*.cs" />
     <Compile Include="../../Services/CatalogSearch.cs" />
     <Compile Include="../../Services/Location/LocationDiscovery.cs" />
     <Compile Include="../../Services/*JoinedActivityStore.cs" />

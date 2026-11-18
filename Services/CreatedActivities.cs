@@ -3,7 +3,8 @@ using CrewHop.Models;
 
 namespace CrewHop.Services;
 
-public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivityStore store, Func<Task>? remindersChanged = null)
+public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivityStore store,
+    Func<Task>? remindersChanged = null, Func<Task>? initializeProfile = null, Func<string, Task>? userChanged = null)
 {
     // Each save appends to the full snapshot, so it must wait for any earlier write.
     private readonly SemaphoreSlim gate = new(1, 1);
@@ -25,11 +26,12 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
 
     // Editing details must not undo a cancellation saved while an older form was open.
     public Task<string?> UpdateAsync(CreatedActivity activity) =>
-        ChangeAsync(activity.Id, current => activity with { IsCancelled = current.IsCancelled });
+        ChangeAsync(activity.Id, current => activity with { IsCancelled = current.IsCancelled }, enableReminders: true);
     public Task<string?> DeleteAsync(string id) => ChangeAsync(id, _ => null);
-    public Task<string?> SetCancelledAsync(string id, bool cancelled) => ChangeAsync(id, current => current with { IsCancelled = cancelled });
+    public Task<string?> SetCancelledAsync(string id, bool cancelled) =>
+        ChangeAsync(id, current => current with { IsCancelled = cancelled }, enableReminders: !cancelled);
 
-    private async Task<string?> ChangeAsync(string id, Func<CreatedActivity, CreatedActivity?> change)
+    private async Task<string?> ChangeAsync(string id, Func<CreatedActivity, CreatedActivity?> change, bool enableReminders = false)
     {
         await gate.WaitAsync();
         try
@@ -50,7 +52,7 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
             }
             records = next;
             catalog.SetCreatedActivities(records);
-            await UpdateRemindersAsync();
+            await UpdateRemindersAsync(enableReminders ? id : null);
             return null;
         }
         finally { gate.Release(); }
@@ -82,7 +84,7 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
             // Search and My activities only see a new plan after it is saved.
             records = next;
             catalog.SetCreatedActivities(records);
-            await UpdateRemindersAsync();
+            await UpdateRemindersAsync(activity.Id);
             return null;
         }
         finally { gate.Release(); }
@@ -93,6 +95,7 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
         if (IsLoaded) return null;
         try
         {
+            if (initializeProfile is not null) await initializeProfile();
             records = await store.ReadAsync();
             catalog.SetCreatedActivities(records);
             IsLoaded = true;
@@ -100,15 +103,18 @@ public sealed class CreatedActivities(SampleCatalog catalog, ICreatedActivitySto
         }
         catch (Exception ex) when (IsStorageError(ex))
         {
-            return "Your created activities couldn't be loaded. Try again. Your saved file has not been changed.";
+            return "Your created activities couldn't be loaded. Your previous activities are preserved. Try again.";
         }
     }
 
-    private async Task UpdateRemindersAsync()
+    private async Task UpdateRemindersAsync(string? changedId)
     {
         // The activity is already durable. Reminder failure must not turn a successful save into a retry.
-        if (remindersChanged is null) return;
-        try { await remindersChanged(); }
+        try
+        {
+            if (changedId is not null && userChanged is not null) await userChanged(changedId);
+            if (remindersChanged is not null) await remindersChanged();
+        }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Reminder update failed: {ex.GetType().Name}"); }
     }
 

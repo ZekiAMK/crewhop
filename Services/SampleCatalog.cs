@@ -22,6 +22,7 @@ public class SampleCatalog
     }.Concat(PreloadedPlaces.Load()).ToArray();
 
     public IReadOnlyList<Activity> Created { get; private set; } = [];
+    private readonly IReadOnlyList<Activity> originalSampleActivities;
     public IReadOnlyList<Activity> Activities => SampleActivities.Concat(Created).ToList();
     internal void SetCreatedActivities(IReadOnlyList<CreatedActivity> activities)
     {
@@ -29,15 +30,65 @@ public class SampleCatalog
         SetPromotionLabels(plans);
         Created = plans;
     }
-    public IReadOnlyList<Activity> SampleActivities { get; }
+    public IReadOnlyList<Activity> SampleActivities { get; private set; }
     public IReadOnlyList<Promotion> Promotions { get; }
 
     public SampleCatalog()
     {
-        SampleActivities = DemoCatalog.Activities(Places);
+        originalSampleActivities = DemoCatalog.Activities(Places);
+        SampleActivities = originalSampleActivities;
         Promotions = DemoCatalog.Promotions(Places, SampleActivities);
         SetPromotionLabels(SampleActivities);
     }
+
+    internal IReadOnlyList<Activity> BuildProfileSeedOccurrences(ProfileSeedState seed)
+    {
+        var originalsById = originalSampleActivities.ToDictionary(a => a.Id, StringComparer.Ordinal);
+        var additional = new List<Activity>();
+        foreach (var occurrence in seed.AdditionalOccurrences)
+        {
+            if (originalsById.ContainsKey(occurrence.Id))
+                throw new InvalidDataException("Duplicate activity identifier in profile setup.");
+            // A later catalogue may retire a source. Keep its saved membership without blocking other plans.
+            if (!originalsById.TryGetValue(occurrence.SourceActivityId, out var source))
+            {
+                if (seed.Complete) continue;
+                throw new InvalidDataException("Invalid activity source in profile setup.");
+            }
+            if (!seed.Complete && (source.IsCancelled || !source.HasCoordinates ||
+                source.Capacity is int capacity && source.ParticipantCount >= capacity))
+                throw new InvalidDataException("Unavailable activity source in profile setup.");
+
+            additional.Add(SampleActivities.FirstOrDefault(a => a.Id == occurrence.Id && a.StartsAt == occurrence.StartsAt) ??
+                new Activity
+                {
+                    Id = occurrence.Id, Name = source.Name, Category = source.Category, Location = source.Location,
+                    PlaceId = source.PlaceId, Latitude = source.Latitude, Longitude = source.Longitude,
+                    StartsAt = occurrence.StartsAt, Schedule = "Demo · " + CreatedActivity.FormatSchedule(occurrence.StartsAt),
+                    ParticipantCount = source.ParticipantCount, Capacity = source.Capacity, Kind = source.Kind,
+                    Description = source.Description, PromotionId = ApplicablePromotionId(source, occurrence.StartsAt)
+                });
+        }
+
+        var additionalIds = additional.Select(a => a.Id).ToHashSet(StringComparer.Ordinal);
+        if (!seed.Complete && (seed.JoinedIds.Any(id => !additionalIds.Contains(id) &&
+                (!originalsById.TryGetValue(id, out var original) || original.IsCancelled ||
+                    original.StartsAt is null || original.StartsAt <= seed.Anchor ||
+                    original.Capacity is int capacity && original.ParticipantCount >= capacity)) ||
+            seed.CreatedActivities.Any(a => FindPlace(a.PlaceId) is null ||
+                (a.PromotionId is not null && FindPromotion(a.PromotionId)?.PlaceId != a.PlaceId))))
+            throw new InvalidDataException("Invalid activity links in profile setup.");
+
+        SetPromotionLabels(additional);
+        return originalSampleActivities.Concat(additional).ToArray();
+    }
+
+    internal void PublishProfileSeedOccurrences(IReadOnlyList<Activity> activities) => SampleActivities = activities;
+
+    internal string? ApplicablePromotionId(Activity activity, DateTime startsAt) =>
+        PromotionsForActivity(activity.Id, activity.PromotionId)
+            .FirstOrDefault(p => p.PlaceId == activity.PlaceId && p.AppliesOn(startsAt))?.Id;
+
     public Place? FindPlace(string? id) => Places.FirstOrDefault(p => p.Id == id);
     public Promotion? FindPromotion(string? id) => Promotions.FirstOrDefault(p => p.Id == id);
     public Activity? FindActivity(string? id) => Activities.FirstOrDefault(a => a.Id == id);

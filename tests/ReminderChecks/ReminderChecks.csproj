@@ -3,9 +3,12 @@
   <ItemGroup>
     <Compile Include="../../Models/*.cs" />
     <Compile Include="../../Services/Reminders/*.cs" />
+    <Compile Include="../../Services/ActivityParticipation.cs" />
+    <Compile Include="../../Services/CreatedActivities.cs" />
     <Compile Include="../../Services/*CreatedActivityStore.cs" />
     <Compile Include="../../Services/*JoinedActivityStore.cs" />
     <Compile Include="../../Services/SampleCatalog.cs" />
+    <Compile Include="../../Services/ProfileSeed/*.cs" />
     <Compile Include="../../Services/DemoCatalog.cs" />
     <Compile Include="../../Services/PreloadedPlaces.cs" />
     <EmbeddedResource Include="../../Resources/Data/aarhus-places.json" LogicalName="CrewHop.aarhus-places.json" />

@@ -9,6 +9,7 @@
     <PackageReference Include="Mapsui" Version="5.1.0" />
     <Compile Include="../../Models/*.cs" />
     <Compile Include="../../Services/SampleCatalog.cs" />
+    <Compile Include="../../Services/ProfileSeed/ProfileSeedState.cs" />
     <Compile Include="../../Services/Mapping/CityMapPin.cs" />
     <Compile Include="../../Services/Mapping/MapViewport.cs" />
   </ItemGroup>
