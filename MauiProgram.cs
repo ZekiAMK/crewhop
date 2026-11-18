@@ -12,8 +12,6 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
-        ActivityReminders.Initialize(FileSystem.Current.AppDataDirectory,
-            new AndroidReminderPlatform(global::Android.App.Application.Context));
         builder.UseMauiApp<App>().UseSkiaSharp().ConfigureFonts(fonts =>
         {
             // Static instances keep the approved weights predictable in Android native controls.
@@ -29,11 +27,17 @@ public static class MauiProgram
         builder.Services.AddSingleton<CrewHop.Services.Location.IDiscoveryPreferences, CrewHop.Services.Location.MauiDiscoveryPreferences>();
         builder.Services.AddSingleton<CrewHop.Services.Location.LocationDiscovery>();
         builder.Services.AddSingleton<IJoinedActivityStore>(_ => new FileJoinedActivityStore(FileSystem.Current.AppDataDirectory));
+        builder.Services.AddSingleton<IProfileSeedStore>(_ => new FileProfileSeedStore(FileSystem.Current.AppDataDirectory));
+        builder.Services.AddSingleton<ProfileSeedService>();
         builder.Services.AddSingleton(sp => new ActivityParticipation(sp.GetRequiredService<SampleCatalog>(),
-            sp.GetRequiredService<IJoinedActivityStore>(), async () => { await ActivityReminders.ReconcileAsync(); }));
+            sp.GetRequiredService<IJoinedActivityStore>(), async () => { await ActivityReminders.ReconcileAsync(); },
+            initializeProfile: sp.GetRequiredService<ProfileSeedService>().EnsureAsync,
+            userChanged: id => EnableSeedRemindersAsync(sp.GetRequiredService<ProfileSeedService>(), id)));
         builder.Services.AddSingleton<ICreatedActivityStore>(_ => new FileCreatedActivityStore(FileSystem.Current.AppDataDirectory));
         builder.Services.AddSingleton(sp => new CreatedActivities(sp.GetRequiredService<SampleCatalog>(),
-            sp.GetRequiredService<ICreatedActivityStore>(), async () => { await ActivityReminders.ReconcileAsync(); }));
+            sp.GetRequiredService<ICreatedActivityStore>(), async () => { await ActivityReminders.ReconcileAsync(); },
+            initializeProfile: sp.GetRequiredService<ProfileSeedService>().EnsureAsync,
+            userChanged: id => EnableSeedRemindersAsync(sp.GetRequiredService<ProfileSeedService>(), id)));
         // Pushed routes get fresh screen state; Shell itself retains tabs that are already open.
         builder.Services.AddTransient<CreateActivityViewModel>();
         builder.Services.AddTransient<CreateActivityPage>();
@@ -63,6 +67,21 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
-        return builder.Build();
+        var app = builder.Build();
+        ActivityReminders.Initialize(FileSystem.Current.AppDataDirectory,
+            new AndroidReminderPlatform(global::Android.App.Application.Context),
+            app.Services.GetRequiredService<ProfileSeedService>().RetryPendingActivationsAsync);
+        return app;
+    }
+
+    private static async Task EnableSeedRemindersAsync(ProfileSeedService seed, string activityId)
+    {
+        try { await seed.EnableRemindersAsync(activityId); }
+        catch (Exception)
+        {
+            // The activity change is already saved; the normal reminder Retry action can finish this write.
+            ActivityReminders.ReportUpdateFailure();
+            throw;
+        }
     }
 }

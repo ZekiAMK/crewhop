@@ -43,6 +43,16 @@ public class Activity : INotifyPropertyChanged
     public bool IsJoined { get; private set; }
     public bool ParticipationLoaded { get; private set; }
     public int DisplayParticipantCount => ParticipantCount + (IsJoined ? 1 : 0);
+    public string CardParticipationSummary
+    {
+        get
+        {
+            var count = DisplayParticipantCount;
+            var places = Capacity is int capacity ? $"{count} / {capacity} places"
+                : $"{count} {(count == 1 ? "participant" : "participants")}";
+            return IsCreatedByYou ? $"{places} · Created by you" : IsJoined ? $"{places} · Joined" : places;
+        }
+    }
     public string AttendanceLabel => IsCreatedByYou ? "You are the organiser" : IsJoined
         ? $"Example participants: {ParticipantCount} - joined locally" : $"Example participants: {ParticipantCount}";
     public string ParticipationLabel => IsCreatedByYou ? "Created by you" : !ParticipationLoaded ? "Saved status not loaded"

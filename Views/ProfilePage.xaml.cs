@@ -32,6 +32,24 @@ public partial class ProfilePage : ContentPage
         historyTimer.Stop();
         base.OnDisappearing();
     }
+    private void OnActivityGroupsSizeChanged(object? sender, EventArgs e)
+    {
+        if (ActivityGroups.Width <= 0) return;
+        var fontScale = 1.0;
+#if ANDROID
+        fontScale = Android.App.Application.Context.Resources?.Configuration?.FontScale ?? 1.0;
+#endif
+        // The longest label gets enough room for scaled text and shared button padding.
+        var stacked = ActivityGroups.Width < 3 * (28 + 60 * fontScale) + 2 * ActivityGroups.ColumnSpacing;
+        ActivityGroups.RowSpacing = stacked ? 8 : 0;
+        Grid.SetColumnSpan(CreatedButton, stacked ? 3 : 1);
+        Grid.SetColumn(JoinedButton, stacked ? 0 : 1);
+        Grid.SetColumnSpan(JoinedButton, stacked ? 3 : 1);
+        Grid.SetRow(JoinedButton, stacked ? 1 : 0);
+        Grid.SetColumn(PastButton, stacked ? 0 : 2);
+        Grid.SetColumnSpan(PastButton, stacked ? 3 : 1);
+        Grid.SetRow(PastButton, stacked ? 2 : 0);
+    }
     private void OnProfileChanged(object? sender, TextChangedEventArgs e)
     {
         if (loadingProfile) return;

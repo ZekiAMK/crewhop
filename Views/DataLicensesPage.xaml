@@ -11,8 +11,10 @@
         <Label x:Name="PlaceSource" IsVisible="False" Style="{StaticResource Secondary}" />
         <Button x:Name="SourceButton" Text="Original place source" IsVisible="False" Clicked="OnSource" Style="{StaticResource SecondaryButton}" />
         <Label Text="Local prototype" Style="{StaticResource SectionTitle}" />
-        <Label Text="Example activities and participant counts are illustrative. Joining records a local choice and does not contact anyone. Illustrative offers are fictional, cannot be redeemed and do not imply a venue partnership." />
-        <Label Text="Your profile, created plans, joined choices and reminder preferences stay on this device. CrewHop does not provide accounts, online attendance, bookings or shared events." />
+        <Label Text="The discovery activities, their participant counts and the preloaded personal plans are illustrative. Joining records a choice on this device. A past plan indicates that its scheduled start has passed." />
+        <Label Text="Preloaded plans get their dates when first set up. As time passes, upcoming plans move to Past. A preloaded plan becomes eligible for reminders after you change or rejoin it, subject to your reminder settings." />
+        <Label Text="Your profile, plans, joined choices and reminder preferences stay on this device. This prototype has no accounts, cross-device sync, attendance tracking or bookings." />
+        <Label Text="Illustrative offers are fictional. They carry no redeemable discount or venue partnership." />
         <Label Text="Distances are approximate straight-line distances from your selected reference, not walking routes. Manual map selection does not change your device location." />
         <Label Text="Plus Jakarta Sans" Style="{StaticResource SectionTitle}" />
         <Label Text="Plus Jakarta Sans is distributed under the SIL Open Font License 1.1." />

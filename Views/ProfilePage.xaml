@@ -9,10 +9,8 @@
                 <Border StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource Sand}" StrokeThickness="0" WidthRequest="56" HeightRequest="56" VerticalOptions="Start">
                     <Image Source="tab_profile.png" HeightRequest="28" WidthRequest="28" SemanticProperties.Description="Local profile avatar placeholder" />
                 </Border>
-                <VerticalStackLayout Grid.Column="1" Spacing="4">
-                    <Label x:Name="DisplayNameLabel" Text="Local explorer" Style="{StaticResource CardTitle}" />
-                    <Label Text="Local profile &#183; saved on this device" Style="{StaticResource Secondary}" />
-                </VerticalStackLayout>
+                <Label x:Name="DisplayNameLabel" Grid.Column="1" Text="Local explorer" Style="{StaticResource CardTitle}"
+                       VerticalOptions="Center" />
             </Grid>
             <Label Text="Display name" FontFamily="JakartaSemibold" />
             <Entry x:Name="DisplayNameEntry" Placeholder="Local explorer" MaxLength="60" TextChanged="OnProfileChanged" SemanticProperties.Description="Local display name" />
@@ -22,19 +20,20 @@
             <Label Text="Your activities" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout IsVisible="{Binding ShowSummary}" Spacing="2">
                 <Label Text="{Binding Summary}" FontFamily="JakartaSemibold" />
-                <Label Text="{Binding StatusSummary}" Style="{StaticResource Secondary}" />
+                <Label Text="{Binding StatusSummary}" IsVisible="{Binding HasStatusSummary}" Style="{StaticResource Secondary}" />
             </VerticalStackLayout>
-            <Label Text="Loading your saved activities…" IsVisible="{Binding IsBusy}" Style="{StaticResource Secondary}" />
+            <Label Text="Loading your activities…" IsVisible="{Binding IsBusy}" Style="{StaticResource Secondary}" />
             <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
-            <Button Text="Reload saved plans" IsVisible="{Binding HasError}" Clicked="OnRetry" Style="{StaticResource SecondaryButton}" />
-            <VerticalStackLayout Spacing="8" IsVisible="{Binding HasExamples}">
-                <Button Text="{Binding CreatedLink}" CommandParameter="Created" Clicked="OnOpenGroup"
+            <Button Text="Retry" IsVisible="{Binding HasError}" Clicked="OnRetry" Style="{StaticResource SecondaryButton}" />
+            <Grid x:Name="ActivityGroups" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="8" IsVisible="{Binding ShowGroups}" SizeChanged="OnActivityGroupsSizeChanged">
+                <Button x:Name="CreatedButton" Text="{Binding CreatedLink}" CommandParameter="Created" Clicked="OnOpenGroup"
                         Style="{StaticResource SecondaryButton}" LineBreakMode="WordWrap" AutomationId="ProfileCreatedActivities" />
-                <Button Text="{Binding JoinedLink}" CommandParameter="Joined" Clicked="OnOpenGroup"
+                <Button x:Name="JoinedButton" Grid.Column="1" Text="{Binding JoinedLink}" CommandParameter="Joined" Clicked="OnOpenGroup"
                         Style="{StaticResource SecondaryButton}" LineBreakMode="WordWrap" AutomationId="ProfileJoinedActivities" />
-                <Button Text="{Binding PastLink}" CommandParameter="Past" Clicked="OnOpenGroup"
+                <Button x:Name="PastButton" Grid.Column="2" Text="{Binding PastLink}" CommandParameter="Past" Clicked="OnOpenGroup"
                         Style="{StaticResource SecondaryButton}" LineBreakMode="WordWrap" AutomationId="ProfilePastActivities" />
-            </VerticalStackLayout>
+            </Grid>
             <Label Text="Upcoming plans" IsVisible="{Binding ShowUpcoming}" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Upcoming}" IsVisible="{Binding HasUpcoming}" Spacing="10">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>

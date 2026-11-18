@@ -8,6 +8,7 @@ public static class ActivityReminders
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static string? directory;
     private static IReminderPlatform? platform;
+    private static Func<Task>? preparePendingChanges;
     private static readonly object InitializationLock = new();
     public static string? LastError { get; private set; }
     public static event EventHandler? Changed;
@@ -18,9 +19,15 @@ public static class ActivityReminders
         Changed?.Invoke(null, EventArgs.Empty);
         return error;
     }
-    public static void Initialize(string dataDirectory, IReminderPlatform adapter)
+    public static void ReportUpdateFailure() => Status(Failure);
+    public static void Initialize(string dataDirectory, IReminderPlatform adapter, Func<Task>? prepareChanges = null)
     {
-        lock (InitializationLock) { directory ??= dataDirectory; platform ??= adapter; }
+        lock (InitializationLock)
+        {
+            directory ??= dataDirectory;
+            platform ??= adapter;
+            preparePendingChanges ??= prepareChanges;
+        }
     }
 
     public static async Task<ReminderChoice> GetChoiceAsync()
@@ -64,6 +71,8 @@ public static class ActivityReminders
 
     private static async Task<string?> ReconcileCoreAsync()
     {
+        // Retry a failed eligibility write before scheduling, without re-running profile setup.
+        if (preparePendingChanges is not null) await preparePendingChanges();
         var state = await ReadAsync();
         var activities = await ReadActivitiesAsync();
         var now = DateTimeOffset.Now;
@@ -107,10 +116,15 @@ public static class ActivityReminders
     {
         var created = await new FileCreatedActivityStore(directory!).ReadAsync();
         var joined = await new FileJoinedActivityStore(directory!).ReadAsync();
+        // Read the setup journal after the activity snapshots: setup writes this journal first,
+        // so a concurrent first launch cannot publish seeded records without their suppression.
+        var profileSeed = await new FileProfileSeedStore(directory!).ReadAsync();
         var catalog = new SampleCatalog();
+        profileSeed?.ApplyToCatalog(catalog);
         catalog.SetCreatedActivities(created);
         foreach (var activity in catalog.SampleActivities) activity.SetParticipation(joined.Contains(activity.Id));
-        return catalog.Activities;
+        return catalog.Activities.Where(a => profileSeed is null ||
+            !profileSeed.SuppressedReminderIds.Contains(a.Id, StringComparer.Ordinal)).ToArray();
     }
 
     private static string PathName => Path.Combine(directory!, "activity-reminders.json");
@@ -139,7 +153,7 @@ public static class ActivityReminders
         File.Move(temporary, PathName, true);
     }
     private const string Failure = "Your activity is saved, but reminders couldn't be updated. Open My Activities to retry.";
-    private static bool IsExpected(Exception ex) => ex is IOException or UnauthorizedAccessException or JsonException or NotSupportedException or InvalidOperationException or System.Security.SecurityException
+    private static bool IsExpected(Exception ex) => ex is IOException or InvalidDataException or UnauthorizedAccessException or JsonException or NotSupportedException or InvalidOperationException or System.Security.SecurityException
         || ex.GetType().Namespace?.StartsWith("Java.", StringComparison.Ordinal) == true;
 }
 

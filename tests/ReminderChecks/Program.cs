@@ -80,6 +80,82 @@ try
     await File.WriteAllTextAsync(Path.Combine(directory, "created-activities.json"), "broken data");
     Check(await ActivityReminders.ReconcileAsync() is not null, "Corrupt source fails closed");
     Check(await File.ReadAllTextAsync(Path.Combine(directory, "created-activities.json")) == "broken data", "Reminder failure does not alter source");
+
+    await created.WriteAsync([]);
+    var joined = new FileJoinedActivityStore(directory);
+    await joined.WriteAsync([]);
+    var seedStore = new FileProfileSeedStore(directory);
+    var seedCatalog = new SampleCatalog();
+    // Keep this test independent of the fixed original catalogue dates and the day it runs.
+    var localNow = DateTime.Now;
+    var anchor = localNow >= new DateTime(2027, 1, 1) ? localNow.AddDays(2) : new DateTime(2027, 1, 1);
+    var seedService = new ProfileSeedService(seedCatalog, created, joined, seedStore, () => anchor);
+    await seedService.EnsureAsync();
+    var completedSeed = (await seedStore.ReadAsync())!;
+    ActivityReminders.Initialize(directory, platform, seedService.RetryPendingActivationsAsync);
+    platform.Granted = true;
+    Check(completedSeed.Complete && completedSeed.AdditionalOccurrences.Length == 6 &&
+        await ActivityReminders.SetChoiceAsync(ReminderChoice.DayBefore) is null && platform.Scheduled.Count == 0,
+        "Enabling reminders schedules none of the fifteen seeded plans, including additional general occurrences");
+
+    var seedPlan = completedSeed.CreatedActivities.First(a => a.StartsAt > completedSeed.Anchor);
+    var dueSeed = seedPlan with { StartsAt = DateTime.SpecifyKind(DateTimeOffset.Now.AddHours(2).LocalDateTime, DateTimeKind.Unspecified) };
+    await created.WriteAsync(completedSeed.CreatedActivities.Select(a => a.Id == seedPlan.Id ? dueSeed : a).ToArray());
+    var staleSeedAlarm = ReminderPlanner.Plan([dueSeed.ToActivity()], ReminderChoice.DayBefore, DateTimeOffset.Now,
+        TimeZoneInfo.Local, [], includeElapsed: true).Single();
+    await File.WriteAllBytesAsync(journalPath, System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(
+        new ReminderState { Choice = ReminderChoice.DayBefore, Scheduled = [staleSeedAlarm.Key] }, ReminderJsonContext.Default.ReminderState));
+    platform.Scheduled[staleSeedAlarm.Key] = staleSeedAlarm;
+    var beforeSuppressedDelivery = await File.ReadAllTextAsync(journalPath);
+    var shownBeforeSeed = platform.Shown;
+    await seedStore.WriteAsync(completedSeed with { Complete = false });
+    await ActivityReminders.DeliverAsync(staleSeedAlarm.Key);
+    Check(platform.Shown == shownBeforeSeed && await File.ReadAllTextAsync(journalPath) == beforeSuppressedDelivery,
+        "Receiver rejects a due stale alarm for a suppressed activity while seed replay is pending");
+    var replay = new ProfileSeedService(new SampleCatalog(), created, joined, seedStore, () => anchor.AddDays(30));
+    await replay.EnsureAsync();
+    Check((await seedStore.ReadAsync()) is { Complete: true } &&
+        (await created.ReadAsync()).Contains(dueSeed), "Seed replay retains an existing record with the seeded ID");
+    await ActivityReminders.DeliverAsync(staleSeedAlarm.Key);
+    Check(platform.Shown == shownBeforeSeed && await ActivityReminders.ReconcileAsync() is null && platform.Scheduled.Count == 0,
+        "Receiver and reconciliation continue suppressing initial alarms after completed replay");
+
+    async Task ActivateSeedReminderAsync(string activityId)
+    {
+        try { await seedService.EnableRemindersAsync(activityId); }
+        catch
+        {
+            ActivityReminders.ReportUpdateFailure();
+            throw;
+        }
+    }
+
+    var participation = new ActivityParticipation(seedCatalog, joined, () => ActivityReminders.ReconcileAsync(),
+        () => anchor, seedService.EnsureAsync, ActivateSeedReminderAsync);
+    var joinedSeedId = completedSeed.JoinedIds[0];
+    Check(await participation.SetJoinedAsync(joinedSeedId, false) is null &&
+        await participation.SetJoinedAsync(joinedSeedId, true) is null &&
+        platform.Scheduled.Values.Select(r => r.ActivityId).SequenceEqual([joinedSeedId]),
+        "An explicit rejoin schedules only that additional general occurrence");
+
+    var createdActivities = new CreatedActivities(seedCatalog, created, () => ActivityReminders.ReconcileAsync(),
+        seedService.EnsureAsync, ActivateSeedReminderAsync);
+    var seedPath = Path.Combine(directory, "profile-seed.json");
+    Directory.CreateDirectory(seedPath + ".tmp");
+    Check(await createdActivities.UpdateAsync(seedPlan) is null && (await created.ReadAsync()).Contains(seedPlan) &&
+        ActivityReminders.LastError is not null && platform.Scheduled.Values.All(r => r.ActivityId != seedPlan.Id) &&
+        await ActivityReminders.ReconcileAsync() is not null,
+        "Activation storage failure is visible while the activity edit stays durable and suppressed");
+    Directory.Delete(seedPath + ".tmp");
+    Check(await ActivityReminders.ReconcileAsync() is null && ActivityReminders.LastError is null &&
+        platform.Scheduled.Values.Select(r => r.ActivityId).ToHashSet().SetEquals([joinedSeedId, seedPlan.Id]),
+        "Reconciliation retries pending activation and schedules only the explicitly changed activities");
+
+    var beforeInvalidSeed = await File.ReadAllTextAsync(journalPath);
+    await File.WriteAllTextAsync(seedPath, "{");
+    Check(await ActivityReminders.ReconcileAsync() is not null &&
+        await File.ReadAllTextAsync(journalPath) == beforeInvalidSeed && platform.Scheduled.Count == 2,
+        "Malformed seed state fails closed without replacing the reminder journal or changing alarms");
 }
 finally { Directory.Delete(directory, true); }
 Console.WriteLine($"PASS: {checks} reminder checks");

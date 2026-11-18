@@ -12,17 +12,12 @@
                 <Label Text="{Binding DisplaySchedule}" FontFamily="JakartaSemibold" />
                 <Label Text="{Binding Location}" />
             </VerticalStackLayout>
-            <VerticalStackLayout Spacing="2" IsVisible="{Binding IsSample}">
-                <Label Text="{Binding AttendanceLabel}" Style="{StaticResource InfoLabel}" />
-                <Label Text="{Binding ParticipationLabel}" Style="{StaticResource Secondary}" />
-            </VerticalStackLayout>
-            <Label Text="{Binding ContentNotice}" Style="{StaticResource Secondary}" />
+            <Label Text="{Binding CardParticipationSummary}" Style="{StaticResource Secondary}" />
             <Label Text="{Binding PromotionLabel, StringFormat='Illustrative offer · {0}'}" IsVisible="{Binding HasPromotionLabel}" Style="{StaticResource InfoLabel}" />
-            <Label Text="{Binding CapacityLabel}" Style="{StaticResource Secondary}" FontSize="12" />
             <Label Text="Cancelled" IsVisible="{Binding IsCancelled}" Style="{StaticResource ErrorLabel}" />
             <FlexLayout Wrap="Wrap">
-            <Button Text="View details" Margin="0,0,8,4" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
-                    SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
+                <Button Text="View details" Margin="0,0,8,4" Clicked="OnOpenDetails" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start"
+                        SemanticProperties.Description="{Binding Name, StringFormat='View details for {0}'}" />
                 <Button Text="Show on map" Clicked="OnShowMap" IsVisible="{Binding HasCoordinates}" Style="{StaticResource SecondaryButton}" />
             </FlexLayout>
         </VerticalStackLayout>
