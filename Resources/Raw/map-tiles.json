@@ -2,5 +2,5 @@
   "UrlTemplate": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   "Attribution": "© OpenStreetMap contributors",
   "AttributionUrl": "https://www.openstreetmap.org/copyright",
-  "UserAgent": "CrewHop/0.10.1 (dk.citylink.studentprototype; https://github.com/ZekiAMK/crewhop)"
+  "UserAgent": "CrewHop/0.11.0 (dk.citylink.studentprototype; https://github.com/ZekiAMK/crewhop)"
 }
