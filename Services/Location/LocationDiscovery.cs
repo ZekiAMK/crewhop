@@ -24,9 +24,8 @@ public sealed class LocationDiscovery : INotifyPropertyChanged
     public CityConfiguration? SelectedCity { get; private set; } = CityConfiguration.Default;
     public DiscoveryReferenceKind ReferenceKind { get; private set; }
     public string CityName => SelectedCity?.Name ?? (ReferenceKind == DiscoveryReferenceKind.Manual ? "Selected Location" : "Current Location");
-    public string ResetCityLabel => "Reset to " + (SelectedCity?.Name ?? CityConfiguration.Default.Name);
     public string ReferenceLabel => ReferenceKind switch { DiscoveryReferenceKind.Gps => "Current Location", DiscoveryReferenceKind.Manual => "Selected Location", _ => CityName + " City Centre" };
-    public string CitySelectorLabel => CityName + " ▾";
+    public string CitySelectorLabel => IsBusy ? "Locating… ▾" : CityName + " ▾";
     public LocationDiscovery(ILocationProvider provider, IDiscoveryPreferences? preferences = null)
     {
         this.provider = provider; this.preferences = preferences;
@@ -81,7 +80,8 @@ public sealed class LocationDiscovery : INotifyPropertyChanged
     public bool IsBusy { get; private set; }
     public bool CanLocate => !IsBusy;
     private LocationStatus? lastStatus;
-    public string BriefNotice => IsBusy ? "Finding location…" : lastStatus is LocationStatus.Denied or LocationStatus.Disabled or LocationStatus.Timeout or LocationStatus.Unavailable ? "Location unavailable · tap for details" : ReferenceLabel;
+    public bool HasLocationError => !IsBusy && lastStatus is LocationStatus.Denied or LocationStatus.Disabled or LocationStatus.Timeout or LocationStatus.Unavailable;
+    public string BriefNotice => IsBusy ? "Finding location…" : HasLocationError ? "Location unavailable · tap for details" : ReferenceLabel;
     public string Notice { get; private set; } = "";
     public IReadOnlyList<string> SortOptions { get; } = ["Catalog order", "Nearest first"];
     public IReadOnlyList<string> RadiusOptions { get; } = ["Any distance", "Within 1 km", "Within 3 km", "Within 10 km"];
@@ -90,6 +90,15 @@ public sealed class LocationDiscovery : INotifyPropertyChanged
     public string Radius { get => radius; set { if (RadiusOptions.Contains(value) && radius != value) { radius = value; Revision++; Changed(); } } }
     public double? RadiusKm => Radius switch { "Within 1 km" => 1, "Within 3 km" => 3, "Within 10 km" => 10, _ => null };
     public void UseAarhusCenter() => SelectCity(CityConfiguration.Default.Id);
+    public void CancelPendingLocationRequest()
+    {
+        if (!IsBusy) return;
+        // Opening the manual picker supersedes GPS without changing the saved reference.
+        // The provider may finish later; its result must not change the picker’s city context.
+        generation++;
+        IsBusy = false;
+        Changed();
+    }
     public async Task<bool> LocateAsync(CancellationToken cancellationToken = default)
     {
         if (IsBusy) return false;
@@ -121,10 +130,10 @@ public sealed class LocationDiscovery : INotifyPropertyChanged
         {
             var reason = result.Status switch
             {
-                LocationStatus.Denied => "Location permission denied. You can enable it in app settings or reset to the selected city.",
-                LocationStatus.Disabled => "Location services are off. Enable them and retry, or reset to the selected city.",
-                LocationStatus.Timeout => "Location timed out. Retry outdoors or reset to the selected city.",
-                _ => "Location unavailable. Retry later or reset to the selected city."
+                LocationStatus.Denied => "Location permission denied. You can enable it in app settings.",
+                LocationStatus.Disabled => "Location services are off. Enable them and try again.",
+                LocationStatus.Timeout => "Location timed out. Try again outdoors.",
+                _ => "Location unavailable. Try again later."
             };
             Notice = reason + (UserLocation is null ? $" Reference remains {ReferenceLabel}." : " Previous session fix remains the reference.") + " Distances are approximate straight-line.";
         }

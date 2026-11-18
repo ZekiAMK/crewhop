@@ -13,9 +13,11 @@ foreach (var status in new[] { LocationStatus.Denied, LocationStatus.Disabled, L
     Check(!await discovery.LocateAsync(), status + " does not invent a fix");
     Check(discovery.UserLocation is null && discovery.Reference == LocationDiscovery.AarhusCenter, status + " preserves manual reference");
     Check(!discovery.IsBusy && discovery.Notice.Length > 30, status + " gives usable feedback");
+    Check(discovery.HasLocationError, status + " is available for the unified selector's failure feedback");
 }
 fake.Result = new(LocationStatus.Success, new GeoPoint(56.16, 10.20, 500));
 Check(await discovery.LocateAsync(), "Successful approximate fix");
+Check(!discovery.HasLocationError, "A successful retry clears previous failure feedback");
 Check(discovery.Notice.Contains("500") && discovery.UserLocation is not null, "Accuracy displayed");
 fake.Result = new(LocationStatus.Success, new GeoPoint(55.6761, 12.5683, 100));
 Check(await discovery.LocateAsync(), "Outside Aarhus fix accepted");
@@ -197,9 +199,13 @@ var busyProvider = new PendingProvider();
 var busySession = new LocationDiscovery(busyProvider);
 var revisionBeforeRequest = busySession.Revision;
 var busyRequest = busySession.LocateAsync();
+Check(busySession.CitySelectorLabel == "Locating… ▾" && !busySession.CanLocate && !busySession.HasLocationError,
+    "Location progress stays in the selector without exposing an old error");
 Check(busySession.IsBusy && busySession.Revision == revisionBeforeRequest && !await busySession.LocateAsync(), "Busy state does not revise results or allow overlapping location requests");
 busyProvider.Completion.SetResult(new(LocationStatus.Denied));
 Check(!await busyRequest && !busySession.IsBusy && busySession.Revision == revisionBeforeRequest, "Pending failure completes without a result revision");
+Check(busySession.HasLocationError && busySession.CanLocate && busySession.CitySelectorLabel == "Aarhus ▾",
+    "Completed denial restores the city selector and exposes feedback without changing the city");
 var staleProvider = new PendingProvider();
 var staleSession = new LocationDiscovery(staleProvider);
 var staleRequest = staleSession.LocateAsync();
@@ -207,6 +213,25 @@ staleSession.SetManualReference(new(56.17, 10.22));
 var manualRevision = staleSession.Revision;
 staleProvider.Completion.SetResult(new(LocationStatus.Success, new(capital.Latitude, capital.Longitude)));
 Check(!await staleRequest && staleSession.Reference == new GeoPoint(56.17, 10.22) && staleSession.ReferenceKind == DiscoveryReferenceKind.Manual && staleSession.SelectedCity?.Id == "aarhus" && staleSession.Revision == manualRevision && !staleSession.IsBusy, "Late GPS cannot overwrite newer manual point or advance revision");
+Check(!staleSession.HasLocationError, "A superseded GPS request cannot report a failure for the newer manual choice");
+
+var pickerProvider = new PendingProvider();
+var pickerPreferences = new FakePreferences();
+var pickerSession = new LocationDiscovery(pickerProvider, pickerPreferences);
+pickerSession.SelectCity("copenhagen");
+var pickerReference = pickerSession.Reference;
+var pickerPreference = pickerPreferences.Load();
+var pickerRevision = pickerSession.Revision;
+var pickerRequest = pickerSession.LocateAsync();
+pickerSession.CancelPendingLocationRequest();
+Check(!pickerSession.IsBusy && pickerSession.Reference == pickerReference && pickerSession.Revision == pickerRevision && pickerPreferences.Load() == pickerPreference,
+    "Opening the manual picker releases GPS progress without changing the existing reference or preferences");
+pickerProvider.Completion.SetResult(new(LocationStatus.Success, LocationDiscovery.AarhusCenter));
+Check(!await pickerRequest && pickerSession.SelectedCity?.Id == "copenhagen" && pickerSession.Reference == pickerReference && !pickerSession.HasLocationError,
+    "GPS completing after the manual picker opens cannot change its city context");
+pickerSession.CancelPendingLocationRequest();
+Check(pickerSession.Revision == pickerRevision && pickerPreferences.Load() == pickerPreference,
+    "Cancelling a picker without confirming a point leaves the previously saved choice intact");
 
 Console.WriteLine($"{checks} location checks passed.");
 // Spherical cosine form gives an independent oracle for the production haversine calculation.

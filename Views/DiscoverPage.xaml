@@ -6,7 +6,9 @@
         <VerticalStackLayout Padding="20,16,20,10" Spacing="10">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                 <Label Text="City discovery" Style="{StaticResource Title}" VerticalOptions="Center" />
-                <Button Grid.Column="1" Text="{Binding Nearby.CitySelectorLabel}" Clicked="OnCitySelection" Style="{StaticResource SecondaryButton}" AutomationId="CitySelectorButton" />
+                <Button Grid.Column="1" Text="{Binding Nearby.CitySelectorLabel}" Clicked="OnCitySelection" Style="{StaticResource SecondaryButton}"
+                        MaximumWidthRequest="200" LineBreakMode="WordWrap"
+                        SemanticProperties.Hint="{Binding Nearby.ReferenceLabel}" AutomationId="CitySelectorButton" />
             </Grid>
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                 <Button Text="Places" Clicked="OnPlacesClicked" AutomationId="DiscoverPlacesButton" Style="{StaticResource SecondaryButton}">
@@ -35,10 +37,6 @@
                 <Picker x:Name="DistancePicker" Title="Distance" FontSize="14" MinimumWidthRequest="116" MinimumHeightRequest="48" FlexLayout.Shrink="0" ItemsSource="{Binding Nearby.RadiusOptions}" SelectedItem="{Binding Nearby.Radius, Mode=TwoWay}" />
                 <Button Text="Explore Map" FontSize="14" Padding="10,8" MinimumHeightRequest="48" Clicked="OnExploreMap" Style="{StaticResource SecondaryButton}" />
             </FlexLayout>
-            <Grid ColumnDefinitions="*,Auto">
-                <Button Text="{Binding Nearby.BriefNotice}" FontSize="14" Padding="10,8" MinimumHeightRequest="48" Clicked="OnReferenceOptions" Style="{StaticResource SecondaryButton}" HorizontalOptions="Start" />
-                <Button Grid.Column="1" Text="Info" FontSize="14" Padding="10,8" MinimumHeightRequest="48" Clicked="OnLocationInfo" Style="{StaticResource SecondaryButton}" />
-            </Grid>
             <Label x:Name="LoadError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
 
             <VerticalStackLayout Spacing="4">

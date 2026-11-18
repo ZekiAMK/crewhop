@@ -164,24 +164,15 @@ public partial class MapPage : ContentPage, IQueryAttributable
         UpdateUserLocation();
         if (viewModel.Nearby.UserLocation is { } point) map?.Center(Math.Clamp(point.Latitude, -85.05112878, 85.05112878), point.Longitude);
     }
-    private void OnAarhusReference(object? sender, EventArgs e)
-    {
-        EndLocationChoice();
-        viewModel.Nearby?.UseSelectedCityCenter();
-        UpdateUserLocation();
-        FrameReference();
-    }
-
     private async void OnNearbyOptions(object? sender, EventArgs e)
     {
         if (viewModel.Nearby is not { } nearby) return;
         await MapSearch.HideSoftInputAsync(CancellationToken.None);
         // Native options keep the map canvas useful when a selected-location panel is open.
         var choice = await DisplayActionSheetAsync($"{nearby.Sort} · {nearby.Radius}", "Close", null,
-            "Nearest first", "Catalog order", "Any distance", "Within 1 km", "Within 3 km", "Within 10 km", "Choose Location on Map", nearby.ResetCityLabel);
+            "Nearest first", "Catalog order", "Any distance", "Within 1 km", "Within 3 km", "Within 10 km", "Choose Location on Map");
         if (nearby.SortOptions.Contains(choice)) nearby.Sort = choice;
         else if (nearby.RadiusOptions.Contains(choice)) nearby.Radius = choice;
-        else if (choice == nearby.ResetCityLabel) OnAarhusReference(sender, e);
         else if (choice == "Choose Location on Map") BeginLocationChoice();
     }
 
@@ -196,6 +187,7 @@ public partial class MapPage : ContentPage, IQueryAttributable
     }
     private void BeginLocationChoice()
     {
+        viewModel.Nearby?.CancelPendingLocationRequest();
         choosingLocation = true; candidate = null; viewModel.Selected = null; viewModel.IsMap = true;
         SelectionControls.IsVisible = true; ConfirmLocation.IsEnabled = false;
         if (map is not null) { map.IsChoosingLocation = true; map.Activate(); }

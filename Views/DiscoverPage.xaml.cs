@@ -1,3 +1,4 @@
+using CrewHop.Models;
 using CrewHop.ViewModels;
 
 namespace CrewHop.Views;
@@ -6,6 +7,7 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
 {
     private readonly DiscoverViewModel viewModel;
     private readonly Services.CreatedActivities created;
+    private int locationFeedbackVersion;
 
     public DiscoverPage(DiscoverViewModel viewModel, Services.CreatedActivities created)
     {
@@ -34,6 +36,7 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
 
     protected override void OnDisappearing()
     {
+        locationFeedbackVersion++;
         viewModel.DetachNearby();
         base.OnDisappearing();
     }
@@ -53,28 +56,37 @@ public partial class DiscoverPage : ContentPage, IQueryAttributable
 
     private async void OnCitySelection(object? sender, EventArgs e)
     {
-        var choices = Models.CityConfiguration.Supported;
-        var choice = await DisplayActionSheetAsync("Discovery city", "Cancel", null, new[] { "Use My Current Location" }.Concat(choices.Select(c => c.Name)).ToArray());
-        if (choice == "Use My Current Location") OnMyLocation(sender, e);
-        else if (choices.FirstOrDefault(c => c.Name == choice) is { } city) viewModel.Nearby?.SelectCity(city.Id);
-    }
-    private async void OnReferenceOptions(object? sender, EventArgs e)
-    {
-        var choice = await DisplayActionSheetAsync("Discovery reference", "Cancel", null, "Use My Current Location", "Choose Location on Map", viewModel.Nearby?.ResetCityLabel ?? "Reset to Aarhus");
-        if (choice == "Use My Current Location") OnMyLocation(sender, e);
-        else if (choice == "Choose Location on Map") await Shell.Current.GoToAsync("city-map?chooseLocation=true");
-        else if (choice == viewModel.Nearby?.ResetCityLabel) viewModel.Nearby?.UseSelectedCityCenter();
+        if (viewModel.Nearby is not { } nearby) return;
+
+        const string currentLocation = "Use My Current Location";
+        const string chooseOnMap = "Choose Location on Map";
+        var cities = CityConfiguration.Supported;
+        string[] options = [currentLocation, chooseOnMap, .. cities.Select(city => city.Name)];
+        var choice = await DisplayActionSheetAsync("Discovery city", "Cancel", null, options);
+
+        if (choice == currentLocation && nearby.CanLocate)
+        {
+            var feedbackVersion = ++locationFeedbackVersion;
+            var located = await nearby.LocateAsync();
+            // The selector shows progress in place. Explain failures and fixes outside the supported cities.
+            // A newer choice or page departure also makes an older request's alert obsolete.
+            if (feedbackVersion == locationFeedbackVersion && Shell.Current.CurrentPage == this &&
+                (nearby.HasLocationError || (located && nearby.SelectedCity is null)))
+                await DisplayAlertAsync(located ? "Current location" : "Location unavailable", nearby.Notice, "OK");
+        }
+        else if (choice == chooseOnMap)
+        {
+            locationFeedbackVersion++;
+            nearby.CancelPendingLocationRequest();
+            await Shell.Current.GoToAsync("city-map?chooseLocation=true");
+        }
+        else if (cities.FirstOrDefault(city => city.Name == choice) is { } city)
+        {
+            locationFeedbackVersion++;
+            nearby.SelectCity(city.Id);
+        }
     }
     private async void OnExploreMap(object? sender, EventArgs e) => await Shell.Current.GoToAsync("city-map?category=" + Uri.EscapeDataString(viewModel.SelectedCategory));
-    private async void OnLocationInfo(object? sender, EventArgs e)
-    {
-        if (viewModel.Nearby is { } nearby) await DisplayAlertAsync("Location & distances", nearby.Notice, "OK");
-    }
-    private async void OnMyLocation(object? sender, EventArgs e)
-    {
-        if (viewModel.Nearby is not null) await viewModel.Nearby.LocateAsync();
-    }
-    private void OnAarhusReference(object? sender, EventArgs e) => viewModel.Nearby?.UseAarhusCenter();
 
     private async void OnDataAttribution(object? sender, EventArgs e)
     {
