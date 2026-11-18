@@ -2,6 +2,22 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.ProfilePage" x:DataType="vm:ProfileViewModel" Title="Profile">
+    <ContentPage.Resources>
+        <DataTemplate x:Key="ProfileExampleCard" x:DataType="models:Activity">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding Category, StringFormat='{0} · Example activity'}" Style="{StaticResource Secondary}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding DisplaySchedule}" FontFamily="JakartaSemibold" />
+                        <Label Text="{Binding Location, StringFormat='Meet at {0}'}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640" HorizontalOptions="Fill">
             <Label Text="Your space" Style="{StaticResource Title}" />
@@ -41,6 +57,17 @@
             <Button Text="My activities" Clicked="OnMyActivitiesClicked" />
             <Button Text="Reminder settings" Clicked="OnReminders" Style="{StaticResource SecondaryButton}" />
             <Button Text="Data &amp; Licenses" Clicked="OnLicenses" Style="{StaticResource SecondaryButton}" />
+            <Label Text="These fictional plans use dates relative to today. They do not appear in My activities or represent attendance."
+                   Style="{StaticResource Secondary}" Margin="0,4,0,0" />
+            <Label Text="Created Activities" Style="{StaticResource SectionTitle}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding CreatedExamples}"
+                                 BindableLayout.ItemTemplate="{StaticResource ProfileExampleCard}" Spacing="10" />
+            <Label Text="Joined Activities" Style="{StaticResource SectionTitle}" Margin="0,4,0,0" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding JoinedExamples}"
+                                 BindableLayout.ItemTemplate="{StaticResource ProfileExampleCard}" Spacing="10" />
+            <Label Text="Past Activities" Style="{StaticResource SectionTitle}" Margin="0,4,0,0" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding PastExamples}"
+                                 BindableLayout.ItemTemplate="{StaticResource ProfileExampleCard}" Spacing="10" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
