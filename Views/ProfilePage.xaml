@@ -2,25 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
              x:Class="CrewHop.Views.ProfilePage" x:DataType="vm:ProfileViewModel" Title="Profile">
-    <ContentPage.Resources>
-        <DataTemplate x:Key="ProfileExampleCard" x:DataType="models:Activity">
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="6">
-                    <VerticalStackLayout Spacing="2">
-                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-                        <Label Text="{Binding Category, StringFormat='{0} · Example activity'}" Style="{StaticResource Secondary}" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="2">
-                        <Label Text="{Binding DisplaySchedule}" FontFamily="JakartaSemibold" />
-                        <Label Text="{Binding Location, StringFormat='Meet at {0}'}" />
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
-        </DataTemplate>
-    </ContentPage.Resources>
     <ScrollView>
         <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640" HorizontalOptions="Fill">
-            <Label Text="Your space" Style="{StaticResource Title}" />
+            <Label Text="Your profile" Style="{StaticResource Title}" />
             <Grid ColumnDefinitions="56,*" ColumnSpacing="12">
                 <Border StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource Sand}" StrokeThickness="0" WidthRequest="56" HeightRequest="56" VerticalOptions="Start">
                     <Image Source="tab_profile.png" HeightRequest="28" WidthRequest="28" SemanticProperties.Description="Local profile avatar placeholder" />
@@ -35,15 +19,23 @@
             <Label Text="Interests and preferred activities" FontFamily="JakartaSemibold" />
             <Entry x:Name="InterestsEntry" Placeholder="Add your interests, for example coffee or running" MaxLength="200" TextChanged="OnProfileChanged" SemanticProperties.Description="Interests and preferred activity categories" />
             <Label x:Name="ProfileSaveError" IsVisible="False" Style="{StaticResource ErrorLabel}" />
-            <Label Text="{Binding Summary}" Style="{StaticResource Secondary}" />
-            <FlexLayout Wrap="Wrap">
-                <Button Text="Created" Clicked="OnCreated" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
-                <Button Text="Joined" Clicked="OnJoined" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
-                <Button Text="Past" Clicked="OnPast" Style="{StaticResource SecondaryButton}" Margin="0,0,8,4" />
-            </FlexLayout>
-            <Label Text="Upcoming plans" Style="{StaticResource SectionTitle}" />
+            <Label Text="Your activities" Style="{StaticResource SectionTitle}" />
+            <VerticalStackLayout IsVisible="{Binding ShowSummary}" Spacing="2">
+                <Label Text="{Binding Summary}" FontFamily="JakartaSemibold" />
+                <Label Text="{Binding StatusSummary}" Style="{StaticResource Secondary}" />
+            </VerticalStackLayout>
+            <Label Text="Loading your saved activities…" IsVisible="{Binding IsBusy}" Style="{StaticResource Secondary}" />
             <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" />
             <Button Text="Reload saved plans" IsVisible="{Binding HasError}" Clicked="OnRetry" Style="{StaticResource SecondaryButton}" />
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding HasExamples}">
+                <Button Text="{Binding CreatedLink}" CommandParameter="Created" Clicked="OnOpenGroup"
+                        Style="{StaticResource SecondaryButton}" LineBreakMode="WordWrap" AutomationId="ProfileCreatedActivities" />
+                <Button Text="{Binding JoinedLink}" CommandParameter="Joined" Clicked="OnOpenGroup"
+                        Style="{StaticResource SecondaryButton}" LineBreakMode="WordWrap" AutomationId="ProfileJoinedActivities" />
+                <Button Text="{Binding PastLink}" CommandParameter="Past" Clicked="OnOpenGroup"
+                        Style="{StaticResource SecondaryButton}" LineBreakMode="WordWrap" AutomationId="ProfilePastActivities" />
+            </VerticalStackLayout>
+            <Label Text="Upcoming plans" IsVisible="{Binding ShowUpcoming}" Style="{StaticResource SectionTitle}" />
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Upcoming}" IsVisible="{Binding HasUpcoming}" Spacing="10">
                 <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
             </VerticalStackLayout>
@@ -57,17 +49,6 @@
             <Button Text="My activities" Clicked="OnMyActivitiesClicked" />
             <Button Text="Reminder settings" Clicked="OnReminders" Style="{StaticResource SecondaryButton}" />
             <Button Text="Data &amp; Licenses" Clicked="OnLicenses" Style="{StaticResource SecondaryButton}" />
-            <Label Text="These fictional plans use dates relative to today. They do not appear in My activities or represent attendance."
-                   Style="{StaticResource Secondary}" Margin="0,4,0,0" />
-            <Label Text="Created Activities" Style="{StaticResource SectionTitle}" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding CreatedExamples}"
-                                 BindableLayout.ItemTemplate="{StaticResource ProfileExampleCard}" Spacing="10" />
-            <Label Text="Joined Activities" Style="{StaticResource SectionTitle}" Margin="0,4,0,0" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding JoinedExamples}"
-                                 BindableLayout.ItemTemplate="{StaticResource ProfileExampleCard}" Spacing="10" />
-            <Label Text="Past Activities" Style="{StaticResource SectionTitle}" Margin="0,4,0,0" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding PastExamples}"
-                                 BindableLayout.ItemTemplate="{StaticResource ProfileExampleCard}" Spacing="10" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

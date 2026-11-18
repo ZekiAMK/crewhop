@@ -59,6 +59,7 @@ public static class MauiProgram
         builder.Services.AddTransient<DiscoverPage>();
         builder.Services.AddTransient<ActivitiesPage>();
         builder.Services.AddTransient<ProfilePage>();
+        builder.Services.AddTransient<ProfileActivitiesPage>();
 #if DEBUG
         builder.Logging.AddDebug();
 #endif

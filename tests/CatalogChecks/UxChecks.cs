@@ -41,10 +41,12 @@ static class UxChecks
             await mine.RefreshAsync();
             var profile = new ProfileViewModel(mine, catalog);
             profile.RefreshSummary(now);
-            check(profile.Upcoming.Single().Id == saved.Id && profile.Summary.Contains("1 created") && profile.Summary.Contains("0 joined"),
+            check(profile.Upcoming.Single().Id == saved.Id && profile.SavedCount == 1 &&
+                profile.CreatedSaved.Single().Id == saved.Id && profile.JoinedSaved.Count == 0,
                 "Profile previews actual saved upcoming plans with no fabricated participation");
-            profile.RefreshSummary(now.AddDays(2));
-            check(profile.IsEmpty && profile.Summary.Contains("1 past"), "Profile history uses the same time boundary as My activities");
+            profile.RefreshForTime(saved.StartsAt!.Value);
+            check(profile.IsEmpty && profile.PastSaved.Single().Id == saved.Id && profile.CreatedSaved.Single().Id == saved.Id,
+                "At its scheduled start, a visible plan moves to Past and retains its Created relationship");
             var osm = catalog.Places.First(p => p.DataSource.Contains("OpenStreetMap"));
             check(!osm.HasAbout && osm.Description.Length > 0 && osm.Details.Length > 0 && osm.LocationSourceUrl.Length > 0,
                 "OSM boilerplate is omitted from presentation while source metadata stays intact");
@@ -78,8 +80,10 @@ static class UxChecks
 
         var now = new DateTime(2026, 12, 31, 23, 59, 59);
         var local = new CreatedActivity("local-" + Guid.NewGuid().ToString("N"), "Saved plan", now.AddDays(7), "Library");
+        var cancelled = new CreatedActivity("local-" + Guid.NewGuid().ToString("N"), "Cancelled plan",
+            now.AddDays(-1), "Library", IsCancelled: true);
         const string joinedId = "coffee-conversation";
-        await createdStore.WriteAsync([local]);
+        await createdStore.WriteAsync([local, cancelled]);
         await joinedStore.WriteAsync([joinedId]);
         var created = new CreatedActivities(catalog, createdStore, ReminderUpdate);
         var participation = new ActivityParticipation(catalog, joinedStore, ReminderUpdate);
@@ -110,15 +114,58 @@ static class UxChecks
         }
 
         profile.RefreshSummary(now);
-        check(profile.Upcoming.Single().Id == local.Id && profile.Summary == "1 created - 1 joined locally - 1 past" &&
-            mine.SavedActivities.Select(a => a.Id).ToHashSet().SetEquals([local.Id, joinedId]),
+        check(profile.Upcoming.Single().Id == local.Id && profile.SavedCount == 3 &&
+            profile.UpcomingCount == 1 && profile.PastCount == 1 && profile.CancelledCount == 1 && profile.UndatedCount == 0 &&
+            mine.SavedActivities.Select(a => a.Id).ToHashSet().SetEquals([local.Id, cancelled.Id, joinedId]),
             "Profile examples leave the actual saved summary and upcoming preview intact");
+        check(profile.CreatedLink.Contains("5 examples · 2 saved") && profile.JoinedLink.Contains("5 examples · 1 saved") &&
+            profile.PastLink.Contains("5 examples · 1 saved"),
+            "Profile links give separately identified example and saved counts");
+        profile.SelectGroup(ProfileActivityGroup.Created);
+        check(profile.GroupSaved.Select(a => a.Id).ToHashSet().SetEquals([local.Id, cancelled.Id]) &&
+            profile.GroupExamples == profile.CreatedExamples, "Created shows only created records, including cancellations, and its own five examples");
+        profile.SelectGroup(ProfileActivityGroup.Joined);
+        check(profile.GroupSaved.Single().Id == joinedId && profile.GroupExamples == profile.JoinedExamples,
+            "Joined shows the saved catalogue relationship, including after its scheduled start, and its own five examples");
+        profile.SelectGroup(ProfileActivityGroup.Past);
+        check(profile.GroupSaved.Single().Id == joinedId && profile.GroupExamples == profile.PastExamples &&
+            profile.GroupDescription.Contains("do not confirm attendance"),
+            "Past uses the history classification and shows its own five examples with an attendance clarification");
         var detail = new ActivityDetailViewModel(catalog, participation);
-        detail.Load(profile.Upcoming.Single().Id);
-        check(detail.IsAvailable && detail.Activity.Id == local.Id, "The real Profile preview still resolves its activity details");
+        detail.Load(profile.GroupSaved.Single().Id);
+        check(detail.IsAvailable && detail.Activity.Id == joinedId && detail.Activity.IsJoined,
+            "A saved Past card opens the original joined discovery record");
+        detail.Load(profile.GroupExamples.Single(a => a.Id == "profile-example-cinema-company").Id);
+        check(!detail.IsAvailable, "An illustrative profile ID cannot resolve to discovery details");
         check(catalog.Activities.SequenceEqual(sharedActivities) && catalog.Activities.Select(a => a.Schedule).SequenceEqual(originalSchedules),
             "Refreshing Profile examples does not change the shared catalogue or its fixed schedules");
-        check((await createdStore.ReadAsync()).Single() == local && (await joinedStore.ReadAsync()).SequenceEqual([joinedId]) &&
+        check((await createdStore.ReadAsync()).ToHashSet().SetEquals([local, cancelled]) &&
+            (await joinedStore.ReadAsync()).SequenceEqual([joinedId]) &&
             reminderUpdates == 0, "Refreshing Profile examples preserves both saved activity files and never invokes reminder updates");
+
+        var reopenedCatalog = new SampleCatalog();
+        var reopenedCreated = new CreatedActivities(reopenedCatalog, createdStore);
+        var reopenedParticipation = new ActivityParticipation(reopenedCatalog, joinedStore);
+        var reopened = new ProfileViewModel(new MyActivitiesViewModel(reopenedParticipation, reopenedCreated, reopenedCatalog), reopenedCatalog);
+        reopened.SelectGroup(ProfileActivityGroup.Joined);
+        await reopened.RefreshAsync();
+        check(reopened.GroupSaved.Single().Id == joinedId && reopened.CreatedSaved.Count == 2,
+            "Reopened Profile restores saved relationships from both stores");
+        await reopenedParticipation.SetJoinedAsync(joinedId, false);
+        await reopened.RefreshAsync();
+        check(reopened.GroupIsEmpty && reopened.SavedCount == 2 && reopened.GroupExamples.Count == 5 &&
+            reopenedCatalog.FindActivity(joinedId) is { IsJoined: false }, "Refresh after leaving clears the saved relationship and keeps the five Joined examples");
+
+        var failedStore = new TestStore { FailRead = true };
+        var incompleteParticipation = new ActivityParticipation(reopenedCatalog, failedStore);
+        var incomplete = new ProfileViewModel(new MyActivitiesViewModel(incompleteParticipation, reopenedCreated, reopenedCatalog), reopenedCatalog);
+        await incomplete.RefreshAsync();
+        check(incomplete.HasError && !incomplete.ShowSummary && incomplete.ShowGroupSaved &&
+            incomplete.GroupSaved.Count == 2 && incomplete.HasExamples && !incomplete.CreatedLink.Contains("saved"),
+            "A failed joined read shows the created records and retry state without claiming complete counts");
+        failedStore.FailRead = false;
+        await incomplete.RefreshAsync();
+        check(incomplete.ShowSummary && !incomplete.HasError && incomplete.CreatedLink.Contains("2 saved"),
+            "Retry restores saved counts when both stores finish loading");
     }
 }

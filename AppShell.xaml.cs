@@ -14,6 +14,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("activity-details", typeof(Views.ActivityDetailPage));
         Routing.RegisterRoute("promotion-details", typeof(Views.PromotionDetailPage));
         Routing.RegisterRoute("my-activities", typeof(Views.MyActivitiesPage));
+        Routing.RegisterRoute("profile-activities", typeof(Views.ProfileActivitiesPage));
         Routing.RegisterRoute("create-activity", typeof(Views.CreateActivityPage));
         Routing.RegisterRoute("data-licenses", typeof(Views.DataLicensesPage));
 	}

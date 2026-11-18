@@ -38,6 +38,8 @@ public partial class App : Application
         // A clock boundary may have passed while the app was in the background.
         if (shell?.CurrentPage?.BindingContext is MyActivitiesViewModel history)
             await history.RefreshAsync();
+        else if (shell?.CurrentPage?.BindingContext is ProfileViewModel profile)
+            await profile.RefreshAsync();
         await OpenReminderAsync();
     }
 

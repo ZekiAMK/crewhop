@@ -5,12 +5,17 @@ namespace CrewHop.Views;
 public partial class ProfilePage : ContentPage
 {
     private readonly ProfileViewModel viewModel;
+    private readonly IDispatcherTimer historyTimer;
     private bool loadingProfile = true;
+    private bool openingGroup;
     public ProfilePage(ProfileViewModel viewModel)
     {
         InitializeComponent();
         this.viewModel = viewModel;
         BindingContext = viewModel;
+        historyTimer = Dispatcher.CreateTimer();
+        historyTimer.Interval = TimeSpan.FromSeconds(15);
+        historyTimer.Tick += (_, _) => viewModel.RefreshForTime(DateTime.Now);
         DisplayNameEntry.Text = Preferences.Default.Get("profile.display-name", "Local explorer");
         InterestsEntry.Text = Preferences.Default.Get("profile.interests", "");
         DisplayNameLabel.Text = DisplayNameEntry.Text;
@@ -19,7 +24,13 @@ public partial class ProfilePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        historyTimer.Start();
         await viewModel.RefreshAsync();
+    }
+    protected override void OnDisappearing()
+    {
+        historyTimer.Stop();
+        base.OnDisappearing();
     }
     private void OnProfileChanged(object? sender, TextChangedEventArgs e)
     {
@@ -35,9 +46,13 @@ public partial class ProfilePage : ContentPage
         catch (Exception) { ProfileSaveError.Text = "Your profile changes could not be saved. Try again."; ProfileSaveError.IsVisible = true; }
     }
     private async void OnMyActivitiesClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities");
-    private async void OnCreated(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities?filter=Created");
-    private async void OnJoined(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities?filter=Joined");
-    private async void OnPast(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities?section=Past");
+    private async void OnOpenGroup(object? sender, EventArgs e)
+    {
+        if (openingGroup || sender is not Button { CommandParameter: string group }) return;
+        openingGroup = true;
+        try { await Shell.Current.GoToAsync($"profile-activities?group={group}"); }
+        finally { openingGroup = false; }
+    }
     private async void OnReminders(object? sender, EventArgs e) => await Shell.Current.GoToAsync("my-activities?reminders=true");
     private async void OnDiscover(object? sender, EventArgs e) => await Shell.Current.GoToAsync("//discover");
     private async void OnCreate(object? sender, EventArgs e) => await Shell.Current.GoToAsync("create-activity");

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CrewHop.ViewModels" xmlns:models="clr-namespace:CrewHop.Models" xmlns:controls="clr-namespace:CrewHop.Controls"
+             x:Class="CrewHop.Views.ProfileActivitiesPage" x:DataType="vm:ProfileViewModel" Title="{Binding GroupTitle}"
+             Shell.NavBarIsVisible="True" Shell.TabBarIsVisible="False" SafeAreaEdges="All">
+    <ContentPage.Resources>
+        <DataTemplate x:Key="ProfileExampleCard" x:DataType="models:Activity">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding Category, StringFormat='{0} · Example activity'}" Style="{StaticResource Secondary}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding DisplaySchedule}" FontFamily="JakartaSemibold" />
+                        <Label Text="{Binding Location, StringFormat='Meet at {0}'}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="12" MaximumWidthRequest="640">
+            <Label Text="{Binding GroupDescription}" Style="{StaticResource Secondary}" />
+            <Label Text="Loading your saved activities…" IsVisible="{Binding IsBusy}" Style="{StaticResource Secondary}" />
+            <VerticalStackLayout IsVisible="{Binding HasError}" Spacing="8">
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" />
+                <Button Text="Reload saved plans" Clicked="OnRetry" Style="{StaticResource SecondaryButton}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding ShowGroupSaved}" Spacing="8">
+                <Label Text="{Binding SavedHeading}" Style="{StaticResource SectionTitle}" />
+                <Label Text="No saved activities in this section yet." IsVisible="{Binding GroupIsEmpty}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding GroupSaved}" Spacing="10">
+                    <BindableLayout.ItemTemplate><DataTemplate x:DataType="models:Activity"><controls:ActivityCard /></DataTemplate></BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+            <VerticalStackLayout IsVisible="{Binding HasExamples}" Spacing="8">
+                <Label Text="Example activities" Style="{StaticResource SectionTitle}" />
+                <Label Text="Fictional plans for illustration. Dates are relative to today." Style="{StaticResource Secondary}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding GroupExamples}"
+                                     BindableLayout.ItemTemplate="{StaticResource ProfileExampleCard}" Spacing="10" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
